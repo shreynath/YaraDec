@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "artifact_sha256",
+    "participant_id",
+    "producer_identifier",
+    "provenance_class",
+    "acquisition_date",
+    "claimed_yara_version",
+    "build_platform",
+    "compilation_method",
+    "permission_to_analyze",
+    "permission_to_retain",
+    "permission_to_disclose_results",
+    "permission_to_redistribute",
+    "retain_recovered_source",
+    "source_ground_truth_available",
+    "ground_truth_commitment",
+    "confidentiality_restrictions",
+    "provenance_evidence_type",
+    "authorization_reference",
+    "known_fixture_reuse",
+    "overlap_review",
+    "submission_timestamp"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yaradec.provenance/v3"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "[0-9a-f]{64}"
+    },
+    "participant_id": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "[A-Za-z0-9_-]{1,64}"
+    },
+    "producer_identifier": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "[A-Za-z0-9_-]{1,64}"
+    },
+    "provenance_class": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "UNKNOWN"
+      ]
+    },
+    "acquisition_date": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "date"
+    },
+    "claimed_yara_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "build_platform": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "compilation_method": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 2048
+    },
+    "permission_to_analyze": {
+      "const": true
+    },
+    "permission_to_retain": {
+      "type": "boolean"
+    },
+    "permission_to_disclose_results": {
+      "type": "boolean"
+    },
+    "permission_to_redistribute": {
+      "type": "boolean"
+    },
+    "retain_recovered_source": {
+      "type": "boolean"
+    },
+    "source_ground_truth_available": {
+      "type": "boolean"
+    },
+    "ground_truth_commitment": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "[0-9a-f]{64}"
+    },
+    "confidentiality_restrictions": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "provenance_evidence_type": {
+      "enum": [
+        "producer-declaration",
+        "custodian-record",
+        "distribution-record",
+        "internal-control",
+        "unknown"
+      ]
+    },
+    "authorization_reference": {
+      "type": "string",
+      "maxLength": 2048,
+      "minLength": 1
+    },
+    "known_fixture_reuse": {
+      "type": "boolean"
+    },
+    "overlap_review": {
+      "enum": [
+        "not-reviewed",
+        "independent-confirmed",
+        "overlap-found",
+        "internal-control"
+      ]
+    },
+    "submission_timestamp": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "date-time"
+    }
+  }
+}

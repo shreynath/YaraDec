@@ -1,0 +1,23 @@
+{
+  "schema": "yaradec.independent-intake/v2",
+  "artifacts": [
+    {
+      "artifact_path": "REPLACE_WITH_LOCAL_ARTIFACT_PATH",
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "submitting_organization": "REPLACE_WITH_ORGANIZATION",
+      "authorization_status": "authorized",
+      "authorization_basis": "REPLACE_WITH_SPECIFIC_AUTHORIZATION_BASIS",
+      "acquisition_date": "2026-11-26",
+      "claimed_yara_release": null,
+      "compilation_environment": null,
+      "redistribution": "prohibited",
+      "source_available": false,
+      "retention_allowed": false,
+      "provenance_class": "B",
+      "producer_identifier": "REPLACE_WITH_PSEUDONYMOUS_PRODUCER_ID",
+      "processing_mode": "local-only",
+      "result_retention": "aggregate-only",
+      "notes": "TEMPLATE ONLY: replace every REPLACE value and the all-zero hash."
+    }
+  ]
+}

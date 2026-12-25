@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-25T01:59:02.773843+00:00",
+  "records": [
+    {
+      "image": "4.5.8",
+      "signature_at_recorded_time": "PASS",
+      "current_time_replay": "SIGNING_KEY_EXPIRED"
+    },
+    {
+      "image": "4.5.2",
+      "signature_at_recorded_time": "PASS",
+      "current_time_replay": "SIGNING_KEY_EXPIRED"
+    },
+    {
+      "image": "4.2.0",
+      "signature_at_recorded_time": "PASS",
+      "current_time_replay": "SIGNING_KEY_EXPIRED"
+    }
+  ],
+  "missing_vm_launch_files": [
+    "$PROJECT/build/phase26/native/vm-overlay.qcow2"
+  ],
+  "live_host_qualification": "BLOCKED",
+  "private_keys_read_or_exported": false,
+  "trust_modified": false,
+  "module_probe": "historical crash-containment failure; unsigned"
+}

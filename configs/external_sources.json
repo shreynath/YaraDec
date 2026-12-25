@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "collected_on": "2026-11-14",
+  "sources": [
+    {
+      "name": "yara-rules",
+      "url": "https://github.com/Yara-Rules/rules.git",
+      "revision": "0f93570194a80d2f2032869055808b0ddcdfb360",
+      "license": "GNU GPL-2.0",
+      "license_url": "https://github.com/Yara-Rules/rules/blob/0f93570194a80d2f2032869055808b0ddcdfb360/LICENSE",
+      "attribution": "Yara-Rules/rules contributors",
+      "redistribute_source": false
+    },
+    {
+      "name": "signature-base",
+      "url": "https://github.com/Neo23x0/signature-base.git",
+      "revision": "eb8c53cb08ed103d031fe9c98d1d23e94904839d",
+      "license": "Detection Rule License 1.1, with per-rule exceptions",
+      "license_url": "https://github.com/Neo23x0/signature-base/blob/eb8c53cb08ed103d031fe9c98d1d23e94904839d/LICENSE",
+      "attribution": "Florian Roth and signature-base contributors; preserve per-rule metadata",
+      "redistribute_source": false
+    }
+  ]
+}

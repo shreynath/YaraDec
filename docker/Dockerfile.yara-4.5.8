@@ -1,0 +1,38 @@
+FROM ubuntu:24.04 AS build
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG YARA_TAG=v4.5.8
+ARG YARA_COMMIT=84b0e3cc0e42f8f8e6b84d19c97ec3ac6ff8aee8
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        automake \
+        bison \
+        ca-certificates \
+        flex \
+        gcc \
+        git \
+        libjansson-dev \
+        libmagic-dev \
+        libssl-dev \
+        libtool \
+        make \
+        pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+RUN git clone --depth 1 --branch "${YARA_TAG}" https://github.com/VirusTotal/yara.git \
+    && test "$(git -C yara rev-parse HEAD)" = "${YARA_COMMIT}"
+
+WORKDIR /src/yara
+RUN ./bootstrap.sh \
+    && ./configure --enable-magic \
+    && make -j"$(nproc)" \
+    && make check \
+    && make install \
+    && ldconfig \
+    && test "$(yara --version)" = "4.5.8" \
+    && test "$(yarac --version)" = "4.5.8"
+
+WORKDIR /workspace
+CMD ["bash"]

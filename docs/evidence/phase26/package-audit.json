@@ -1,0 +1,186 @@
+{
+  "integrity": {
+    "status": "PASS",
+    "sha256": "c197197ca92324b814e9c8271190bd8f2f741930d739865b451a4d01854710d9",
+    "files": 26,
+    "authenticity": "NOT_ESTABLISHED"
+  },
+  "files_recursively": 2322,
+  "native_count": 2,
+  "notices": [
+    "build-wheels/packaging-26.4-py3-none-any.whl!packaging/licenses/__init__.py",
+    "build-wheels/packaging-26.4-py3-none-any.whl!packaging/licenses/_spdx.py",
+    "build-wheels/packaging-26.4-py3-none-any.whl!packaging-26.4.dist-info/licenses/LICENSE",
+    "build-wheels/packaging-26.4-py3-none-any.whl!packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "build-wheels/packaging-26.4-py3-none-any.whl!packaging-26.4.dist-info/licenses/LICENSE.BSD",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/cachecontrol/LICENSE.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/certifi/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/distlib/LICENSE.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/distro/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/idna/LICENSE.md",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/packaging/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/packaging/LICENSE.APACHE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/packaging/LICENSE.BSD",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/packaging/licenses/__init__.py",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/packaging/licenses/_spdx.py",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/pkg_resources/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/platformdirs/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/pygments/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/pyproject_hooks/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/requests/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/resolvelib/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/rich/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/tomli/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/tomli_w/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/truststore/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip/_vendor/urllib3/LICENSE.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/AUTHORS.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/LICENSE.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/certifi/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/distro/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/msgpack/COPYING",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/packaging/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.APACHE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/packaging/LICENSE.BSD",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/pkg_resources/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/platformdirs/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/pygments/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/pyproject_hooks/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/requests/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/resolvelib/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/rich/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/tomli/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/tomli_w/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/truststore/LICENSE",
+    "build-wheels/pip-26.3-py3-none-any.whl!pip-26.3.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/packaging/licenses/__init__.py",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/packaging/licenses/_spdx.py",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools-84.2.1.dist-info/licenses/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+    "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+    "build-wheels/wheel-0.48.0-py3-none-any.whl!wheel-0.48.0.dist-info/licenses/LICENSE.txt",
+    "license-inventory.json",
+    "sbom.cdx.json",
+    "source.zip!LICENSE",
+    "source.zip!packages/yaradec-crypto/LICENSE",
+    "wheelhouse/cffi-2.1.1-cp313-cp313-macosx_11_0_arm64.whl!cffi-2.1.1.dist-info/licenses/LICENSE",
+    "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography-51.0.1.dist-info/licenses/LICENSE",
+    "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+    "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+    "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json",
+    "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography-51.0.1.dist-info/sboms/sbom.json",
+    "wheelhouse/iniconfig-2.3.1-py3-none-any.whl!iniconfig-2.3.1.dist-info/licenses/LICENSE",
+    "wheelhouse/packaging-26.4-py3-none-any.whl!packaging/licenses/__init__.py",
+    "wheelhouse/packaging-26.4-py3-none-any.whl!packaging/licenses/_spdx.py",
+    "wheelhouse/packaging-26.4-py3-none-any.whl!packaging-26.4.dist-info/licenses/LICENSE",
+    "wheelhouse/packaging-26.4-py3-none-any.whl!packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "wheelhouse/packaging-26.4-py3-none-any.whl!packaging-26.4.dist-info/licenses/LICENSE.BSD",
+    "wheelhouse/pluggy-1.7.0-py3-none-any.whl!pluggy-1.7.0.dist-info/licenses/LICENSE",
+    "wheelhouse/pycparser-3.12-py3-none-any.whl!pycparser-3.12.dist-info/licenses/LICENSE",
+    "wheelhouse/pygments-2.21.0-py3-none-any.whl!pygments-2.21.0.dist-info/licenses/AUTHORS",
+    "wheelhouse/pygments-2.21.0-py3-none-any.whl!pygments-2.21.0.dist-info/licenses/LICENSE",
+    "wheelhouse/pytest-9.2.0-py3-none-any.whl!pytest-9.2.0.dist-info/licenses/LICENSE",
+    "wheelhouse/yaradec-0.5.0rc3-py3-none-any.whl!yaradec-0.5.0rc3.dist-info/licenses/LICENSE",
+    "wheelhouse/yaradec_crypto-0.1.2-py3-none-any.whl!yaradec_crypto-0.1.2.dist-info/licenses/LICENSE"
+  ],
+  "review_findings": [
+    {
+      "path": "build-wheels/pip-26.3-py3-none-any.whl!pip/_internal/utils/urls.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/platformdirs-4.4.0.dist-info/METADATA",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "build-wheels/setuptools-84.2.1-py3-none-any.whl!setuptools/_vendor/tomli-2.4.0.dist-info/METADATA",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!docs/PHASE10_REPORT.md",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!docs/PHASE21_RESEARCH_QUALIFICATION.md",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase20_1_runtime.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase21_evidence.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase22_vm_trust.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase23_import_runtime.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase23_legacy_runtime.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase23_packgenome_validate.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase23_verify_trust.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase24_verify_trust.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase26_audit.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "source.zip!scripts/phase26_vm.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "wheelhouse/cffi-2.1.1-cp313-cp313-macosx_11_0_arm64.whl!_cffi_backend.cpython-313-darwin.so",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography/hazmat/bindings/_rust.abi3.so",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "wheelhouse/pytest-9.2.0-py3-none-any.whl!_pytest/main.py",
+      "kind": "path_string_review"
+    },
+    {
+      "path": "wheelhouse/pytest-9.2.0-py3-none-any.whl!_pytest/assertion/rewrite.py",
+      "kind": "path_string_review"
+    }
+  ],
+  "python_interpreter_bundled": false,
+  "model_weights_bundled": false,
+  "platform": "macOS-27.4-arm64-arm-64bit-Mach-O"
+}

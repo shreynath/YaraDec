@@ -1,0 +1,19 @@
+---
+description: Constraints for the YARA 4.5.8 decompiler research prototype
+alwaysApply: true
+---
+
+# YARA research decompiler
+
+Build a compiler-aware decompiler for serialized YARA 4.5.8 rules. Deterministic analysis comes first. Local models are optional and must not be required for parsing, disassembly, or baseline recovery. Do not train a model unless the user explicitly authorizes that run.
+
+- Ordinary `.yarc` files are serialized arenas, not encrypted payloads.
+- Recover semantic equivalents. Compilation drops comments, whitespace, `2MB` versus `2097152`, and `2 of them` versus an explicit set.
+- Do not invent opcode numbers, field offsets, or operand widths. Use `third_party/yara-v4.5.8` or the facts in `docs/FORMAT_NOTES.md`.
+- If a construct is not supported, say so. Do not emit a rule that silently drops or changes detection logic.
+- A rule that compiles is not equivalent. Report behavioral agreement separately from formal proof.
+- Do not load untrusted compiled rules with libyara unless the user passes `--trust-compiled`.
+- Do not send rules, samples, or model prompts to a cloud API. Ollama stays on `127.0.0.1`.
+- Do not claim a test, benchmark, or recovery succeeded unless it was executed in this session.
+
+Pinned target: YARA 4.5.8, arena file version 21, 12 sections, 64-bit little-endian. `yara-python` 4.5.4 matches that arena version and `exec.h`; it is a test compiler, not a substitute for a `v4.5.8` `yarac` when the two diverge.

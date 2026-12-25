@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "pairs": [
+    {
+      "left": "base64_collision_standard",
+      "right": "base64_collision_custom",
+      "target_plaintext_hex": "68656c6c6f",
+      "alternate_plaintext_hex": "48454c4c4f",
+      "generated_alphabet": "ABCDGlEFoHIJsKLvMZabWVNOPQRSTUXYchdefgijkmnpqrtuwxyz0123456789+/",
+      "ambiguity": "source_level",
+      "matching_semantics": "equivalent",
+      "explanation": "Different plaintext and alphabet pairs generate the same three trimmed base64 fragments."
+    },
+    {
+      "left": "base64wide_collision_standard",
+      "right": "base64wide_collision_custom",
+      "target_plaintext_hex": "68656c6c6f",
+      "alternate_plaintext_hex": "48454c4c4f",
+      "generated_alphabet": "ABCDGlEFoHIJsKLvMZabWVNOPQRSTUXYchdefgijkmnpqrtuwxyz0123456789+/",
+      "ambiguity": "source_level",
+      "matching_semantics": "equivalent",
+      "explanation": "The same transformed-fragment collision persists after interleaving NUL bytes for base64wide."
+    }
+  ]
+}

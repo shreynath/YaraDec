@@ -1,0 +1,39 @@
+.DS_Store
+.local/
+.venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Research artifacts that must not be committed accidentally.
+data/
+models/
+*.yarc
+*.yarac
+*.bin
+
+# Pinned upstream sources are downloaded for local verification.
+# Verified facts live in docs/FORMAT_NOTES.md.
+third_party/
+
+# Production workspaces, credentials, and caches.
+.yaradec/
+.hypothesis/
+.env
+.env.*
+!tests/fixtures/production_namespaced.yarc
+
+# Optional local environments and generated component build trees.
+.venv-*/
+**/build/
+# Project-authored installed demo must accompany the wheel source.
+!src/yaradec/data/
+!src/yaradec/data/demo.yarc
+
+# Benign project-authored research controls, not external corpora.
+!research/**/*.yarc

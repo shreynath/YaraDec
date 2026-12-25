@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaradec.local/schemas/operator-approval-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "approval_granted", "incident_channel_approved",
+    "deployment_owner", "approved_host_network", "tls_trust_model", "identity_model",
+    "data_policy", "incident_contact", "sandbox_host", "operational_owner", "signed_at",
+    "signoffs"],
+  "properties": {
+    "schema": {"const": "yaradec.operator-approval/v1"},
+    "approval_granted": {"type": "boolean"},
+    "incident_channel_approved": {"type": "boolean"},
+    "deployment_owner": {"type": "string"},
+    "approved_host_network": {"type": "string"},
+    "tls_trust_model": {"type": "string"},
+    "identity_model": {"type": "string"},
+    "data_policy": {"type": "string"},
+    "incident_contact": {"type": "string"},
+    "sandbox_host": {"type": "string"},
+    "operational_owner": {"type": "string"},
+    "signed_at": {"type": ["string", "null"], "format": "date-time"},
+    "signoffs": {
+      "type": "object", "additionalProperties": false,
+      "required": ["deployment", "security", "data_privacy", "research"],
+      "properties": {
+        "deployment": {"type": "string"}, "security": {"type": "string"},
+        "data_privacy": {"type": "string"}, "research": {"type": "string"}
+      }
+    }
+  }
+}

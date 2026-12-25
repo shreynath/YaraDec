@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaradec.local/schemas/attestation-trust-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "isolation_test_suite_sha256", "keys"],
+  "properties": {
+    "schema": {"const": "yaradec.attestation-trust/v1"},
+    "isolation_test_suite_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "keys": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[0-9a-f]{64}$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["public_key", "revoked", "host_ids", "not_before", "expires_at"],
+        "properties": {
+          "public_key": {"type": "string", "pattern": "^[A-Za-z0-9_.-]{1,128}$"},
+          "revoked": {"type": "boolean"},
+          "host_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "not_before": {"type": "string", "format": "date-time"},
+          "expires_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}

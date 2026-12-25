@@ -1,0 +1,25 @@
+{
+  "records": [
+    {
+      "algorithm": "A128GCM",
+      "openssl_to_sdk": "PASS",
+      "sdk_to_openssl": "PASS",
+      "tamper_no_output": "PASS"
+    },
+    {
+      "algorithm": "A256GCM",
+      "openssl_to_sdk": "PASS",
+      "sdk_to_openssl": "PASS",
+      "tamper_no_output": "PASS"
+    },
+    {
+      "algorithm": "C20P",
+      "openssl_to_sdk": "PASS",
+      "sdk_to_openssl": "PASS",
+      "tamper_no_output": "PASS"
+    }
+  ],
+  "system_openssl": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+  "cryptography_openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "scope": "Independent entry points and installed library builds; not independent algorithm proofs"
+}

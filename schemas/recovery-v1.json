@@ -1,0 +1,107 @@
+{
+  "properties": {
+    "artifact_id": {
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "FAILED",
+        "RESOURCE_LIMIT_EXCEEDED",
+        "EMPTY_ARTIFACT",
+        "RECONSTRUCTED",
+        "PARTIAL"
+      ]
+    },
+    "sources": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "object"
+    },
+    "rules": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "compilation_manifest": {
+      "additionalProperties": true,
+      "title": "Compilation Manifest",
+      "type": "object"
+    },
+    "condition_disassembly": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Condition Disassembly",
+      "type": "array"
+    },
+    "verification": {
+      "additionalProperties": true,
+      "title": "Verification",
+      "type": "object"
+    },
+    "diagnostics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "backend": {
+      "default": "classic-4.5.8/v1",
+      "title": "Backend",
+      "type": "string"
+    },
+    "compiler_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Compiler Version"
+    },
+    "compiler_version_note": {
+      "default": "Arena version does not identify the original compiler release.",
+      "title": "Compiler Version Note",
+      "type": "string"
+    },
+    "decompiler_version": {
+      "default": "0.2.0",
+      "title": "Decompiler Version",
+      "type": "string"
+    },
+    "duration_seconds": {
+      "default": 0,
+      "title": "Duration Seconds",
+      "type": "number"
+    },
+    "peak_rss_bytes": {
+      "default": 0,
+      "title": "Peak Rss Bytes",
+      "type": "integer"
+    },
+    "schema": {
+      "default": "yaradec.production/v1",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "status"
+  ],
+  "title": "RecoveryResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yaradec:recovery:v1"
+}

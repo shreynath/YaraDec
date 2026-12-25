@@ -1,0 +1,270 @@
+[
+  {
+    "step": "build-tools-0",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/build-0/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "$PROJECT/build/phase26/final/release/build-wheels",
+      "pip==26.3",
+      "setuptools==84.2.1",
+      "wheel==0.48.0"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "core-wheel-0",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/build-0/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-build-isolation",
+      "--no-deps",
+      "--wheel-dir",
+      "$WORK/wheels-0",
+      "$WORK/source-0"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "crypto-wheel-0",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/build-0/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-build-isolation",
+      "--no-deps",
+      "--wheel-dir",
+      "$WORK/wheels-0",
+      "$WORK/source-0/packages/yaradec-crypto"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "build-tools-1",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/build-1/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "$PROJECT/build/phase26/final/release/build-wheels",
+      "pip==26.3",
+      "setuptools==84.2.1",
+      "wheel==0.48.0"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "core-wheel-1",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/build-1/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-build-isolation",
+      "--no-deps",
+      "--wheel-dir",
+      "$WORK/wheels-1",
+      "$WORK/source-1"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "crypto-wheel-1",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/build-1/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-index",
+      "--no-build-isolation",
+      "--no-deps",
+      "--wheel-dir",
+      "$WORK/wheels-1",
+      "$WORK/source-1/packages/yaradec-crypto"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "install-tools",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--require-hashes",
+      "--find-links",
+      "$WORK/extracted/build-wheels",
+      "-r",
+      "$WORK/extracted/build-wheels/requirements.txt"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "install-core",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "$WORK/extracted/wheelhouse/yaradec-0.5.0rc3-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "core-only-sdk",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-I",
+      "-c",
+      "import yaradec.sdk,importlib.util; assert importlib.util.find_spec('yaradec_crypto') is None; assert importlib.util.find_spec('mlx') is None"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "install-optional",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--require-hashes",
+      "--find-links",
+      "$WORK/extracted/wheelhouse",
+      "-r",
+      "$WORK/extracted/wheelhouse/requirements.txt"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "dependency-check",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "first-user",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "$WORK/extracted/first_user.py",
+      "--bin",
+      "$WORK/clean/bin",
+      "--workspace",
+      "$WORK/demo",
+      "--evidence",
+      "$PROJECT/build/phase26/final/first-user.json"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "installed-crypto-tests",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pytest",
+      "$WORK/crypto-tests",
+      "-q"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "installed-sdk-tests",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pytest",
+      "$WORK/test_release.py",
+      "-q"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "uninstall",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-m",
+      "pip",
+      "uninstall",
+      "-y",
+      "yaradec",
+      "yaradec-crypto"
+    ],
+    "exit": 0
+  },
+  {
+    "step": "uninstall-check",
+    "argv": [
+      "sandbox-exec",
+      "-p",
+      "(version 1) (allow default) (deny network*)",
+      "$WORK/clean/bin/python",
+      "-I",
+      "-c",
+      "import importlib.util; assert importlib.util.find_spec('yaradec') is None; assert importlib.util.find_spec('yaradec_crypto') is None"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,432 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "consent",
+    "metadata",
+    "first_attempt_sha256",
+    "integrity"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yaradec.evidence-bundle/v1"
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "permitted_fields",
+        "permission_to_share"
+      ],
+      "properties": {
+        "schema": {
+          "const": "yaradec.export-consent/v1"
+        },
+        "permitted_fields": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 13,
+          "items": {
+            "enum": [
+              "tool",
+              "input_sha256",
+              "provenance_class",
+              "producer_identifier",
+              "participant_id",
+              "format",
+              "recovery",
+              "verification",
+              "metrics",
+              "source_sha256",
+              "errors",
+              "sealed_at",
+              "provenance"
+            ]
+          }
+        },
+        "permission_to_share": {
+          "const": true
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "tool": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "source_tree_sha256",
+            "policy_sha256",
+            "python",
+            "platform"
+          ],
+          "properties": {
+            "version": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[0-9A-Za-z.]+"
+            },
+            "source_tree_sha256": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[0-9a-f]{64}"
+            },
+            "policy_sha256": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[0-9a-f]{64}"
+            },
+            "python": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "platform": {
+              "type": "string",
+              "maxLength": 2048
+            }
+          }
+        },
+        "input_sha256": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "[0-9a-f]{64}"
+        },
+        "provenance_class": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "UNKNOWN"
+          ]
+        },
+        "producer_identifier": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "[A-Za-z0-9_-]{1,64}"
+        },
+        "participant_id": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "[A-Za-z0-9_-]{1,64}"
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "[A-Za-z0-9_-]{1,80}"
+        },
+        "recovery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "rule_count",
+            "reconstructed_rules",
+            "unsupported_rules",
+            "ambiguous_patterns"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[A-Z_]{1,80}"
+            },
+            "rule_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reconstructed_rules": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unsupported_rules": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ambiguous_patterns": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "structural",
+            "compile",
+            "runtime",
+            "samples",
+            "attestation_sha256",
+            "engine"
+          ],
+          "properties": {
+            "structural": {
+              "enum": [
+                "PASSED",
+                "FAILED",
+                "NOT_RUN"
+              ]
+            },
+            "compile": {
+              "enum": [
+                "PASSED",
+                "FAILED",
+                "NOT_RUN"
+              ]
+            },
+            "runtime": {
+              "enum": [
+                "VERIFIED",
+                "DISAGREEMENT",
+                "ISOLATION_UNAVAILABLE",
+                "VERIFICATION_FAILED",
+                "NOT_RUN"
+              ]
+            },
+            "samples": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attestation_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "[0-9a-f]{64}"
+            },
+            "engine": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2048
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "duration_seconds",
+            "peak_rss_bytes",
+            "cpu_seconds",
+            "input_bytes"
+          ],
+          "properties": {
+            "duration_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "peak_rss_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_seconds": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "input_bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "[0-9a-f]{64}"
+        },
+        "errors": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "[A-Z_a-z0-9]{1,80}"
+          }
+        },
+        "sealed_at": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "date-time"
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema",
+            "artifact_sha256",
+            "participant_id",
+            "producer_identifier",
+            "provenance_class",
+            "acquisition_date",
+            "claimed_yara_version",
+            "build_platform",
+            "compilation_method",
+            "permission_to_analyze",
+            "permission_to_retain",
+            "permission_to_disclose_results",
+            "permission_to_redistribute",
+            "retain_recovered_source",
+            "source_ground_truth_available",
+            "ground_truth_commitment",
+            "confidentiality_restrictions",
+            "provenance_evidence_type",
+            "authorization_reference",
+            "known_fixture_reuse",
+            "overlap_review",
+            "submission_timestamp"
+          ],
+          "properties": {
+            "schema": {
+              "const": "yaradec.provenance/v3"
+            },
+            "artifact_sha256": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[0-9a-f]{64}"
+            },
+            "participant_id": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[A-Za-z0-9_-]{1,64}"
+            },
+            "producer_identifier": {
+              "type": "string",
+              "maxLength": 2048,
+              "pattern": "[A-Za-z0-9_-]{1,64}"
+            },
+            "provenance_class": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "UNKNOWN"
+              ]
+            },
+            "acquisition_date": {
+              "type": "string",
+              "maxLength": 2048,
+              "format": "date"
+            },
+            "claimed_yara_version": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2048
+            },
+            "build_platform": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2048
+            },
+            "compilation_method": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2048
+            },
+            "permission_to_analyze": {
+              "const": true
+            },
+            "permission_to_retain": {
+              "type": "boolean"
+            },
+            "permission_to_disclose_results": {
+              "type": "boolean"
+            },
+            "permission_to_redistribute": {
+              "type": "boolean"
+            },
+            "retain_recovered_source": {
+              "type": "boolean"
+            },
+            "source_ground_truth_available": {
+              "type": "boolean"
+            },
+            "ground_truth_commitment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "[0-9a-f]{64}"
+            },
+            "confidentiality_restrictions": {
+              "type": "string",
+              "maxLength": 2048
+            },
+            "provenance_evidence_type": {
+              "enum": [
+                "producer-declaration",
+                "custodian-record",
+                "distribution-record",
+                "internal-control",
+                "unknown"
+              ]
+            },
+            "authorization_reference": {
+              "type": "string",
+              "maxLength": 2048,
+              "minLength": 1
+            },
+            "known_fixture_reuse": {
+              "type": "boolean"
+            },
+            "overlap_review": {
+              "enum": [
+                "not-reviewed",
+                "independent-confirmed",
+                "overlap-found",
+                "internal-control"
+              ]
+            },
+            "submission_timestamp": {
+              "type": "string",
+              "maxLength": 2048,
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "first_attempt_sha256": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "[0-9a-f]{64}"
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "payload_sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "[0-9a-f]{64}"
+        }
+      }
+    }
+  }
+}

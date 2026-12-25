@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yaradec:analysis:v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yaradec.analysis/v1"
+    },
+    "status": {
+      "type": "string"
+    },
+    "discovery": {
+      "$ref": "discovery-v1.json"
+    },
+    "recoveries": {
+      "type": "array",
+      "items": {
+        "$ref": "recovery-v1.json"
+      }
+    }
+  }
+}

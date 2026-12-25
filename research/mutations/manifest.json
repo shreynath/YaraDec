@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "target": "YARA 4.5.8",
+  "cases": [
+    {"id": "comparison_operator", "category": "comparison", "expected_relation": "semantic_change", "samples_hex": ["", "414141", "41414141"]},
+    {"id": "boolean_operator", "category": "boolean_logic", "expected_relation": "semantic_change", "samples_hex": ["", "41", "42", "4142"]},
+    {"id": "signedness", "category": "signedness", "expected_relation": "semantic_change", "samples_hex": ["", "ff", "7f"]},
+    {"id": "numeric_conversion", "category": "float_conversion", "expected_relation": "compile_invalid", "samples_hex": ["", "41424344"]},
+    {"id": "shifted_offset", "category": "match_offset", "expected_relation": "semantic_change", "samples_hex": ["4d5a", "004d5a", "4d5a00"]},
+    {"id": "match_length", "category": "match_length", "expected_relation": "semantic_change", "samples_hex": ["616263", "78616263", ""]},
+    {"id": "string_identifier", "category": "string_identifier", "expected_relation": "semantic_change", "samples_hex": ["", "41", "42", "4142"]},
+    {"id": "quantifier", "category": "quantifier", "expected_relation": "semantic_change", "samples_hex": ["", "41", "4142", "42", "414243"]},
+    {"id": "repetition_bound", "category": "regex_bound", "expected_relation": "semantic_change", "samples_hex": ["6161", "61616161", "6161616161"]},
+    {"id": "greedy_behavior", "category": "regex_greediness", "expected_relation": "semantic_change", "samples_hex": ["61623162", "61616162"]},
+    {"id": "alternation_priority", "category": "alternation_priority", "expected_relation": "semantic_change", "samples_hex": ["6162", "61", "786162"]},
+    {"id": "hex_chain_gap", "category": "hex_chain_gap", "expected_relation": "semantic_change", "samples_hex": ["4142", "410042", "41000042", "4100000042"]},
+    {"id": "xor_range", "category": "xor_range", "expected_relation": "semantic_change", "samples_hex": ["606362", "656667"]},
+    {"id": "base64_fragment", "category": "base64_source", "expected_relation": "semantic_change", "samples_hex": ["61475673624738", "616d5673624738"]},
+    {"id": "missing_string", "category": "string_reference", "expected_relation": "compile_invalid", "samples_hex": ["6e6565646c65"]},
+    {"id": "import_removed", "category": "import", "expected_relation": "compile_invalid", "samples_hex": [""]},
+    {"id": "module_overload", "category": "module_overload", "expected_relation": "semantic_change", "samples_hex": ["", "59574a6a"]},
+    {"id": "rule_reference", "category": "rule_reference", "expected_relation": "semantic_change", "samples_hex": [""]},
+    {"id": "namespace_reference", "category": "namespace_reference", "expected_relation": "semantic_change", "samples_hex": [""]},
+    {"id": "equivalent_exact_repeat", "category": "semantic_preserving_regex", "expected_relation": "semantic_preserving", "samples_hex": ["4142", "415a", "41", "4131", "3131"]}
+  ]
+}

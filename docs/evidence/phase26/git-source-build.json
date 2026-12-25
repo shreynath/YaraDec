@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "tree": "51768652638c9460d1c3d02e583ec4f4e0f73723",
+  "wheels": {
+    "yaradec-0.5.0rc3-py3-none-any.whl": "a4f195a4d03967172c7721cd3817edf1272ecfdce98cf7de308d9e57cf280c89",
+    "yaradec_crypto-0.1.2-py3-none-any.whl": "5218d327e21ba8904bf67622b0900fdfe4d59834949019d8f39256961f76a610"
+  },
+  "commands": [
+    {
+      "argv": [
+        "$WORK/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-index",
+        "--find-links",
+        "$PROJECT/build/phase26/build-deps",
+        "setuptools==84.2.1",
+        "wheel==0.48.0"
+      ],
+      "exit": 0,
+      "output": "Looking in links: $PROJECT/build/phase26/build-deps\nProcessing $PROJECT/build/phase26/build-deps/setuptools-84.2.1-py3-none-any.whl\nProcessing $PROJECT/build/phase26/build-deps/wheel-0.48.0-py3-none-any.whl\nProcessing $PROJECT/build/phase26/build-deps/packaging-26.4-py3-none-any.whl (from wheel==0.48.0)\nInstalling collected packages: setuptools, packaging, wheel\n\nSuccessfully installed packaging-26.4 setuptools-84.2.1 wheel-0.48.0\n"
+    },
+    {
+      "argv": [
+        "$WORK/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--no-build-isolation",
+        "--no-deps",
+        "--wheel-dir",
+        "$WORK/wheels",
+        "$WORK/source"
+      ],
+      "exit": 0,
+      "output": "Processing /var/folders/9p/vylgrg7n07g8zk42zjj4vdt80000gn/T/yaradec-git-source-zjg8i83n/source\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: yaradec\n  Building wheel for yaradec (pyproject.toml): started\n  Building wheel for yaradec (pyproject.toml): finished with status 'done'\n  Created wheel for yaradec: filename=yaradec-0.5.0rc3-py3-none-any.whl size=229566 sha256=a4f195a4d03967172c7721cd3817edf1272ecfdce98cf7de308d9e57cf280c89\n  Stored in directory: $TEMP_PATH built yaradec\n"
+    },
+    {
+      "argv": [
+        "$WORK/venv/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-index",
+        "--no-build-isolation",
+        "--no-deps",
+        "--wheel-dir",
+        "$WORK/wheels",
+        "$WORK/source/packages/yaradec-crypto"
+      ],
+      "exit": 0,
+      "output": "Processing /var/folders/9p/vylgrg7n07g8zk42zjj4vdt80000gn/T/yaradec-git-source-zjg8i83n/source/packages/yaradec-crypto\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: yaradec-crypto\n  Building wheel for yaradec-crypto (pyproject.toml): started\n  Building wheel for yaradec-crypto (pyproject.toml): finished with status 'done'\n  Created wheel for yaradec-crypto: filename=yaradec_crypto-0.1.2-py3-none-any.whl size=21768 sha256=5218d327e21ba8904bf67622b0900fdfe4d59834949019d8f39256961f76a610\n  Stored in directory: $TEMP_PATH built yaradec-crypto\n"
+    }
+  ],
+  "matches_qualified_wheels": true
+}

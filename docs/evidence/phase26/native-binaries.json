@@ -1,0 +1,32 @@
+[
+  {
+    "path": "wheelhouse/cffi-2.1.1-cp313-cp313-macosx_11_0_arm64.whl!_cffi_backend.cpython-313-darwin.so",
+    "file": {
+      "exit": 0,
+      "output": "Mach-O 64-bit bundle arm64\n"
+    },
+    "libraries": {
+      "exit": 0,
+      "output": "$TEMP/_cffi_backend.cpython-313-darwin.so:\n\t/usr/lib/libffi.dylib (compatibility version 1.0.0, current version 40.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+    },
+    "signature": {
+      "exit": 0,
+      "output": "Executable=/private$TEMP/_cffi_backend.cpython-313-darwin.so\nIdentifier=_cffi_backend.cpython-313-darwin.so\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1916 flags=0x20002(adhoc,linker-signed) hashes=56+0 location=embedded\nVersionPlatform=1\nVersionMin=720896\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=7e4367e2007587b891c9128c88c2dd84106e5c18\nCandidateCDHashFull sha256=7e4367e2007587b891c9128c88c2dd84106e5c18680189b994ba0e698798dbf9\nHash choices=sha256\nCMSDigest=7e4367e2007587b891c9128c88c2dd84106e5c18680189b994ba0e698798dbf9\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=99056\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=7e4367e2007587b891c9128c88c2dd84106e5c18\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    }
+  },
+  {
+    "path": "wheelhouse/cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl!cryptography/hazmat/bindings/_rust.abi3.so",
+    "file": {
+      "exit": 0,
+      "output": "Mach-O 64-bit dynamically linked shared library arm64\n"
+    },
+    "libraries": {
+      "exit": 0,
+      "output": "$TEMP/_rust.abi3.so:\n\t@rpath/cryptography.hazmat.bindings._rust.abi3.so (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libiconv.2.dylib (compatibility version 7.0.0, current version 7.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n"
+    },
+    "signature": {
+      "exit": 0,
+      "output": "Executable=/private$TEMP/_rust.abi3.so\nIdentifier=libcryptography_rust.dylib\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=82680 flags=0x20002(adhoc,linker-signed) hashes=2580+0 location=embedded\nVersionPlatform=1\nVersionMin=720896\nVersionSDK=984320\nHash type=sha256 size=32\nCandidateCDHash sha256=2049fb4d3ffc9ac5cdaf2f0ae881fd053623c2e5\nCandidateCDHashFull sha256=2049fb4d3ffc9ac5cdaf2f0ae881fd053623c2e55ca4932677bb914064ba89cb\nHash choices=sha256\nCMSDigest=2049fb4d3ffc9ac5cdaf2f0ae881fd053623c2e55ca4932677bb914064ba89cb\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=7634944\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=2049fb4d3ffc9ac5cdaf2f0ae881fd053623c2e5\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    }
+  }
+]

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yaradec-crypto"
+version = "0.1.2"
+description = "Optional offline, supplied-key cryptographic analysis for YaraDec"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["cryptography==51.0.1"]
+
+[project.optional-dependencies]
+local-model = ["mlx-lm==0.32.2; platform_system == 'Darwin' and platform_machine == 'arm64'"]
+
+[project.scripts]
+yaradec-crypto = "yaradec_crypto.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+yaradec_crypto = ["py.typed"]

@@ -1,0 +1,93 @@
+{
+  "properties": {
+    "name": {
+      "default": "interactive",
+      "title": "Name",
+      "type": "string"
+    },
+    "max_input_bytes": {
+      "default": 33554432,
+      "title": "Max Input Bytes",
+      "type": "integer"
+    },
+    "max_artifact_bytes": {
+      "default": 33554432,
+      "title": "Max Artifact Bytes",
+      "type": "integer"
+    },
+    "max_total_bytes": {
+      "default": 67108864,
+      "title": "Max Total Bytes",
+      "type": "integer"
+    },
+    "max_depth": {
+      "default": 3,
+      "title": "Max Depth",
+      "type": "integer"
+    },
+    "max_entries": {
+      "default": 1000,
+      "title": "Max Entries",
+      "type": "integer"
+    },
+    "max_ratio": {
+      "default": 100,
+      "title": "Max Ratio",
+      "type": "integer"
+    },
+    "max_candidates": {
+      "default": 64,
+      "title": "Max Candidates",
+      "type": "integer"
+    },
+    "max_rules": {
+      "default": 10000,
+      "title": "Max Rules",
+      "type": "integer"
+    },
+    "max_patterns": {
+      "default": 50000,
+      "title": "Max Patterns",
+      "type": "integer"
+    },
+    "max_instructions": {
+      "default": 100000,
+      "title": "Max Instructions",
+      "type": "integer"
+    },
+    "max_cfg_nodes": {
+      "default": 25000,
+      "title": "Max Cfg Nodes",
+      "type": "integer"
+    },
+    "max_recursion": {
+      "default": 500,
+      "title": "Max Recursion",
+      "type": "integer"
+    },
+    "max_samples": {
+      "default": 64,
+      "title": "Max Samples",
+      "type": "integer"
+    },
+    "memory_mb": {
+      "default": 1024,
+      "title": "Memory Mb",
+      "type": "integer"
+    },
+    "job_seconds": {
+      "default": 60,
+      "title": "Job Seconds",
+      "type": "integer"
+    },
+    "max_output_bytes": {
+      "default": 33554432,
+      "title": "Max Output Bytes",
+      "type": "integer"
+    }
+  },
+  "title": "Policy",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yaradec:policy:v1"
+}

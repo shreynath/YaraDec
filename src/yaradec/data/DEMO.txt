@@ -1,0 +1,4 @@
+Project-authored benign installation control, MIT license.
+Compiled with exact YARA 4.5.8. Source: demo.yar.
+This controlled fixture is not an external operational holdout.
+Recovery status is distinct from exact compilation, structural evidence and native verification.

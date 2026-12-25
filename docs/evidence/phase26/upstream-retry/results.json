@@ -1,0 +1,20 @@
+[
+  {
+    "version": "4.5.2",
+    "commit": "688268d83983a0d61bb68ef3d8dfd28102b7d1b4",
+    "returncode": 0,
+    "log": "4.5.2.log"
+  },
+  {
+    "version": "4.5.8",
+    "commit": "84b0e3cc0e42f8f8e6b84d19c97ec3ac6ff8aee8",
+    "returncode": 0,
+    "log": "4.5.8.log"
+  },
+  {
+    "version": "4.2.0",
+    "commit": "136794355c51242b595af42309a234846d534e8b",
+    "returncode": 0,
+    "log": "4.2.0.log"
+  }
+]

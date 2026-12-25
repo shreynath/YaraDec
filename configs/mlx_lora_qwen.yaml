@@ -1,0 +1,12 @@
+# Preparation only. Model training is not authorized by this repository state.
+model: mlx-community/Qwen2.5-0.5B-Instruct-4bit
+data: build/synthetic/seed-458-count-1000/mlx
+train: false
+fine_tune_type: lora
+mask_prompt: true
+batch_size: 1
+grad_accumulation_steps: 8
+num_layers: 8
+iters: 600
+learning_rate: 1.0e-5
+adapter_path: build/training-disabled/adapters

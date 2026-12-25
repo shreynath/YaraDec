@@ -1,0 +1,30 @@
+{
+  "schema": "yaradec.pilot-session/v2",
+  "participant_id": "REPLACE_WITH_PSEUDONYM",
+  "external_participant": true,
+  "authorization_confirmed": true,
+  "mode": "local",
+  "session_kind": "blocked",
+  "provenance_classes": ["UNKNOWN"],
+  "started_at": "2026-11-27T00:00:00-06:00",
+  "completed_at": "2026-11-27T00:00:00-06:00",
+  "tasks": [
+    {"task": "install_or_access", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "confirm_readiness", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "submit_artifact", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "retrieve_source", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "inspect_verification", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "export_bundle", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "submit_batch", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "identify_unsupported", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "delete_data", "status": "blocked", "seconds": 0, "notes": ""},
+    {"task": "report_feedback", "status": "blocked", "seconds": 0, "notes": ""}
+  ],
+  "support_interventions": 0,
+  "errors": [],
+  "unexpected_behavior": [],
+  "documentation_confusion": [],
+  "recovery_outcomes": [],
+  "security_privacy_concerns": [],
+  "suggested_improvements": []
+}

@@ -1,0 +1,69 @@
+{
+  "test_only": true,
+  "commands": [
+    {
+      "argv": [
+        "openssl",
+        "genpkey",
+        "-algorithm",
+        "ED25519",
+        "-out",
+        "$TEMP/test.key"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "openssl",
+        "pkey",
+        "-in",
+        "$TEMP/test.key",
+        "-pubout",
+        "-out",
+        "$TEMP/test.pub"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "openssl",
+        "pkeyutl",
+        "-sign",
+        "-rawin",
+        "-inkey",
+        "$TEMP/test.key",
+        "-in",
+        "$PROJECT/build/phase26/final/yaradec-0.5.0rc3-offline-macos-arm64.zip",
+        "-out",
+        "$TEMP/test.sig"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "$PROJECT/.venv/bin/python",
+        "$PROJECT/scripts/verify_release.py",
+        "$PROJECT/build/phase26/final/yaradec-0.5.0rc3-offline-macos-arm64.zip",
+        "--signature",
+        "$TEMP/test.sig",
+        "--trusted-public-key",
+        "$TEMP/test.pub"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"PASS\", \"sha256\": \"c197197ca92324b814e9c8271190bd8f2f741930d739865b451a4d01854710d9\", \"files\": 26, \"authenticity\": \"EXPLICIT_TRUSTED_SIGNATURE\"}\n",
+      "stderr": ""
+    }
+  ],
+  "corrupt_signature_exit": 2,
+  "adhoc_signature_verification": "PASS",
+  "developer_id": "NOT_PROVIDED",
+  "notarization": "NOT_SUBMITTED",
+  "gatekeeper": "NOT_QUALIFIED",
+  "production_manifest_signature": "BLOCKED_NO_TRUSTED_KEY"
+}

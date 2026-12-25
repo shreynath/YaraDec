@@ -1,0 +1,43 @@
+# Runtime payload for the attested 4.5.2 sandbox.
+# The compiler stage is the already built yaradec-yara:4.5.2 image.
+# This file does not replace deploy/native/Dockerfile (4.5.8).
+FROM yaradec-yara:4.5.2 AS build
+
+COPY exact_scanner.c /tmp/exact_scanner.c
+COPY security_probe.c /tmp/security_probe.c
+COPY phase19_nscompile.c /tmp/phase19_nscompile.c
+RUN gcc -std=c11 -O2 -Wall -Wextra -Werror \
+      -DYARA_COMMIT='"688268d83983a0d61bb68ef3d8dfd28102b7d1b4"' \
+      /tmp/exact_scanner.c -lyara -ljansson -lcrypto -o /tmp/exact-scanner \
+    && gcc -std=c11 -O2 -Wall -Wextra -Werror \
+      /tmp/security_probe.c -o /tmp/security-probe \
+    && gcc -std=c11 -O2 -Wall -Wextra -Werror \
+      /tmp/phase19_nscompile.c -lyara -o /tmp/nscompile \
+    && test "$(yara --version)" = "4.5.2" \
+    && test "$(yarac --version)" = "4.5.2" \
+    && ldd /tmp/exact-scanner \
+    && ldd /tmp/nscompile
+
+FROM ubuntu:24.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libjansson4 libmagic1 libssl3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 scanner \
+    && useradd --no-create-home --uid 10001 --gid 10001 --shell /usr/sbin/nologin scanner
+COPY --from=build /usr/local/bin/yara /usr/local/bin/yara
+COPY --from=build /usr/local/bin/yarac /usr/local/bin/yarac
+COPY --from=build /usr/local/lib/libyara.so* /usr/local/lib/
+COPY --from=build /tmp/exact-scanner /opt/yaradec/exact-scanner
+COPY --from=build /tmp/security-probe /opt/yaradec/security-probe
+COPY --from=build /tmp/nscompile /opt/yaradec/nscompile
+COPY job.sh /opt/yaradec/job
+RUN chmod 0555 /opt/yaradec/job /opt/yaradec/exact-scanner \
+      /opt/yaradec/security-probe /opt/yaradec/nscompile \
+      /usr/local/bin/yara /usr/local/bin/yarac \
+    && ldconfig
+LABEL org.opencontainers.image.title="YaraDec exact native sandbox payload" \
+      org.opencontainers.image.version="4.5.2-phase19" \
+      io.yaradec.yara.commit="688268d83983a0d61bb68ef3d8dfd28102b7d1b4"
+USER 10001:10001
+ENTRYPOINT ["timeout", "-s", "KILL", "55", "/opt/yaradec/job"]

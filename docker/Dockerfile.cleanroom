@@ -1,0 +1,24 @@
+FROM yaradec-yara:4.5.8
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-pip python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+COPY requirements-lock.txt pyproject.toml README.md ./
+COPY src ./src
+COPY tests ./tests
+COPY scripts ./scripts
+COPY native ./native
+COPY configs ./configs
+COPY research ./research
+
+RUN python3 -m venv /opt/yaradec-venv \
+    && /opt/yaradec-venv/bin/pip install --no-cache-dir -r requirements-lock.txt \
+    && /opt/yaradec-venv/bin/pip install --no-cache-dir --no-deps -e .
+
+ENV PATH="/opt/yaradec-venv/bin:${PATH}"
+
+CMD ["bash", "scripts/cleanroom_verify.sh"]

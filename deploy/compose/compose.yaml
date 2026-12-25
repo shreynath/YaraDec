@@ -1,0 +1,101 @@
+name: yaradec-phase10
+x-env: &env
+  YARADEC_DATABASE_URL: postgresql://yaradec:${POSTGRES_PASSWORD:?required}@postgres:5432/yaradec
+  YARADEC_S3_ENDPOINT: http://objects:8333
+  YARADEC_S3_ACCESS_KEY: ${S3_ACCESS_KEY:?required}
+  YARADEC_S3_SECRET_KEY: ${S3_SECRET_KEY:?required}
+  YARADEC_TOKEN_HASHES: ${TOKEN_HASHES:?required}
+  YARADEC_NATIVE_VERIFICATION: ${YARADEC_NATIVE_VERIFICATION:-disabled}
+x-app: &app
+  image: yaradec:0.4.1-local
+  build:
+    context: ../..
+    dockerfile: deploy/compose/Dockerfile
+  user: '10001:10001'
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  mem_limit: 1536m
+  cpus: 2
+  tmpfs: ['/tmp:rw,nosuid,nodev,noexec,size=512m,mode=1777']
+  environment: *env
+  networks: [backend]
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:17.5-bookworm
+    environment:
+      POSTGRES_DB: yaradec
+      POSTGRES_USER: yaradec
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes: ['database:/var/lib/postgresql/data']
+    networks: [backend]
+    healthcheck:
+      test: ['CMD-SHELL','pg_isready -U yaradec -d yaradec']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    mem_limit: 512m
+    pids_limit: 100
+    restart: unless-stopped
+  storage-init:
+    <<: *app
+    user: '0:0'
+    cap_add: [CHOWN]
+    command: ['python','-c','import os; os.chown("/data",10001,10001); [(os.chown(os.path.join(r,n),10001,10001)) for r,ds,fs in os.walk("/data") for n in ds+fs]']
+    volumes: ['objects:/data']
+    restart: 'no'
+  objects:
+    image: chrislusf/seaweedfs:3.85
+    user: '10001:10001'
+    command: ['server','-dir=/data','-s3','-s3.port=8333','-s3.config=/run/secrets/s3.json','-ip=objects','-ip.bind=0.0.0.0','-volume.max=16','-master.volumeSizeLimitMB=128','-filer.exposeDirectoryData=false']
+    secrets:
+      - source: s3_credentials
+        target: s3.json
+    volumes: ['objects:/data']
+    networks: [backend]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ['/tmp:size=64m']
+    mem_limit: 512m
+    pids_limit: 128
+    depends_on:
+      storage-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+  migrate:
+    <<: *app
+    command: ['python','-m','yaradec.service.initialize']
+    depends_on:
+      postgres: {condition: service_healthy}
+      objects: {condition: service_started}
+    restart: 'no'
+  api:
+    <<: *app
+    networks: [backend, frontend]
+    ports: ['127.0.0.1:${API_PORT:-8745}:8000']
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ['CMD','python','-c','import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/ready",timeout=3)']
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    <<: *app
+    command: ['python','-m','yaradec.service.worker']
+    stop_grace_period: 10s
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+volumes:
+  database:
+  objects:
+networks:
+  frontend: {}
+  backend:
+    internal: true
+
+secrets:
+  s3_credentials:
+    file: ../../build/phase10/s3-credentials.json

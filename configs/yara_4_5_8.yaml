@@ -1,0 +1,37 @@
+# Verified against VirusTotal/yara tag v4.5.8.
+# See docs/FORMAT_NOTES.md before changing a value.
+target_version: "4.5.8"
+arena_file_version: 21
+magic: "YARA"
+endian: little
+pointer_width_bytes: 8
+section_count: 12
+header_bytes: 6
+section_table_entry_bytes: 12
+arena_ref_bytes: 8
+null_ref: [4294967295, 4294967295]
+max_arena_buffers: 16
+sections:
+  - NAMESPACES
+  - RULES
+  - METAS
+  - STRINGS
+  - EXTERNAL_VARIABLES
+  - SZ_POOL
+  - CODE
+  - RE_CODE
+  - AC_TRANSITION_TABLE
+  - AC_STATE_MATCHES_TABLE
+  - AC_STATE_MATCHES_POOL
+  - SUMMARY
+structure_sizes_64bit:
+  YR_NAMESPACE: 16
+  YR_META: 32
+  YR_STRING: 56
+  YR_RULE: 56
+  YR_SUMMARY: 12
+  YR_EXTERNAL_VARIABLE: 24
+limits:
+  max_file_bytes: 33554432
+  max_instructions: 100000
+  max_relocations: 1000000

@@ -1,0 +1,15 @@
+{
+  "schema": "yaradec.operator-approval/v1",
+  "approval_granted": false,
+  "incident_channel_approved": false,
+  "deployment_owner": "",
+  "approved_host_network": "",
+  "tls_trust_model": "",
+  "identity_model": "",
+  "data_policy": "",
+  "incident_contact": "",
+  "sandbox_host": "",
+  "operational_owner": "",
+  "signed_at": null,
+  "signoffs": {"deployment": "", "security": "", "data_privacy": "", "research": ""}
+}

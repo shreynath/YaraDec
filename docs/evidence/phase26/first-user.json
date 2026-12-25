@@ -1,0 +1,920 @@
+{
+  "schema": "yaradec.phase26-first-user/v1",
+  "status": "PASS",
+  "steps": [
+    {
+      "step": "diagnostics",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "diagnose"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"schema\": \"yaradec.diagnostics/v1\",\n  \"version\": \"0.5.0rc3\",\n  \"python\": \"3.13.5\",\n  \"platform\": \"Darwin\",\n  \"architecture\": \"arm64\",\n  \"core\": \"AVAILABLE_OFFLINE\",\n  \"crypto\": \"INSTALLED\",\n  \"model\": \"OPTIONAL_NOT_LOADED\",\n  \"network_used\": false,\n  \"native_verification\": \"NOT_AUTHORIZED_BY_DIAGNOSTIC\",\n  \"next_step\": \"Exact native jobs need an accepted Linux host-specific attestation.\"\n}\n",
+      "stderr": "",
+      "generated_files": []
+    },
+    {
+      "step": "capabilities",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "capabilities"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"schema\": \"yaradec.capabilities/v1\",\n  \"product_version\": \"0.5.0rc3\",\n  \"sdk_api_version\": 1,\n  \"core\": {\n    \"formats\": [\n      {\n        \"arena\": 21,\n        \"compilers\": [\n          \"4.5.2\",\n          \"4.5.8\"\n        ],\n        \"layout\": \"64-bit little-endian;12 sections\",\n        \"commands\": [\n          \"detect\",\n          \"analyze\",\n          \"recover\"\n        ],\n        \"compiler_provenance\": \"Arena version alone does not identify producer version\"\n      },\n      {\n        \"arena\": 19,\n        \"compiler\": \"4.2.0\",\n        \"status\": \"EXPERIMENTAL_PARTIAL\",\n        \"command\": \"legacy-recover\",\n        \"limits\": [\n          \"loops\",\n          \"zero quantifiers\",\n          \"unknown variants\",\n          \"deep expressions\"\n        ]\n      }\n    ],\n    \"patterns\": [\n      \"literal\",\n      \"supported regex/hex graphs\",\n      \"bounded XOR inversion\",\n      \"standard Base64 ambiguity recovery\"\n    ],\n    \"modules\": \"Recognized references may render; import order and environment need separate checks\",\n    \"rendering\": \"Canonical source; original spelling and comments are not recovered\",\n    \"limits\": [\n      \"unsupported graphs fail closed\",\n      \"not universal compiled-YARA compatibility\",\n      \"production analyze remains modern-only\"\n    ]\n  },\n  \"verify\": {\n    \"static_command\": \"compare-artifacts LEFT RIGHT\",\n    \"exact_command\": \"analyze INPUT --verify exact\",\n    \"source_rendering\": \"NOT_VERIFIED\",\n    \"exact_compilation\": \"Separate pinned-compiler evidence\",\n    \"structural_comparison\": \"Scoped bodies, global properties and external defaults\",\n    \"restricted_proof\": \"Only supported models with explicit assumptions\",\n    \"native_runtime\": \"Requires accepted Linux image/host/boot/runtime/expiry attestation\",\n    \"local_default\": \"UNAVAILABLE without native verification configuration\",\n    \"legacy_validate_command\": \"Research compatibility only; --trust-compiled asserts self-compiled trusted input\",\n    \"limitations\": [\n      \"finite native agreement is not universal equivalence\",\n      \"Mailstrix whole-artifact equivalence remains inconclusive\"\n    ]\n  },\n  \"crypto\": {\n    \"distribution\": \"yaradec-crypto==0.1.2\",\n    \"commands\": \"yaradec crypto / yaradec-crypto\",\n    \"formats\": [\n      {\n        \"format\": \"PEM/DER RSA PKCS1/PKCS8\",\n        \"recognition\": \"PARSE\",\n        \"decryption\": \"SUPPLIED_PRIVATE_KEY\",\n        \"limits\": \"No key bytes in metadata\"\n      },\n      {\n        \"format\": \"Encrypted PKCS8\",\n        \"recognition\": \"RECOGNIZE_AND_LOAD_WITH_PASSWORD\",\n        \"decryption\": \"PASSWORD_REQUIRED\",\n        \"limits\": \"No password guessing\"\n      },\n      {\n        \"format\": \"X.509\",\n        \"recognition\": \"PARSE\",\n        \"decryption\": \"NOT_A_DECRYPTION_FORMAT\",\n        \"limits\": \"No trust/chain validation\"\n      },\n      {\n        \"format\": \"RSA-OAEP\",\n        \"recognition\": \"EXPLICIT_ENVELOPE\",\n        \"decryption\": \"2048/3072/4096; SHA256/384/512\",\n        \"limits\": \"Padding-valid bytes remain unauthenticated\"\n      },\n      {\n        \"format\": \"A128GCM/A256GCM\",\n        \"recognition\": \"EXPLICIT_ENVELOPE\",\n        \"decryption\": \"AEAD_VERIFIED\",\n        \"limits\": \"12-byte nonce;16-byte tag\"\n      },\n      {\n        \"format\": \"C20P\",\n        \"recognition\": \"EXPLICIT_ENVELOPE\",\n        \"decryption\": \"AEAD_VERIFIED\",\n        \"limits\": \"32-byte key;12-byte nonce;16-byte tag\"\n      },\n      {\n        \"format\": \"RSA-OAEP+A256GCM\",\n        \"recognition\": \"EXPLICIT_ENVELOPE\",\n        \"decryption\": \"AEAD_VERIFIED\",\n        \"limits\": \"Private key and exact OAEP parameters\"\n      },\n      {\n        \"format\": \"JWE compact\",\n        \"recognition\": \"RESTRICTED_SUBSET\",\n        \"decryption\": \"dir/RSA-OAEP-256 with A128GCM/A256GCM\",\n        \"limits\": \"No additional headers/compression\"\n      },\n      {\n        \"format\": \"A256CBC-PKCS7\",\n        \"recognition\": \"EXPLICIT_ENVELOPE\",\n        \"decryption\": \"UNAUTHENTICATED_OPT_IN\",\n        \"limits\": \"Not verified success\"\n      },\n      {\n        \"format\": \"OpenPGP\",\n        \"recognition\": \"FRAMING_OR_ARMOR_HEADER_ONLY\",\n        \"decryption\": \"UNSUPPORTED\",\n        \"limits\": \"No semantic/integrity validation\"\n      },\n      {\n        \"format\": \"OpenSSL Salted__\",\n        \"recognition\": \"HEADER_ONLY\",\n        \"decryption\": \"UNSUPPORTED\",\n        \"limits\": \"Cipher/KDF unknown\"\n      },\n      {\n        \"format\": \"Base64/hex\",\n        \"recognition\": \"EXPLICIT_TRANSFORM\",\n        \"decryption\": \"NOT_ENCRYPTION\",\n        \"limits\": \"No recursive automatic decoding\"\n      },\n      {\n        \"format\": \"gzip\",\n        \"recognition\": \"BOUNDED_SINGLE_MEMBER\",\n        \"decryption\": \"NOT_ENCRYPTION\",\n        \"limits\": \"Output limit and trailing-data rejection\"\n      },\n      {\n        \"format\": \"Opaque ciphertext/digests\",\n        \"recognition\": \"UNKNOWN\",\n        \"decryption\": \"KEY_AND_PARAMETERS_REQUIRED\",\n        \"limits\": \"No entropy inference or hash reversal\"\n      }\n    ],\n    \"maximum_input_bytes\": 16777216,\n    \"maximum_key_container_bytes\": 65536,\n    \"maximum_code_bytes\": 262144,\n    \"largest_phase25_roundtrip_plaintext_bytes\": 1048576,\n    \"sender_authentication\": \"Not established by OAEP or AEAD alone\",\n    \"no_key\": \"KEY_REQUIRED; no password cracking or keyless RSA break\"\n  },\n  \"models\": {\n    \"default\": \"DISABLED\",\n    \"hardware_tested\": \"M4 Pro 24GiB; MLX local quantized inference\",\n    \"tasks\": \"Experimental public-fact interpretation and parameter diagnosis\",\n    \"phase24_workflow_final_cases\": 28,\n    \"strict_accepted_adapter\": 0,\n    \"strict_accepted_7b\": 0,\n    \"incremental_value\": 0,\n    \"abstention_reliability\": \"INSUFFICIENT\",\n    \"training\": \"NOT_JUSTIFIED\",\n    \"gate\": \"Model proposals never bypass deterministic verification or execute decryption\"\n  },\n  \"platforms\": {\n    \"offline_distribution\": \"macOS arm64 Python3.13 tested\",\n    \"native_validation\": \"recorded Linux aarch64 environment only\",\n    \"windows\": \"UNTESTED\",\n    \"generic_linux\": \"UNQUALIFIED\"\n  },\n  \"publication\": \"UNPUBLISHED\",\n  \"hosted_beta\": \"NOT_APPROVED\"\n}\n",
+      "stderr": "",
+      "generated_files": []
+    },
+    {
+      "step": "benign_fixture",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "demo",
+        "--output-dir",
+        "demo"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\"status\": \"DEMO_CREATED\", \"source\": \"PROJECT_AUTHORED_CONTROL\", \"verification\": \"NOT_RUN\", \"files\": [\"demo.yarc\", \"demo.yar\", \"DEMO.txt\"]}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        }
+      ]
+    },
+    {
+      "step": "identify",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "detect",
+        "demo/demo.yarc",
+        "--output",
+        "results",
+        "--json"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"schema\": \"yaradec.analysis/v1\",\n  \"input_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n  \"discovery\": {\n    \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n    \"size\": 6963,\n    \"container_type\": \"classic-yara-arena\",\n    \"status\": \"SUPPORTED_COMPILED_YARA\",\n    \"diagnostics\": [],\n    \"lineage\": [\n      {\n        \"path\": [],\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"size\": 6963,\n        \"container_type\": \"classic-yara-arena\"\n      }\n    ],\n    \"schema\": \"yaradec.production/v1\",\n    \"candidates\": [\n      {\n        \"parent_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"container_path\": [],\n        \"offset\": 0,\n        \"length\": 6963,\n        \"status\": \"SUPPORTED_COMPILED_YARA\",\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"arena_version\": 21,\n        \"section_count\": 12,\n        \"byte_order\": \"little\",\n        \"backend\": \"classic-4.5.8/v1\",\n        \"format\": \"classic-yara-arena\",\n        \"format_confidence\": \"structural\",\n        \"boundary_confidence\": \"declared-extent\",\n        \"structural_validation\": \"arena-and-summary-passed\",\n        \"evidence\": [\n          \"complete file/member stream\",\n          \"canonical section extents\",\n          \"relocation sites and targets\",\n          \"summary/record counts\",\n          \"condition halt\",\n          \"unique relocation sites\"\n        ],\n        \"limitations\": [\n          \"Structural validity is not safety to load in libyara\"\n        ]\n      }\n    ]\n  },\n  \"recoveries\": [],\n  \"policy\": {\n    \"name\": \"interactive\",\n    \"max_input_bytes\": 33554432,\n    \"max_artifact_bytes\": 33554432,\n    \"max_total_bytes\": 67108864,\n    \"max_depth\": 3,\n    \"max_entries\": 1000,\n    \"max_ratio\": 100,\n    \"max_candidates\": 64,\n    \"max_rules\": 10000,\n    \"max_patterns\": 50000,\n    \"max_instructions\": 100000,\n    \"max_relocations\": 1000000,\n    \"max_cfg_nodes\": 25000,\n    \"max_recursion\": 500,\n    \"max_samples\": 64,\n    \"memory_mb\": 1024,\n    \"job_seconds\": 60,\n    \"max_output_bytes\": 33554432\n  },\n  \"verify_requested\": \"none\",\n  \"status\": \"SUPPORTED_COMPILED_YARA\",\n  \"result_id\": \"d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b\",\n  \"duration_seconds\": 0.11655237502418458,\n  \"cache_hit\": false,\n  \"input\": \"demo/demo.yarc\"\n}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "recover",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "analyze",
+        "demo/demo.yarc",
+        "--output",
+        "results",
+        "--json"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"schema\": \"yaradec.analysis/v1\",\n  \"input_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n  \"discovery\": {\n    \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n    \"size\": 6963,\n    \"container_type\": \"classic-yara-arena\",\n    \"status\": \"SUPPORTED_COMPILED_YARA\",\n    \"diagnostics\": [],\n    \"lineage\": [\n      {\n        \"path\": [],\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"size\": 6963,\n        \"container_type\": \"classic-yara-arena\"\n      }\n    ],\n    \"schema\": \"yaradec.production/v1\",\n    \"candidates\": [\n      {\n        \"parent_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"container_path\": [],\n        \"offset\": 0,\n        \"length\": 6963,\n        \"status\": \"SUPPORTED_COMPILED_YARA\",\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"arena_version\": 21,\n        \"section_count\": 12,\n        \"byte_order\": \"little\",\n        \"backend\": \"classic-4.5.8/v1\",\n        \"format\": \"classic-yara-arena\",\n        \"format_confidence\": \"structural\",\n        \"boundary_confidence\": \"declared-extent\",\n        \"structural_validation\": \"arena-and-summary-passed\",\n        \"evidence\": [\n          \"complete file/member stream\",\n          \"canonical section extents\",\n          \"relocation sites and targets\",\n          \"summary/record counts\",\n          \"condition halt\",\n          \"unique relocation sites\"\n        ],\n        \"limitations\": [\n          \"Structural validity is not safety to load in libyara\"\n        ]\n      }\n    ]\n  },\n  \"recoveries\": [\n    {\n      \"artifact_id\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n      \"status\": \"RECONSTRUCTED\",\n      \"sources\": {\n        \"default\": \"rule Literal_Modifiers\\n{\\n    strings:\\n        $alpha = \\\"alpha\\\" ascii wide nocase fullword\\n        $beta = \\\"beta\\\" private\\n    condition:\\n        $alpha and #beta >= 0\\n}\\n\\nrule Numeric_Reads\\n{\\n    condition:\\n        filesize >= 4 and uint16(0) + 1 == 16962 and not uint8(3) != 67\\n}\\n\\nrule String_Positions\\n{\\n    strings:\\n        $needle = \\\"needle\\\"\\n    condition:\\n        $needle at 0 or #needle > 1 and @needle < 64 and !needle == 6\\n}\\n\\nrule Referenced_Rules\\n{\\n    condition:\\n        Literal_Modifiers or Numeric_Reads\\n}\\n\"\n      },\n      \"rules\": [\n        {\n          \"identifier\": \"Literal_Modifiers\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"and\",\n            \"value\": null,\n            \"origin\": 37,\n            \"args\": [\n              {\n                \"kind\": \"found\",\n                \"value\": null,\n                \"origin\": 18,\n                \"args\": [\n                  {\n                    \"kind\": \"string\",\n                    \"value\": \"$alpha\",\n                    \"origin\": 9,\n                    \"args\": []\n                  }\n                ]\n              },\n              {\n                \"kind\": \"ge\",\n                \"value\": null,\n                \"origin\": 36,\n                \"args\": [\n                  {\n                    \"kind\": \"count\",\n                    \"value\": null,\n                    \"origin\": 33,\n                    \"args\": [\n                      {\n                        \"kind\": \"string\",\n                        \"value\": \"$beta\",\n                        \"origin\": 24,\n                        \"args\": []\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"int\",\n                    \"value\": 0,\n                    \"origin\": 34,\n                    \"args\": []\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": [\n            {\n              \"identifier\": \"$alpha\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            },\n            {\n              \"identifier\": \"$beta\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            }\n          ]\n        },\n        {\n          \"identifier\": \"Numeric_Reads\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"and\",\n            \"value\": null,\n            \"origin\": 88,\n            \"args\": [\n              {\n                \"kind\": \"and\",\n                \"value\": null,\n                \"origin\": 75,\n                \"args\": [\n                  {\n                    \"kind\": \"ge\",\n                    \"value\": null,\n                    \"origin\": 59,\n                    \"args\": [\n                      {\n                        \"kind\": \"filesize\",\n                        \"value\": null,\n                        \"origin\": 56,\n                        \"args\": []\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 4,\n                        \"origin\": 57,\n                        \"args\": []\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"eq\",\n                    \"value\": null,\n                    \"origin\": 74,\n                    \"args\": [\n                      {\n                        \"kind\": \"add\",\n                        \"value\": null,\n                        \"origin\": 70,\n                        \"args\": [\n                          {\n                            \"kind\": \"read\",\n                            \"value\": \"uint16\",\n                            \"origin\": 67,\n                            \"args\": [\n                              {\n                                \"kind\": \"int\",\n                                \"value\": 0,\n                                \"origin\": 65,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 68,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 16962,\n                        \"origin\": 71,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              },\n              {\n                \"kind\": \"not\",\n                \"value\": null,\n                \"origin\": 87,\n                \"args\": [\n                  {\n                    \"kind\": \"ne\",\n                    \"value\": null,\n                    \"origin\": 86,\n                    \"args\": [\n                      {\n                        \"kind\": \"read\",\n                        \"value\": \"uint8\",\n                        \"origin\": 83,\n                        \"args\": [\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 3,\n                            \"origin\": 81,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 67,\n                        \"origin\": 84,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": []\n        },\n        {\n          \"identifier\": \"String_Positions\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"or\",\n            \"value\": null,\n            \"origin\": 179,\n            \"args\": [\n              {\n                \"kind\": \"found_at\",\n                \"value\": null,\n                \"origin\": 118,\n                \"args\": [\n                  {\n                    \"kind\": \"string\",\n                    \"value\": \"$needle\",\n                    \"origin\": 109,\n                    \"args\": []\n                  },\n                  {\n                    \"kind\": \"int\",\n                    \"value\": 0,\n                    \"origin\": 107,\n                    \"args\": []\n                  }\n                ]\n              },\n              {\n                \"kind\": \"and\",\n                \"value\": null,\n                \"origin\": 178,\n                \"args\": [\n                  {\n                    \"kind\": \"and\",\n                    \"value\": null,\n                    \"origin\": 157,\n                    \"args\": [\n                      {\n                        \"kind\": \"gt\",\n                        \"value\": null,\n                        \"origin\": 136,\n                        \"args\": [\n                          {\n                            \"kind\": \"count\",\n                            \"value\": null,\n                            \"origin\": 133,\n                            \"args\": [\n                              {\n                                \"kind\": \"string\",\n                                \"value\": \"$needle\",\n                                \"origin\": 124,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 134,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"lt\",\n                        \"value\": null,\n                        \"origin\": 156,\n                        \"args\": [\n                          {\n                            \"kind\": \"offset\",\n                            \"value\": null,\n                            \"origin\": 153,\n                            \"args\": [\n                              {\n                                \"kind\": \"string\",\n                                \"value\": \"$needle\",\n                                \"origin\": 144,\n                                \"args\": []\n                              },\n                              {\n                                \"kind\": \"int\",\n                                \"value\": 1,\n                                \"origin\": 142,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 64,\n                            \"origin\": 154,\n                            \"args\": []\n                          }\n                        ]\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"eq\",\n                    \"value\": null,\n                    \"origin\": 177,\n                    \"args\": [\n                      {\n                        \"kind\": \"length\",\n                        \"value\": null,\n                        \"origin\": 174,\n                        \"args\": [\n                          {\n                            \"kind\": \"string\",\n                            \"value\": \"$needle\",\n                            \"origin\": 165,\n                            \"args\": []\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 163,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 6,\n                        \"origin\": 175,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": [\n            {\n              \"identifier\": \"$needle\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            }\n          ]\n        },\n        {\n          \"identifier\": \"Referenced_Rules\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"or\",\n            \"value\": null,\n            \"origin\": 221,\n            \"args\": [\n              {\n                \"kind\": \"rule\",\n                \"value\": \"Literal_Modifiers\",\n                \"origin\": 198,\n                \"args\": []\n              },\n              {\n                \"kind\": \"rule\",\n                \"value\": \"Numeric_Reads\",\n                \"origin\": 212,\n                \"args\": []\n              }\n            ]\n          },\n          \"patterns\": []\n        }\n      ],\n      \"compilation_manifest\": {\n        \"namespaces\": [\n          {\n            \"namespace\": \"default\",\n            \"source_key\": \"default\"\n          }\n        ],\n        \"externals\": [],\n        \"imports\": []\n      },\n      \"condition_disassembly\": [\n        {\n          \"offset\": 0,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c2f00000000000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 47,\n          \"rule_index\": 0,\n          \"immediate\": 47,\n          \"reference\": null\n        },\n        {\n          \"offset\": 9,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 0\n          }\n        },\n        {\n          \"offset\": 18,\n          \"opcode\": 22,\n          \"name\": \"OP_FOUND\",\n          \"length\": 1,\n          \"raw\": \"16\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 19,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f13000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 38,\n          \"rule_index\": null,\n          \"immediate\": 19,\n          \"reference\": null\n        },\n        {\n          \"offset\": 24,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000038000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 56\n          }\n        },\n        {\n          \"offset\": 33,\n          \"opcode\": 20,\n          \"name\": \"OP_COUNT\",\n          \"length\": 1,\n          \"raw\": \"14\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 34,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 36,\n          \"opcode\": 105,\n          \"name\": \"OP_INT_GE\",\n          \"length\": 1,\n          \"raw\": \"69\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 37,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 38,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0000000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 0,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 47,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c3300000001000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 98,\n          \"rule_index\": 1,\n          \"immediate\": 51,\n          \"reference\": null\n        },\n        {\n          \"offset\": 56,\n          \"opcode\": 37,\n          \"name\": \"OP_FILESIZE\",\n          \"length\": 1,\n          \"raw\": \"25\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 57,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f04\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 4,\n          \"reference\": null\n        },\n        {\n          \"offset\": 59,\n          \"opcode\": 105,\n          \"name\": \"OP_INT_GE\",\n          \"length\": 1,\n          \"raw\": \"69\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 60,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f10000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 76,\n          \"rule_index\": null,\n          \"immediate\": 16,\n          \"reference\": null\n        },\n        {\n          \"offset\": 65,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 67,\n          \"opcode\": 244,\n          \"name\": \"OP_UINT16\",\n          \"length\": 1,\n          \"raw\": \"f4\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 68,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 70,\n          \"opcode\": 106,\n          \"name\": \"OP_INT_ADD\",\n          \"length\": 1,\n          \"raw\": \"6a\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 71,\n          \"opcode\": 64,\n          \"name\": \"OP_PUSH_16\",\n          \"length\": 3,\n          \"raw\": \"404242\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 16962,\n          \"reference\": null\n        },\n        {\n          \"offset\": 74,\n          \"opcode\": 100,\n          \"name\": \"OP_INT_EQ\",\n          \"length\": 1,\n          \"raw\": \"64\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 75,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 76,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f0d000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 89,\n          \"rule_index\": null,\n          \"immediate\": 13,\n          \"reference\": null\n        },\n        {\n          \"offset\": 81,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f03\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 3,\n          \"reference\": null\n        },\n        {\n          \"offset\": 83,\n          \"opcode\": 243,\n          \"name\": \"OP_UINT8\",\n          \"length\": 1,\n          \"raw\": \"f3\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 84,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f43\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 67,\n          \"reference\": null\n        },\n        {\n          \"offset\": 86,\n          \"opcode\": 101,\n          \"name\": \"OP_INT_NEQ\",\n          \"length\": 1,\n          \"raw\": \"65\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 87,\n          \"opcode\": 3,\n          \"name\": \"OP_NOT\",\n          \"length\": 1,\n          \"raw\": \"03\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 88,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 89,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0100000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 1,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 98,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c5b00000002000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 189,\n          \"rule_index\": 2,\n          \"immediate\": 91,\n          \"reference\": null\n        },\n        {\n          \"offset\": 107,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 109,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 118,\n          \"opcode\": 23,\n          \"name\": \"OP_FOUND_AT\",\n          \"length\": 1,\n          \"raw\": \"17\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 119,\n          \"opcode\": 49,\n          \"name\": \"OP_JTRUE\",\n          \"length\": 5,\n          \"raw\": \"313d000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 180,\n          \"rule_index\": null,\n          \"immediate\": 61,\n          \"reference\": null\n        },\n        {\n          \"offset\": 124,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 133,\n          \"opcode\": 20,\n          \"name\": \"OP_COUNT\",\n          \"length\": 1,\n          \"raw\": \"14\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 134,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 136,\n          \"opcode\": 103,\n          \"name\": \"OP_INT_GT\",\n          \"length\": 1,\n          \"raw\": \"67\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 137,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f15000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 158,\n          \"rule_index\": null,\n          \"immediate\": 21,\n          \"reference\": null\n        },\n        {\n          \"offset\": 142,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 144,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 153,\n          \"opcode\": 25,\n          \"name\": \"OP_OFFSET\",\n          \"length\": 1,\n          \"raw\": \"19\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 154,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f40\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 64,\n          \"reference\": null\n        },\n        {\n          \"offset\": 156,\n          \"opcode\": 102,\n          \"name\": \"OP_INT_LT\",\n          \"length\": 1,\n          \"raw\": \"66\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 157,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 158,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f15000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 179,\n          \"rule_index\": null,\n          \"immediate\": 21,\n          \"reference\": null\n        },\n        {\n          \"offset\": 163,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 165,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 174,\n          \"opcode\": 21,\n          \"name\": \"OP_LENGTH\",\n          \"length\": 1,\n          \"raw\": \"15\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 175,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f06\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 6,\n          \"reference\": null\n        },\n        {\n          \"offset\": 177,\n          \"opcode\": 100,\n          \"name\": \"OP_INT_EQ\",\n          \"length\": 1,\n          \"raw\": \"64\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 178,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 179,\n          \"opcode\": 2,\n          \"name\": \"OP_OR\",\n          \"length\": 1,\n          \"raw\": \"02\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 180,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0200000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 2,\n          \"immediate\": 2,\n          \"reference\": null\n        },\n        {\n          \"offset\": 189,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c2a00000003000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 231,\n          \"rule_index\": 3,\n          \"immediate\": 42,\n          \"reference\": null\n        },\n        {\n          \"offset\": 198,\n          \"opcode\": 27,\n          \"name\": \"OP_PUSH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1b0000000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 0,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 207,\n          \"opcode\": 49,\n          \"name\": \"OP_JTRUE\",\n          \"length\": 5,\n          \"raw\": \"310f000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 222,\n          \"rule_index\": null,\n          \"immediate\": 15,\n          \"reference\": null\n        },\n        {\n          \"offset\": 212,\n          \"opcode\": 27,\n          \"name\": \"OP_PUSH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1b0100000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 1,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 221,\n          \"opcode\": 2,\n          \"name\": \"OP_OR\",\n          \"length\": 1,\n          \"raw\": \"02\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 222,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0300000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 3,\n          \"immediate\": 3,\n          \"reference\": null\n        },\n        {\n          \"offset\": 231,\n          \"opcode\": 255,\n          \"name\": \"OP_HALT\",\n          \"length\": 1,\n          \"raw\": \"ff\",\n          \"flow\": \"halt\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        }\n      ],\n      \"verification\": {\n        \"checks\": [\n          {\n            \"property\": \"inspection\",\n            \"passed\": true\n          },\n          {\n            \"property\": \"reconstructed\",\n            \"passed\": true\n          }\n        ],\n        \"limitations\": [\n          \"Reconstruction is not an equivalence guarantee.\"\n        ]\n      },\n      \"diagnostics\": [],\n      \"backend\": \"classic-4.5.8/v1\",\n      \"compiler_version\": null,\n      \"compiler_version_note\": \"Arena version does not identify the original compiler release.\",\n      \"decompiler_version\": \"0.5.0rc3\",\n      \"duration_seconds\": 0.0069712919648736715,\n      \"peak_rss_bytes\": 24182784,\n      \"schema\": \"yaradec.production/v1\"\n    }\n  ],\n  \"policy\": {\n    \"name\": \"interactive\",\n    \"max_input_bytes\": 33554432,\n    \"max_artifact_bytes\": 33554432,\n    \"max_total_bytes\": 67108864,\n    \"max_depth\": 3,\n    \"max_entries\": 1000,\n    \"max_ratio\": 100,\n    \"max_candidates\": 64,\n    \"max_rules\": 10000,\n    \"max_patterns\": 50000,\n    \"max_instructions\": 100000,\n    \"max_relocations\": 1000000,\n    \"max_cfg_nodes\": 25000,\n    \"max_recursion\": 500,\n    \"max_samples\": 64,\n    \"memory_mb\": 1024,\n    \"job_seconds\": 60,\n    \"max_output_bytes\": 33554432\n  },\n  \"verify_requested\": \"none\",\n  \"status\": \"SUPPORTED_COMPILED_YARA\",\n  \"result_id\": \"e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a\",\n  \"duration_seconds\": 0.11737250001169741,\n  \"cache_hit\": false,\n  \"input\": \"demo/demo.yarc\"\n}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "inspect_status",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "report",
+        "e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+        "--store",
+        "results"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"schema\": \"yaradec.analysis/v1\",\n  \"input_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n  \"discovery\": {\n    \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n    \"size\": 6963,\n    \"container_type\": \"classic-yara-arena\",\n    \"status\": \"SUPPORTED_COMPILED_YARA\",\n    \"diagnostics\": [],\n    \"lineage\": [\n      {\n        \"path\": [],\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"size\": 6963,\n        \"container_type\": \"classic-yara-arena\"\n      }\n    ],\n    \"schema\": \"yaradec.production/v1\",\n    \"candidates\": [\n      {\n        \"parent_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"container_path\": [],\n        \"offset\": 0,\n        \"length\": 6963,\n        \"status\": \"SUPPORTED_COMPILED_YARA\",\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"arena_version\": 21,\n        \"section_count\": 12,\n        \"byte_order\": \"little\",\n        \"backend\": \"classic-4.5.8/v1\",\n        \"format\": \"classic-yara-arena\",\n        \"format_confidence\": \"structural\",\n        \"boundary_confidence\": \"declared-extent\",\n        \"structural_validation\": \"arena-and-summary-passed\",\n        \"evidence\": [\n          \"complete file/member stream\",\n          \"canonical section extents\",\n          \"relocation sites and targets\",\n          \"summary/record counts\",\n          \"condition halt\",\n          \"unique relocation sites\"\n        ],\n        \"limitations\": [\n          \"Structural validity is not safety to load in libyara\"\n        ]\n      }\n    ]\n  },\n  \"recoveries\": [\n    {\n      \"artifact_id\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n      \"status\": \"RECONSTRUCTED\",\n      \"sources\": {\n        \"default\": \"rule Literal_Modifiers\\n{\\n    strings:\\n        $alpha = \\\"alpha\\\" ascii wide nocase fullword\\n        $beta = \\\"beta\\\" private\\n    condition:\\n        $alpha and #beta >= 0\\n}\\n\\nrule Numeric_Reads\\n{\\n    condition:\\n        filesize >= 4 and uint16(0) + 1 == 16962 and not uint8(3) != 67\\n}\\n\\nrule String_Positions\\n{\\n    strings:\\n        $needle = \\\"needle\\\"\\n    condition:\\n        $needle at 0 or #needle > 1 and @needle < 64 and !needle == 6\\n}\\n\\nrule Referenced_Rules\\n{\\n    condition:\\n        Literal_Modifiers or Numeric_Reads\\n}\\n\"\n      },\n      \"rules\": [\n        {\n          \"identifier\": \"Literal_Modifiers\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"and\",\n            \"value\": null,\n            \"origin\": 37,\n            \"args\": [\n              {\n                \"kind\": \"found\",\n                \"value\": null,\n                \"origin\": 18,\n                \"args\": [\n                  {\n                    \"kind\": \"string\",\n                    \"value\": \"$alpha\",\n                    \"origin\": 9,\n                    \"args\": []\n                  }\n                ]\n              },\n              {\n                \"kind\": \"ge\",\n                \"value\": null,\n                \"origin\": 36,\n                \"args\": [\n                  {\n                    \"kind\": \"count\",\n                    \"value\": null,\n                    \"origin\": 33,\n                    \"args\": [\n                      {\n                        \"kind\": \"string\",\n                        \"value\": \"$beta\",\n                        \"origin\": 24,\n                        \"args\": []\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"int\",\n                    \"value\": 0,\n                    \"origin\": 34,\n                    \"args\": []\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": [\n            {\n              \"identifier\": \"$alpha\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            },\n            {\n              \"identifier\": \"$beta\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            }\n          ]\n        },\n        {\n          \"identifier\": \"Numeric_Reads\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"and\",\n            \"value\": null,\n            \"origin\": 88,\n            \"args\": [\n              {\n                \"kind\": \"and\",\n                \"value\": null,\n                \"origin\": 75,\n                \"args\": [\n                  {\n                    \"kind\": \"ge\",\n                    \"value\": null,\n                    \"origin\": 59,\n                    \"args\": [\n                      {\n                        \"kind\": \"filesize\",\n                        \"value\": null,\n                        \"origin\": 56,\n                        \"args\": []\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 4,\n                        \"origin\": 57,\n                        \"args\": []\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"eq\",\n                    \"value\": null,\n                    \"origin\": 74,\n                    \"args\": [\n                      {\n                        \"kind\": \"add\",\n                        \"value\": null,\n                        \"origin\": 70,\n                        \"args\": [\n                          {\n                            \"kind\": \"read\",\n                            \"value\": \"uint16\",\n                            \"origin\": 67,\n                            \"args\": [\n                              {\n                                \"kind\": \"int\",\n                                \"value\": 0,\n                                \"origin\": 65,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 68,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 16962,\n                        \"origin\": 71,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              },\n              {\n                \"kind\": \"not\",\n                \"value\": null,\n                \"origin\": 87,\n                \"args\": [\n                  {\n                    \"kind\": \"ne\",\n                    \"value\": null,\n                    \"origin\": 86,\n                    \"args\": [\n                      {\n                        \"kind\": \"read\",\n                        \"value\": \"uint8\",\n                        \"origin\": 83,\n                        \"args\": [\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 3,\n                            \"origin\": 81,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 67,\n                        \"origin\": 84,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": []\n        },\n        {\n          \"identifier\": \"String_Positions\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"or\",\n            \"value\": null,\n            \"origin\": 179,\n            \"args\": [\n              {\n                \"kind\": \"found_at\",\n                \"value\": null,\n                \"origin\": 118,\n                \"args\": [\n                  {\n                    \"kind\": \"string\",\n                    \"value\": \"$needle\",\n                    \"origin\": 109,\n                    \"args\": []\n                  },\n                  {\n                    \"kind\": \"int\",\n                    \"value\": 0,\n                    \"origin\": 107,\n                    \"args\": []\n                  }\n                ]\n              },\n              {\n                \"kind\": \"and\",\n                \"value\": null,\n                \"origin\": 178,\n                \"args\": [\n                  {\n                    \"kind\": \"and\",\n                    \"value\": null,\n                    \"origin\": 157,\n                    \"args\": [\n                      {\n                        \"kind\": \"gt\",\n                        \"value\": null,\n                        \"origin\": 136,\n                        \"args\": [\n                          {\n                            \"kind\": \"count\",\n                            \"value\": null,\n                            \"origin\": 133,\n                            \"args\": [\n                              {\n                                \"kind\": \"string\",\n                                \"value\": \"$needle\",\n                                \"origin\": 124,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 134,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"lt\",\n                        \"value\": null,\n                        \"origin\": 156,\n                        \"args\": [\n                          {\n                            \"kind\": \"offset\",\n                            \"value\": null,\n                            \"origin\": 153,\n                            \"args\": [\n                              {\n                                \"kind\": \"string\",\n                                \"value\": \"$needle\",\n                                \"origin\": 144,\n                                \"args\": []\n                              },\n                              {\n                                \"kind\": \"int\",\n                                \"value\": 1,\n                                \"origin\": 142,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 64,\n                            \"origin\": 154,\n                            \"args\": []\n                          }\n                        ]\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"eq\",\n                    \"value\": null,\n                    \"origin\": 177,\n                    \"args\": [\n                      {\n                        \"kind\": \"length\",\n                        \"value\": null,\n                        \"origin\": 174,\n                        \"args\": [\n                          {\n                            \"kind\": \"string\",\n                            \"value\": \"$needle\",\n                            \"origin\": 165,\n                            \"args\": []\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 163,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 6,\n                        \"origin\": 175,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": [\n            {\n              \"identifier\": \"$needle\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            }\n          ]\n        },\n        {\n          \"identifier\": \"Referenced_Rules\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"or\",\n            \"value\": null,\n            \"origin\": 221,\n            \"args\": [\n              {\n                \"kind\": \"rule\",\n                \"value\": \"Literal_Modifiers\",\n                \"origin\": 198,\n                \"args\": []\n              },\n              {\n                \"kind\": \"rule\",\n                \"value\": \"Numeric_Reads\",\n                \"origin\": 212,\n                \"args\": []\n              }\n            ]\n          },\n          \"patterns\": []\n        }\n      ],\n      \"compilation_manifest\": {\n        \"namespaces\": [\n          {\n            \"namespace\": \"default\",\n            \"source_key\": \"default\"\n          }\n        ],\n        \"externals\": [],\n        \"imports\": []\n      },\n      \"condition_disassembly\": [\n        {\n          \"offset\": 0,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c2f00000000000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 47,\n          \"rule_index\": 0,\n          \"immediate\": 47,\n          \"reference\": null\n        },\n        {\n          \"offset\": 9,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 0\n          }\n        },\n        {\n          \"offset\": 18,\n          \"opcode\": 22,\n          \"name\": \"OP_FOUND\",\n          \"length\": 1,\n          \"raw\": \"16\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 19,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f13000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 38,\n          \"rule_index\": null,\n          \"immediate\": 19,\n          \"reference\": null\n        },\n        {\n          \"offset\": 24,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000038000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 56\n          }\n        },\n        {\n          \"offset\": 33,\n          \"opcode\": 20,\n          \"name\": \"OP_COUNT\",\n          \"length\": 1,\n          \"raw\": \"14\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 34,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 36,\n          \"opcode\": 105,\n          \"name\": \"OP_INT_GE\",\n          \"length\": 1,\n          \"raw\": \"69\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 37,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 38,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0000000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 0,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 47,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c3300000001000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 98,\n          \"rule_index\": 1,\n          \"immediate\": 51,\n          \"reference\": null\n        },\n        {\n          \"offset\": 56,\n          \"opcode\": 37,\n          \"name\": \"OP_FILESIZE\",\n          \"length\": 1,\n          \"raw\": \"25\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 57,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f04\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 4,\n          \"reference\": null\n        },\n        {\n          \"offset\": 59,\n          \"opcode\": 105,\n          \"name\": \"OP_INT_GE\",\n          \"length\": 1,\n          \"raw\": \"69\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 60,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f10000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 76,\n          \"rule_index\": null,\n          \"immediate\": 16,\n          \"reference\": null\n        },\n        {\n          \"offset\": 65,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 67,\n          \"opcode\": 244,\n          \"name\": \"OP_UINT16\",\n          \"length\": 1,\n          \"raw\": \"f4\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 68,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 70,\n          \"opcode\": 106,\n          \"name\": \"OP_INT_ADD\",\n          \"length\": 1,\n          \"raw\": \"6a\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 71,\n          \"opcode\": 64,\n          \"name\": \"OP_PUSH_16\",\n          \"length\": 3,\n          \"raw\": \"404242\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 16962,\n          \"reference\": null\n        },\n        {\n          \"offset\": 74,\n          \"opcode\": 100,\n          \"name\": \"OP_INT_EQ\",\n          \"length\": 1,\n          \"raw\": \"64\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 75,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 76,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f0d000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 89,\n          \"rule_index\": null,\n          \"immediate\": 13,\n          \"reference\": null\n        },\n        {\n          \"offset\": 81,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f03\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 3,\n          \"reference\": null\n        },\n        {\n          \"offset\": 83,\n          \"opcode\": 243,\n          \"name\": \"OP_UINT8\",\n          \"length\": 1,\n          \"raw\": \"f3\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 84,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f43\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 67,\n          \"reference\": null\n        },\n        {\n          \"offset\": 86,\n          \"opcode\": 101,\n          \"name\": \"OP_INT_NEQ\",\n          \"length\": 1,\n          \"raw\": \"65\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 87,\n          \"opcode\": 3,\n          \"name\": \"OP_NOT\",\n          \"length\": 1,\n          \"raw\": \"03\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 88,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 89,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0100000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 1,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 98,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c5b00000002000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 189,\n          \"rule_index\": 2,\n          \"immediate\": 91,\n          \"reference\": null\n        },\n        {\n          \"offset\": 107,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 109,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 118,\n          \"opcode\": 23,\n          \"name\": \"OP_FOUND_AT\",\n          \"length\": 1,\n          \"raw\": \"17\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 119,\n          \"opcode\": 49,\n          \"name\": \"OP_JTRUE\",\n          \"length\": 5,\n          \"raw\": \"313d000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 180,\n          \"rule_index\": null,\n          \"immediate\": 61,\n          \"reference\": null\n        },\n        {\n          \"offset\": 124,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 133,\n          \"opcode\": 20,\n          \"name\": \"OP_COUNT\",\n          \"length\": 1,\n          \"raw\": \"14\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 134,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 136,\n          \"opcode\": 103,\n          \"name\": \"OP_INT_GT\",\n          \"length\": 1,\n          \"raw\": \"67\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 137,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f15000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 158,\n          \"rule_index\": null,\n          \"immediate\": 21,\n          \"reference\": null\n        },\n        {\n          \"offset\": 142,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 144,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 153,\n          \"opcode\": 25,\n          \"name\": \"OP_OFFSET\",\n          \"length\": 1,\n          \"raw\": \"19\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 154,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f40\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 64,\n          \"reference\": null\n        },\n        {\n          \"offset\": 156,\n          \"opcode\": 102,\n          \"name\": \"OP_INT_LT\",\n          \"length\": 1,\n          \"raw\": \"66\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 157,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 158,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f15000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 179,\n          \"rule_index\": null,\n          \"immediate\": 21,\n          \"reference\": null\n        },\n        {\n          \"offset\": 163,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 165,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 174,\n          \"opcode\": 21,\n          \"name\": \"OP_LENGTH\",\n          \"length\": 1,\n          \"raw\": \"15\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 175,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f06\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 6,\n          \"reference\": null\n        },\n        {\n          \"offset\": 177,\n          \"opcode\": 100,\n          \"name\": \"OP_INT_EQ\",\n          \"length\": 1,\n          \"raw\": \"64\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 178,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 179,\n          \"opcode\": 2,\n          \"name\": \"OP_OR\",\n          \"length\": 1,\n          \"raw\": \"02\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 180,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0200000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 2,\n          \"immediate\": 2,\n          \"reference\": null\n        },\n        {\n          \"offset\": 189,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c2a00000003000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 231,\n          \"rule_index\": 3,\n          \"immediate\": 42,\n          \"reference\": null\n        },\n        {\n          \"offset\": 198,\n          \"opcode\": 27,\n          \"name\": \"OP_PUSH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1b0000000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 0,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 207,\n          \"opcode\": 49,\n          \"name\": \"OP_JTRUE\",\n          \"length\": 5,\n          \"raw\": \"310f000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 222,\n          \"rule_index\": null,\n          \"immediate\": 15,\n          \"reference\": null\n        },\n        {\n          \"offset\": 212,\n          \"opcode\": 27,\n          \"name\": \"OP_PUSH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1b0100000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 1,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 221,\n          \"opcode\": 2,\n          \"name\": \"OP_OR\",\n          \"length\": 1,\n          \"raw\": \"02\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 222,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0300000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 3,\n          \"immediate\": 3,\n          \"reference\": null\n        },\n        {\n          \"offset\": 231,\n          \"opcode\": 255,\n          \"name\": \"OP_HALT\",\n          \"length\": 1,\n          \"raw\": \"ff\",\n          \"flow\": \"halt\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        }\n      ],\n      \"verification\": {\n        \"checks\": [\n          {\n            \"property\": \"inspection\",\n            \"passed\": true\n          },\n          {\n            \"property\": \"reconstructed\",\n            \"passed\": true\n          }\n        ],\n        \"limitations\": [\n          \"Reconstruction is not an equivalence guarantee.\"\n        ]\n      },\n      \"diagnostics\": [],\n      \"backend\": \"classic-4.5.8/v1\",\n      \"compiler_version\": null,\n      \"compiler_version_note\": \"Arena version does not identify the original compiler release.\",\n      \"decompiler_version\": \"0.5.0rc3\",\n      \"duration_seconds\": 0.0069712919648736715,\n      \"peak_rss_bytes\": 24182784,\n      \"schema\": \"yaradec.production/v1\"\n    }\n  ],\n  \"policy\": {\n    \"name\": \"interactive\",\n    \"max_input_bytes\": 33554432,\n    \"max_artifact_bytes\": 33554432,\n    \"max_total_bytes\": 67108864,\n    \"max_depth\": 3,\n    \"max_entries\": 1000,\n    \"max_ratio\": 100,\n    \"max_candidates\": 64,\n    \"max_rules\": 10000,\n    \"max_patterns\": 50000,\n    \"max_instructions\": 100000,\n    \"max_relocations\": 1000000,\n    \"max_cfg_nodes\": 25000,\n    \"max_recursion\": 500,\n    \"max_samples\": 64,\n    \"memory_mb\": 1024,\n    \"job_seconds\": 60,\n    \"max_output_bytes\": 33554432\n  },\n  \"verify_requested\": \"none\",\n  \"status\": \"SUPPORTED_COMPILED_YARA\",\n  \"result_id\": \"e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a\",\n  \"duration_seconds\": 0.11737250001169741,\n  \"cache_hit\": false,\n  \"input\": \"demo/demo.yarc\"\n}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "save_source",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "export",
+        "e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+        "--store",
+        "results",
+        "--format",
+        "yara",
+        "--output",
+        "recovered"
+      ],
+      "cwd": "$WORK",
+      "stdout": "",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "native_unavailable",
+      "exit": 2,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "analyze",
+        "demo/demo.yarc",
+        "--output",
+        "results",
+        "--verify",
+        "exact",
+        "--json"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"schema\": \"yaradec.analysis/v1\",\n  \"input_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n  \"discovery\": {\n    \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n    \"size\": 6963,\n    \"container_type\": \"classic-yara-arena\",\n    \"status\": \"SUPPORTED_COMPILED_YARA\",\n    \"diagnostics\": [],\n    \"lineage\": [\n      {\n        \"path\": [],\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"size\": 6963,\n        \"container_type\": \"classic-yara-arena\"\n      }\n    ],\n    \"schema\": \"yaradec.production/v1\",\n    \"candidates\": [\n      {\n        \"parent_sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"container_path\": [],\n        \"offset\": 0,\n        \"length\": 6963,\n        \"status\": \"SUPPORTED_COMPILED_YARA\",\n        \"sha256\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n        \"arena_version\": 21,\n        \"section_count\": 12,\n        \"byte_order\": \"little\",\n        \"backend\": \"classic-4.5.8/v1\",\n        \"format\": \"classic-yara-arena\",\n        \"format_confidence\": \"structural\",\n        \"boundary_confidence\": \"declared-extent\",\n        \"structural_validation\": \"arena-and-summary-passed\",\n        \"evidence\": [\n          \"complete file/member stream\",\n          \"canonical section extents\",\n          \"relocation sites and targets\",\n          \"summary/record counts\",\n          \"condition halt\",\n          \"unique relocation sites\"\n        ],\n        \"limitations\": [\n          \"Structural validity is not safety to load in libyara\"\n        ]\n      }\n    ]\n  },\n  \"recoveries\": [\n    {\n      \"artifact_id\": \"1067374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85\",\n      \"status\": \"RECONSTRUCTED\",\n      \"sources\": {\n        \"default\": \"rule Literal_Modifiers\\n{\\n    strings:\\n        $alpha = \\\"alpha\\\" ascii wide nocase fullword\\n        $beta = \\\"beta\\\" private\\n    condition:\\n        $alpha and #beta >= 0\\n}\\n\\nrule Numeric_Reads\\n{\\n    condition:\\n        filesize >= 4 and uint16(0) + 1 == 16962 and not uint8(3) != 67\\n}\\n\\nrule String_Positions\\n{\\n    strings:\\n        $needle = \\\"needle\\\"\\n    condition:\\n        $needle at 0 or #needle > 1 and @needle < 64 and !needle == 6\\n}\\n\\nrule Referenced_Rules\\n{\\n    condition:\\n        Literal_Modifiers or Numeric_Reads\\n}\\n\"\n      },\n      \"rules\": [\n        {\n          \"identifier\": \"Literal_Modifiers\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"and\",\n            \"value\": null,\n            \"origin\": 37,\n            \"args\": [\n              {\n                \"kind\": \"found\",\n                \"value\": null,\n                \"origin\": 18,\n                \"args\": [\n                  {\n                    \"kind\": \"string\",\n                    \"value\": \"$alpha\",\n                    \"origin\": 9,\n                    \"args\": []\n                  }\n                ]\n              },\n              {\n                \"kind\": \"ge\",\n                \"value\": null,\n                \"origin\": 36,\n                \"args\": [\n                  {\n                    \"kind\": \"count\",\n                    \"value\": null,\n                    \"origin\": 33,\n                    \"args\": [\n                      {\n                        \"kind\": \"string\",\n                        \"value\": \"$beta\",\n                        \"origin\": 24,\n                        \"args\": []\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"int\",\n                    \"value\": 0,\n                    \"origin\": 34,\n                    \"args\": []\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": [\n            {\n              \"identifier\": \"$alpha\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            },\n            {\n              \"identifier\": \"$beta\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            }\n          ]\n        },\n        {\n          \"identifier\": \"Numeric_Reads\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"and\",\n            \"value\": null,\n            \"origin\": 88,\n            \"args\": [\n              {\n                \"kind\": \"and\",\n                \"value\": null,\n                \"origin\": 75,\n                \"args\": [\n                  {\n                    \"kind\": \"ge\",\n                    \"value\": null,\n                    \"origin\": 59,\n                    \"args\": [\n                      {\n                        \"kind\": \"filesize\",\n                        \"value\": null,\n                        \"origin\": 56,\n                        \"args\": []\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 4,\n                        \"origin\": 57,\n                        \"args\": []\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"eq\",\n                    \"value\": null,\n                    \"origin\": 74,\n                    \"args\": [\n                      {\n                        \"kind\": \"add\",\n                        \"value\": null,\n                        \"origin\": 70,\n                        \"args\": [\n                          {\n                            \"kind\": \"read\",\n                            \"value\": \"uint16\",\n                            \"origin\": 67,\n                            \"args\": [\n                              {\n                                \"kind\": \"int\",\n                                \"value\": 0,\n                                \"origin\": 65,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 68,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 16962,\n                        \"origin\": 71,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              },\n              {\n                \"kind\": \"not\",\n                \"value\": null,\n                \"origin\": 87,\n                \"args\": [\n                  {\n                    \"kind\": \"ne\",\n                    \"value\": null,\n                    \"origin\": 86,\n                    \"args\": [\n                      {\n                        \"kind\": \"read\",\n                        \"value\": \"uint8\",\n                        \"origin\": 83,\n                        \"args\": [\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 3,\n                            \"origin\": 81,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 67,\n                        \"origin\": 84,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": []\n        },\n        {\n          \"identifier\": \"String_Positions\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"or\",\n            \"value\": null,\n            \"origin\": 179,\n            \"args\": [\n              {\n                \"kind\": \"found_at\",\n                \"value\": null,\n                \"origin\": 118,\n                \"args\": [\n                  {\n                    \"kind\": \"string\",\n                    \"value\": \"$needle\",\n                    \"origin\": 109,\n                    \"args\": []\n                  },\n                  {\n                    \"kind\": \"int\",\n                    \"value\": 0,\n                    \"origin\": 107,\n                    \"args\": []\n                  }\n                ]\n              },\n              {\n                \"kind\": \"and\",\n                \"value\": null,\n                \"origin\": 178,\n                \"args\": [\n                  {\n                    \"kind\": \"and\",\n                    \"value\": null,\n                    \"origin\": 157,\n                    \"args\": [\n                      {\n                        \"kind\": \"gt\",\n                        \"value\": null,\n                        \"origin\": 136,\n                        \"args\": [\n                          {\n                            \"kind\": \"count\",\n                            \"value\": null,\n                            \"origin\": 133,\n                            \"args\": [\n                              {\n                                \"kind\": \"string\",\n                                \"value\": \"$needle\",\n                                \"origin\": 124,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 134,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"lt\",\n                        \"value\": null,\n                        \"origin\": 156,\n                        \"args\": [\n                          {\n                            \"kind\": \"offset\",\n                            \"value\": null,\n                            \"origin\": 153,\n                            \"args\": [\n                              {\n                                \"kind\": \"string\",\n                                \"value\": \"$needle\",\n                                \"origin\": 144,\n                                \"args\": []\n                              },\n                              {\n                                \"kind\": \"int\",\n                                \"value\": 1,\n                                \"origin\": 142,\n                                \"args\": []\n                              }\n                            ]\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 64,\n                            \"origin\": 154,\n                            \"args\": []\n                          }\n                        ]\n                      }\n                    ]\n                  },\n                  {\n                    \"kind\": \"eq\",\n                    \"value\": null,\n                    \"origin\": 177,\n                    \"args\": [\n                      {\n                        \"kind\": \"length\",\n                        \"value\": null,\n                        \"origin\": 174,\n                        \"args\": [\n                          {\n                            \"kind\": \"string\",\n                            \"value\": \"$needle\",\n                            \"origin\": 165,\n                            \"args\": []\n                          },\n                          {\n                            \"kind\": \"int\",\n                            \"value\": 1,\n                            \"origin\": 163,\n                            \"args\": []\n                          }\n                        ]\n                      },\n                      {\n                        \"kind\": \"int\",\n                        \"value\": 6,\n                        \"origin\": 175,\n                        \"args\": []\n                      }\n                    ]\n                  }\n                ]\n              }\n            ]\n          },\n          \"patterns\": [\n            {\n              \"identifier\": \"$needle\",\n              \"ir\": null,\n              \"ambiguity\": null,\n              \"disassembly\": [],\n              \"unsupported\": null\n            }\n          ]\n        },\n        {\n          \"identifier\": \"Referenced_Rules\",\n          \"namespace\": \"default\",\n          \"status\": \"RECONSTRUCTED\",\n          \"reason\": null,\n          \"ir\": {\n            \"kind\": \"or\",\n            \"value\": null,\n            \"origin\": 221,\n            \"args\": [\n              {\n                \"kind\": \"rule\",\n                \"value\": \"Literal_Modifiers\",\n                \"origin\": 198,\n                \"args\": []\n              },\n              {\n                \"kind\": \"rule\",\n                \"value\": \"Numeric_Reads\",\n                \"origin\": 212,\n                \"args\": []\n              }\n            ]\n          },\n          \"patterns\": []\n        }\n      ],\n      \"compilation_manifest\": {\n        \"namespaces\": [\n          {\n            \"namespace\": \"default\",\n            \"source_key\": \"default\"\n          }\n        ],\n        \"externals\": [],\n        \"imports\": []\n      },\n      \"condition_disassembly\": [\n        {\n          \"offset\": 0,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c2f00000000000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 47,\n          \"rule_index\": 0,\n          \"immediate\": 47,\n          \"reference\": null\n        },\n        {\n          \"offset\": 9,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 0\n          }\n        },\n        {\n          \"offset\": 18,\n          \"opcode\": 22,\n          \"name\": \"OP_FOUND\",\n          \"length\": 1,\n          \"raw\": \"16\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 19,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f13000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 38,\n          \"rule_index\": null,\n          \"immediate\": 19,\n          \"reference\": null\n        },\n        {\n          \"offset\": 24,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000038000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 56\n          }\n        },\n        {\n          \"offset\": 33,\n          \"opcode\": 20,\n          \"name\": \"OP_COUNT\",\n          \"length\": 1,\n          \"raw\": \"14\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 34,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 36,\n          \"opcode\": 105,\n          \"name\": \"OP_INT_GE\",\n          \"length\": 1,\n          \"raw\": \"69\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 37,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 38,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0000000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 0,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 47,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c3300000001000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 98,\n          \"rule_index\": 1,\n          \"immediate\": 51,\n          \"reference\": null\n        },\n        {\n          \"offset\": 56,\n          \"opcode\": 37,\n          \"name\": \"OP_FILESIZE\",\n          \"length\": 1,\n          \"raw\": \"25\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 57,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f04\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 4,\n          \"reference\": null\n        },\n        {\n          \"offset\": 59,\n          \"opcode\": 105,\n          \"name\": \"OP_INT_GE\",\n          \"length\": 1,\n          \"raw\": \"69\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 60,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f10000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 76,\n          \"rule_index\": null,\n          \"immediate\": 16,\n          \"reference\": null\n        },\n        {\n          \"offset\": 65,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 67,\n          \"opcode\": 244,\n          \"name\": \"OP_UINT16\",\n          \"length\": 1,\n          \"raw\": \"f4\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 68,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 70,\n          \"opcode\": 106,\n          \"name\": \"OP_INT_ADD\",\n          \"length\": 1,\n          \"raw\": \"6a\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 71,\n          \"opcode\": 64,\n          \"name\": \"OP_PUSH_16\",\n          \"length\": 3,\n          \"raw\": \"404242\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 16962,\n          \"reference\": null\n        },\n        {\n          \"offset\": 74,\n          \"opcode\": 100,\n          \"name\": \"OP_INT_EQ\",\n          \"length\": 1,\n          \"raw\": \"64\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 75,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 76,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f0d000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 89,\n          \"rule_index\": null,\n          \"immediate\": 13,\n          \"reference\": null\n        },\n        {\n          \"offset\": 81,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f03\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 3,\n          \"reference\": null\n        },\n        {\n          \"offset\": 83,\n          \"opcode\": 243,\n          \"name\": \"OP_UINT8\",\n          \"length\": 1,\n          \"raw\": \"f3\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 84,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f43\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 67,\n          \"reference\": null\n        },\n        {\n          \"offset\": 86,\n          \"opcode\": 101,\n          \"name\": \"OP_INT_NEQ\",\n          \"length\": 1,\n          \"raw\": \"65\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 87,\n          \"opcode\": 3,\n          \"name\": \"OP_NOT\",\n          \"length\": 1,\n          \"raw\": \"03\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 88,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 89,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0100000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 1,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 98,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c5b00000002000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 189,\n          \"rule_index\": 2,\n          \"immediate\": 91,\n          \"reference\": null\n        },\n        {\n          \"offset\": 107,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f00\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 109,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 118,\n          \"opcode\": 23,\n          \"name\": \"OP_FOUND_AT\",\n          \"length\": 1,\n          \"raw\": \"17\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 119,\n          \"opcode\": 49,\n          \"name\": \"OP_JTRUE\",\n          \"length\": 5,\n          \"raw\": \"313d000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 180,\n          \"rule_index\": null,\n          \"immediate\": 61,\n          \"reference\": null\n        },\n        {\n          \"offset\": 124,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 133,\n          \"opcode\": 20,\n          \"name\": \"OP_COUNT\",\n          \"length\": 1,\n          \"raw\": \"14\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 134,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 136,\n          \"opcode\": 103,\n          \"name\": \"OP_INT_GT\",\n          \"length\": 1,\n          \"raw\": \"67\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 137,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f15000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 158,\n          \"rule_index\": null,\n          \"immediate\": 21,\n          \"reference\": null\n        },\n        {\n          \"offset\": 142,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 144,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 153,\n          \"opcode\": 25,\n          \"name\": \"OP_OFFSET\",\n          \"length\": 1,\n          \"raw\": \"19\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 154,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f40\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 64,\n          \"reference\": null\n        },\n        {\n          \"offset\": 156,\n          \"opcode\": 102,\n          \"name\": \"OP_INT_LT\",\n          \"length\": 1,\n          \"raw\": \"66\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 157,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 158,\n          \"opcode\": 47,\n          \"name\": \"OP_JFALSE\",\n          \"length\": 5,\n          \"raw\": \"2f15000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 179,\n          \"rule_index\": null,\n          \"immediate\": 21,\n          \"reference\": null\n        },\n        {\n          \"offset\": 163,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 165,\n          \"opcode\": 13,\n          \"name\": \"OP_PUSH\",\n          \"length\": 9,\n          \"raw\": \"0d0300000070000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": {\n            \"buffer_id\": 3,\n            \"offset\": 112\n          }\n        },\n        {\n          \"offset\": 174,\n          \"opcode\": 21,\n          \"name\": \"OP_LENGTH\",\n          \"length\": 1,\n          \"raw\": \"15\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 175,\n          \"opcode\": 63,\n          \"name\": \"OP_PUSH_8\",\n          \"length\": 2,\n          \"raw\": \"3f06\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": 6,\n          \"reference\": null\n        },\n        {\n          \"offset\": 177,\n          \"opcode\": 100,\n          \"name\": \"OP_INT_EQ\",\n          \"length\": 1,\n          \"raw\": \"64\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 178,\n          \"opcode\": 1,\n          \"name\": \"OP_AND\",\n          \"length\": 1,\n          \"raw\": \"01\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 179,\n          \"opcode\": 2,\n          \"name\": \"OP_OR\",\n          \"length\": 1,\n          \"raw\": \"02\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 180,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0200000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 2,\n          \"immediate\": 2,\n          \"reference\": null\n        },\n        {\n          \"offset\": 189,\n          \"opcode\": 28,\n          \"name\": \"OP_INIT_RULE\",\n          \"length\": 9,\n          \"raw\": \"1c2a00000003000000\",\n          \"flow\": \"rule\",\n          \"jump_target\": 231,\n          \"rule_index\": 3,\n          \"immediate\": 42,\n          \"reference\": null\n        },\n        {\n          \"offset\": 198,\n          \"opcode\": 27,\n          \"name\": \"OP_PUSH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1b0000000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 0,\n          \"immediate\": 0,\n          \"reference\": null\n        },\n        {\n          \"offset\": 207,\n          \"opcode\": 49,\n          \"name\": \"OP_JTRUE\",\n          \"length\": 5,\n          \"raw\": \"310f000000\",\n          \"flow\": \"jump\",\n          \"jump_target\": 222,\n          \"rule_index\": null,\n          \"immediate\": 15,\n          \"reference\": null\n        },\n        {\n          \"offset\": 212,\n          \"opcode\": 27,\n          \"name\": \"OP_PUSH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1b0100000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 1,\n          \"immediate\": 1,\n          \"reference\": null\n        },\n        {\n          \"offset\": 221,\n          \"opcode\": 2,\n          \"name\": \"OP_OR\",\n          \"length\": 1,\n          \"raw\": \"02\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        },\n        {\n          \"offset\": 222,\n          \"opcode\": 29,\n          \"name\": \"OP_MATCH_RULE\",\n          \"length\": 9,\n          \"raw\": \"1d0300000000000000\",\n          \"flow\": \"next\",\n          \"jump_target\": null,\n          \"rule_index\": 3,\n          \"immediate\": 3,\n          \"reference\": null\n        },\n        {\n          \"offset\": 231,\n          \"opcode\": 255,\n          \"name\": \"OP_HALT\",\n          \"length\": 1,\n          \"raw\": \"ff\",\n          \"flow\": \"halt\",\n          \"jump_target\": null,\n          \"rule_index\": null,\n          \"immediate\": null,\n          \"reference\": null\n        }\n      ],\n      \"verification\": {\n        \"checks\": [\n          {\n            \"property\": \"inspection\",\n            \"passed\": true\n          },\n          {\n            \"property\": \"reconstructed\",\n            \"passed\": true\n          }\n        ],\n        \"requested\": \"exact-4.5.8\",\n        \"status\": \"ISOLATION_UNAVAILABLE\",\n        \"error_category\": \"LINUX_HOST_REQUIRED\",\n        \"limitations\": [\n          \"Production native verification requires an attested Linux runsc host.\",\n          \"No compiled artifact was loaded in libyara; no substitute runtime was used.\",\n          \"Existing research oracle is restricted to trusted laboratory fixtures.\"\n        ]\n      },\n      \"diagnostics\": [],\n      \"backend\": \"classic-4.5.8/v1\",\n      \"compiler_version\": null,\n      \"compiler_version_note\": \"Arena version does not identify the original compiler release.\",\n      \"decompiler_version\": \"0.5.0rc3\",\n      \"duration_seconds\": 0.006270624988246709,\n      \"peak_rss_bytes\": 24150016,\n      \"schema\": \"yaradec.production/v1\"\n    }\n  ],\n  \"policy\": {\n    \"name\": \"interactive\",\n    \"max_input_bytes\": 33554432,\n    \"max_artifact_bytes\": 33554432,\n    \"max_total_bytes\": 67108864,\n    \"max_depth\": 3,\n    \"max_entries\": 1000,\n    \"max_ratio\": 100,\n    \"max_candidates\": 64,\n    \"max_rules\": 10000,\n    \"max_patterns\": 50000,\n    \"max_instructions\": 100000,\n    \"max_relocations\": 1000000,\n    \"max_cfg_nodes\": 25000,\n    \"max_recursion\": 500,\n    \"max_samples\": 64,\n    \"memory_mb\": 1024,\n    \"job_seconds\": 60,\n    \"max_output_bytes\": 33554432\n  },\n  \"verify_requested\": \"exact\",\n  \"status\": \"SUPPORTED_COMPILED_YARA\",\n  \"result_id\": \"0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1\",\n  \"duration_seconds\": 0.11801754200132564,\n  \"cache_hit\": false,\n  \"input\": \"demo/demo.yarc\"\n}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/0b/e07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 18163,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "crypto_demo",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "crypto",
+        "demo",
+        "--output-dir",
+        "crypto-demo"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"status\": \"DEMO_CREATED\",\n  \"test_only\": true,\n  \"files\": [\n    \"TEST-ONLY-private.pem\",\n    \"hybrid.json\",\n    \"tampered.json\",\n    \"expected-BENIGN.txt\",\n    \"README.txt\"\n  ]\n}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "crypto-demo/README.txt",
+          "bytes": 48,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/TEST-ONLY-private.pem",
+          "bytes": 1704,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/expected-BENIGN.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/hybrid.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/tampered.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/0b/e07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 18163,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "inspect_crypto",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "crypto",
+        "inspect",
+        "crypto-demo/hybrid.json"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\n  \"format\": \"yaradec.crypto/v1\",\n  \"algorithm\": \"RSA-OAEP+A256GCM\",\n  \"key_management\": \"RSA-OAEP\",\n  \"ciphertext_bytes\": 52,\n  \"nonce_bytes\": 12,\n  \"tag_bytes\": 16,\n  \"aad_bytes\": 20,\n  \"oaep_hash\": \"SHA256\",\n  \"mgf_hash\": \"SHA256\",\n  \"label_bytes\": 0,\n  \"status\": \"KEY_REQUIRED\",\n  \"integrity\": \"NOT_VERIFIED\"\n}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "crypto-demo/README.txt",
+          "bytes": 48,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/TEST-ONLY-private.pem",
+          "bytes": 1704,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/expected-BENIGN.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/hybrid.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/tampered.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/0b/e07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 18163,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "authorized_decrypt",
+      "exit": 0,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "crypto",
+        "decrypt",
+        "crypto-demo/hybrid.json",
+        "--key-file",
+        "crypto-demo/TEST-ONLY-private.pem",
+        "--authorize",
+        "--output",
+        "plain.txt"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\"status\": \"AUTHENTICATED\", \"authenticated\": true, \"output_written\": true}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "crypto-demo/README.txt",
+          "bytes": 48,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/TEST-ONLY-private.pem",
+          "bytes": 1704,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/expected-BENIGN.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/hybrid.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/tampered.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "plain.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/0b/e07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 18163,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "tamper_rejected",
+      "exit": 2,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "crypto",
+        "decrypt",
+        "crypto-demo/tampered.json",
+        "--key-file",
+        "crypto-demo/TEST-ONLY-private.pem",
+        "--authorize",
+        "--output",
+        "rejected.txt"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\"status\": \"DECRYPTION_FAILED\", \"authenticated\": false, \"output_written\": false}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "crypto-demo/README.txt",
+          "bytes": 48,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/TEST-ONLY-private.pem",
+          "bytes": 1704,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/expected-BENIGN.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/hybrid.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/tampered.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "plain.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/0b/e07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 18163,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "overwrite_rejected",
+      "exit": 2,
+      "status": "PASS",
+      "argv": [
+        "$VENV/bin/yaradec",
+        "crypto",
+        "decrypt",
+        "crypto-demo/hybrid.json",
+        "--key-file",
+        "crypto-demo/TEST-ONLY-private.pem",
+        "--authorize",
+        "--output",
+        "plain.txt"
+      ],
+      "cwd": "$WORK",
+      "stdout": "{\"status\": \"OUTPUT_EXISTS\", \"message\": \"Choose a new output path.\"}\n",
+      "stderr": "",
+      "generated_files": [
+        {
+          "path": "crypto-demo/README.txt",
+          "bytes": 48,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/TEST-ONLY-private.pem",
+          "bytes": 1704,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/expected-BENIGN.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/hybrid.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "crypto-demo/tampered.json",
+          "bytes": 694,
+          "mode": "0o600"
+        },
+        {
+          "path": "demo/DEMO.txt",
+          "bytes": 270,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yar",
+          "bytes": 555,
+          "mode": "0o644"
+        },
+        {
+          "path": "demo/demo.yarc",
+          "bytes": 6963,
+          "mode": "0o644"
+        },
+        {
+          "path": "plain.txt",
+          "bytes": 52,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/artifact-0-namespace-0.yar",
+          "bytes": 516,
+          "mode": "0o600"
+        },
+        {
+          "path": "recovered/manifest.json",
+          "bytes": 358,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/locks/0be07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/d8a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/locks/e4fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 0,
+          "mode": "0o644"
+        },
+        {
+          "path": "results/objects/10/67374db8a5465260c5d9fe3b5c055070d3eac36154306d3dd1102dc8409f85",
+          "bytes": 6963,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/0b/e07594c92a30395c4843dc5ab385bd99a757bc66084d7ea7ef02a2a8bcf5f1",
+          "bytes": 18163,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/d8/a1d397e67cfc61114e17db5ae2d26108935dc2cc2296589d19ba7122cce03b",
+          "bytes": 1977,
+          "mode": "0o600"
+        },
+        {
+          "path": "results/results/e4/fb98e3867a59d953f8fdde739c21857fee88a58ea312182301d6e456a6296a",
+          "bytes": 17884,
+          "mode": "0o600"
+        }
+      ]
+    },
+    {
+      "step": "remove_generated_files",
+      "status": "PASS"
+    }
+  ],
+  "internal_development_paths_required": false,
+  "model_required": false,
+  "cleanup": "COMPLETE"
+}

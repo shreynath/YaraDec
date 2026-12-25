@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema",
+    "rules",
+    "environment",
+    "imports",
+    "whole_artifact_semantic_acceptance"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yaradec.artifact-claims/v2"
+    },
+    "whole_artifact_semantic_acceptance": {
+      "const": "INCONCLUSIVE"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_body_structure",
+          "pattern_structure",
+          "condition_structure",
+          "typed_condition_ir",
+          "rule_references",
+          "namespace_identity",
+          "external_defaults",
+          "module_dependencies",
+          "runtime_configuration",
+          "restricted_proofs",
+          "finite_runtime_observations",
+          "final_bounded_claim"
+        ]
+      }
+    }
+  }
+}

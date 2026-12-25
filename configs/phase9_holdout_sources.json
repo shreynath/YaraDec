@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "cohort": "phase9-independent-holdout",
+  "collected_on": "2026-11-16",
+  "evaluation_policy": {
+    "baseline": "frozen-phase8",
+    "source_visible_to_recovery": false,
+    "first_pass_immutable": true,
+    "redistribute_source": false
+  },
+  "sources": [
+    {
+      "name": "trellix-atr",
+      "url": "https://github.com/advanced-threat-research/Yara-Rules.git",
+      "revision": "1919562a59f190bda60c982424f6a24c542ee3e0",
+      "rule_path": ".",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "attribution": "Trellix Advanced Threat Research contributors",
+      "redistribute_source": false
+    },
+    {
+      "name": "ditekshen",
+      "url": "https://github.com/ditekshen/detection.git",
+      "revision": "e76c93dcdedff04076380ffc60ea54e45b313635",
+      "rule_path": "yara",
+      "license": "BSD-2-Clause",
+      "license_path": "LICENSE.txt",
+      "attribution": "ditekSHen",
+      "redistribute_source": false
+    },
+    {
+      "name": "sekoia-community",
+      "url": "https://github.com/SEKOIA-IO/Community.git",
+      "revision": "ae52d3fed661f7459c3877fec630e66a1771d5d0",
+      "rule_path": "yara_rules",
+      "license": "Detection Rule License 1.1",
+      "license_path": "LICENSE.md",
+      "attribution": "SEKOIA.IO community rule authors",
+      "redistribute_source": false
+    },
+    {
+      "name": "volexity",
+      "url": "https://github.com/volexity/threat-intel.git",
+      "revision": "683296427d8c7f08938ce6c587f618c938cf4c54",
+      "rule_path": ".",
+      "license": "BSD-2-Clause",
+      "license_path": "LICENSE.txt",
+      "attribution": "Volexity, Inc.",
+      "redistribute_source": false
+    },
+    {
+      "name": "google-gcti",
+      "url": "https://github.com/chronicle/GCTI.git",
+      "revision": "1c5fd42b1895098527fde00c2d9757edf6b303bb",
+      "rule_path": "YARA",
+      "license": "Apache-2.0",
+      "license_path": "LICENSE",
+      "attribution": "Google Cloud Threat Intelligence contributors",
+      "redistribute_source": false
+    },
+    {
+      "name": "eset-malware-ioc",
+      "url": "https://github.com/eset/malware-ioc.git",
+      "revision": "8921a81d245cce3f9b7a199b123d221ed8f1fe33",
+      "rule_path": ".",
+      "license": "BSD-2-Clause",
+      "license_path": "LICENSE",
+      "attribution": "ESET spol. s r.o.",
+      "redistribute_source": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "openssl": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+  "binary_sha256": "25f77fa08a8eeae132018418cde8b2a36f87dccf2e196a91fb235d51503a65e3",
+  "records": [
+    {
+      "bits": 2048,
+      "openssl_to_sdk": "PASS",
+      "sdk_to_openssl": "PASS",
+      "hash": "SHA256",
+      "mgf": "SHA384",
+      "integrity": "UNAUTHENTICATED"
+    },
+    {
+      "bits": 3072,
+      "openssl_to_sdk": "PASS",
+      "sdk_to_openssl": "PASS",
+      "hash": "SHA256",
+      "mgf": "SHA384",
+      "integrity": "UNAUTHENTICATED"
+    },
+    {
+      "bits": 4096,
+      "openssl_to_sdk": "PASS",
+      "sdk_to_openssl": "PASS",
+      "hash": "SHA256",
+      "mgf": "SHA384",
+      "integrity": "UNAUTHENTICATED"
+    }
+  ],
+  "private_keys_retained": false,
+  "scope": "Different API path, not independent cryptographic implementations"
+}

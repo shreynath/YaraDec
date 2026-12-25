@@ -1,0 +1,16 @@
+{
+  "schema": "yaradec.export-consent/v1",
+  "permission_to_share": true,
+  "permitted_fields": [
+    "tool",
+    "input_sha256",
+    "provenance_class",
+    "format",
+    "recovery",
+    "verification",
+    "metrics",
+    "source_sha256",
+    "errors",
+    "sealed_at"
+  ]
+}

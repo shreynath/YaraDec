@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaradec.local/schemas/pilot-session-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "participant_id", "external_participant", "authorization_confirmed",
+    "provenance_classes", "started_at", "completed_at", "tasks",
+    "unexpected_failures", "incorrect_results", "documentation_issues",
+    "operational_incidents", "support_interventions"
+  ],
+  "properties": {
+    "schema": {"const": "yaradec.pilot-session/v1"},
+    "participant_id": {"type": "string", "minLength": 1},
+    "external_participant": {"const": true},
+    "authorization_confirmed": {"const": true},
+    "provenance_classes": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["A", "B"]}
+    },
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "tasks": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["task", "status", "seconds", "notes"],
+        "properties": {
+          "task": {"enum": [
+            "submit_artifact", "retrieve_source", "inspect_verification",
+            "export_bundle", "identify_unsupported", "submit_batch", "delete_data"
+          ]},
+          "status": {"enum": ["completed", "failed", "not-applicable"]},
+          "seconds": {"type": "number", "minimum": 0},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "unexpected_failures": {"type": "array", "items": {"type": "string"}},
+    "incorrect_results": {"type": "array", "items": {"type": "string"}},
+    "documentation_issues": {"type": "array", "items": {"type": "string"}},
+    "operational_incidents": {"type": "array", "items": {"type": "string"}},
+    "support_interventions": {"type": "integer", "minimum": 0}
+  }
+}

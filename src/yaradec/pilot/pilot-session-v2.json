@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "participant_id",
+    "external_participant",
+    "authorization_confirmed",
+    "mode",
+    "session_kind",
+    "provenance_classes",
+    "started_at",
+    "completed_at",
+    "tasks",
+    "support_interventions",
+    "errors",
+    "unexpected_behavior",
+    "documentation_confusion",
+    "recovery_outcomes",
+    "security_privacy_concerns",
+    "suggested_improvements"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yaradec.pilot-session/v2"
+    },
+    "participant_id": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "[A-Za-z0-9_-]{1,64}"
+    },
+    "external_participant": {
+      "type": "boolean"
+    },
+    "authorization_confirmed": {
+      "type": "boolean"
+    },
+    "mode": {
+      "enum": [
+        "local",
+        "hosted"
+      ]
+    },
+    "session_kind": {
+      "enum": [
+        "independent",
+        "assisted",
+        "blocked",
+        "internal-simulation"
+      ]
+    },
+    "provenance_classes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "A",
+          "B",
+          "C",
+          "UNKNOWN"
+        ]
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "maxLength": 2048,
+      "format": "date-time"
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task",
+          "status",
+          "seconds",
+          "notes"
+        ],
+        "properties": {
+          "task": {
+            "enum": [
+              "install_or_access",
+              "confirm_readiness",
+              "submit_artifact",
+              "retrieve_source",
+              "inspect_verification",
+              "export_bundle",
+              "submit_batch",
+              "identify_unsupported",
+              "delete_data",
+              "report_feedback"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "blocked",
+              "not-applicable"
+            ]
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        }
+      }
+    },
+    "support_interventions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "maxItems": 100
+    },
+    "unexpected_behavior": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "maxItems": 100
+    },
+    "documentation_confusion": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "maxItems": 100
+    },
+    "recovery_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "maxItems": 100
+    },
+    "security_privacy_concerns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "maxItems": 100
+    },
+    "suggested_improvements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 2048
+      },
+      "maxItems": 100
+    }
+  }
+}

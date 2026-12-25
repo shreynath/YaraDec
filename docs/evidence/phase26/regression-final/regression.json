@@ -1,0 +1,18 @@
+{
+  "database": [
+    "PostgreSQL 18.3 (Homebrew) on aarch64-apple-darwin25.2.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
+    "yaradec_phase20_1",
+    "yaradec_test",
+    "UTF8",
+    "UTF8"
+  ],
+  "nine-integration": {
+    "returncode": 0,
+    "log": "nine-integration.log"
+  },
+  "full-pytest": {
+    "returncode": 0,
+    "log": "full-pytest.log"
+  },
+  "cleanup": "stopped and temporary cluster removed"
+}

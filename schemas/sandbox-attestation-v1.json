@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaradec.local/schemas/sandbox-attestation-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "runtime_implementation", "runtime_version", "host_architecture",
+    "host_kernel", "image_digest", "yara_runtime", "security_policy_digest",
+    "cgroup_configuration", "filesystem_restrictions", "network_restrictions",
+    "isolation_test_suite_revision", "isolation_tests",
+    "last_successful_verification", "environment_limitations", "accepted"
+  ],
+  "properties": {
+    "schema": {"const": "yaradec.sandbox-attestation/v1"},
+    "runtime_implementation": {"enum": ["runsc", "runc"]},
+    "runtime_version": {"type": "string", "minLength": 1},
+    "host_architecture": {"enum": ["x86_64", "aarch64"]},
+    "host_kernel": {"type": "string", "minLength": 1},
+    "image_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "yara_runtime": {"type": "object"},
+    "security_policy_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "cgroup_configuration": {"type": "object"},
+    "filesystem_restrictions": {"type": "object"},
+    "network_restrictions": {"type": "object"},
+    "isolation_test_suite_revision": {"const": "phase13-isolation-v1"},
+    "isolation_tests": {
+      "type": "object",
+      "additionalProperties": {"enum": ["PASS", "FAIL", "BLOCKED", "CONTROL_PASS"]}
+    },
+    "last_successful_verification": {"type": "string", "format": "date-time"},
+    "environment_limitations": {"type": "array", "items": {"type": "string"}},
+    "accepted": {"type": "boolean"}
+  }
+}

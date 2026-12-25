@@ -1,0 +1,21 @@
+{
+  "cases": 25,
+  "relevant_structure_collisions": [
+    {
+      "left": "base64_collision_custom",
+      "right": "base64_collision_standard",
+      "relevant_structures_identical": true
+    },
+    {
+      "left": "base64wide_collision_custom",
+      "right": "base64wide_collision_standard",
+      "relevant_structures_identical": true
+    },
+    {
+      "left": "xor_full",
+      "right": "xor_full_explicit",
+      "relevant_structures_identical": true
+    }
+  ],
+  "output": "research/transformations/report.json"
+}

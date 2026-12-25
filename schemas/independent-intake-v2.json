@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yaradec.local/schemas/independent-intake-v2.json",
+  "type": "object",
+  "required": ["schema", "artifacts"],
+  "properties": {
+    "schema": {"const": "yaradec.independent-intake/v2"},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_path", "artifact_sha256", "submitting_organization",
+          "authorization_status", "authorization_basis", "acquisition_date",
+          "claimed_yara_release", "compilation_environment", "redistribution",
+          "source_available", "retention_allowed", "provenance_class",
+          "producer_identifier", "processing_mode", "result_retention"
+        ],
+        "properties": {
+          "artifact_path": {"type": "string", "minLength": 1},
+          "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "submitting_organization": {"type": "string", "minLength": 1},
+          "authorization_status": {"const": "authorized"},
+          "authorization_basis": {"type": "string", "minLength": 1},
+          "acquisition_date": {"type": "string", "format": "date"},
+          "claimed_yara_release": {"type": ["string", "null"]},
+          "compilation_environment": {"type": ["string", "null"]},
+          "redistribution": {"enum": ["prohibited", "results-only", "permitted"]},
+          "source_available": {"type": "boolean"},
+          "retention_allowed": {"type": "boolean"},
+          "provenance_class": {"enum": ["A", "B", "C"]},
+          "producer_identifier": {"type": "string", "minLength": 1},
+          "processing_mode": {"enum": ["local-only", "private-service"]},
+          "result_retention": {"enum": ["private-evaluation", "aggregate-only"]},
+          "ground_truth_commitment": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

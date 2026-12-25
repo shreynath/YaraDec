@@ -1,0 +1,147 @@
+{
+  "properties": {
+    "parent_sha256": {
+      "title": "Parent Sha256",
+      "type": "string"
+    },
+    "container_path": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Container Path",
+      "type": "array"
+    },
+    "offset": {
+      "title": "Offset",
+      "type": "integer"
+    },
+    "length": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Length"
+    },
+    "status": {
+      "enum": [
+        "SUPPORTED_COMPILED_YARA",
+        "UNSUPPORTED_YARA_VERSION",
+        "POSSIBLE_YARA_ARTIFACT",
+        "AMBIGUOUS_ARTIFACT_BOUNDARY",
+        "CORRUPT_ARTIFACT",
+        "NO_YARA_ARTIFACT_FOUND",
+        "UNSUPPORTED_CONTAINER",
+        "RESOURCE_LIMIT_EXCEEDED"
+      ]
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sha256"
+    },
+    "arena_version": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Arena Version"
+    },
+    "section_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Section Count"
+    },
+    "byte_order": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Byte Order"
+    },
+    "backend": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Backend"
+    },
+    "format": {
+      "default": "classic-yara-arena",
+      "title": "Format",
+      "type": "string"
+    },
+    "format_confidence": {
+      "default": "signature-only",
+      "title": "Format Confidence",
+      "type": "string"
+    },
+    "boundary_confidence": {
+      "default": "unknown",
+      "title": "Boundary Confidence",
+      "type": "string"
+    },
+    "structural_validation": {
+      "default": "not-run",
+      "title": "Structural Validation",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "parent_sha256",
+    "container_path",
+    "offset",
+    "length",
+    "status"
+  ],
+  "title": "Candidate",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:yaradec:candidate:v1"
+}

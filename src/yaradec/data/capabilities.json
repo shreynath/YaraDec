@@ -1,0 +1,179 @@
+{
+  "schema": "yaradec.capabilities/v1",
+  "product_version": "0.5.0rc3",
+  "sdk_api_version": 1,
+  "core": {
+    "formats": [
+      {
+        "arena": 21,
+        "compilers": [
+          "4.5.2",
+          "4.5.8"
+        ],
+        "layout": "64-bit little-endian;12 sections",
+        "commands": [
+          "detect",
+          "analyze",
+          "recover"
+        ],
+        "compiler_provenance": "Arena version alone does not identify producer version"
+      },
+      {
+        "arena": 19,
+        "compiler": "4.2.0",
+        "status": "EXPERIMENTAL_PARTIAL",
+        "command": "legacy-recover",
+        "limits": [
+          "loops",
+          "zero quantifiers",
+          "unknown variants",
+          "deep expressions"
+        ]
+      }
+    ],
+    "patterns": [
+      "literal",
+      "supported regex/hex graphs",
+      "bounded XOR inversion",
+      "standard Base64 ambiguity recovery"
+    ],
+    "modules": "Recognized references may render; import order and environment need separate checks",
+    "rendering": "Canonical source; original spelling and comments are not recovered",
+    "limits": [
+      "unsupported graphs fail closed",
+      "not universal compiled-YARA compatibility",
+      "production analyze remains modern-only"
+    ]
+  },
+  "verify": {
+    "static_command": "compare-artifacts LEFT RIGHT",
+    "exact_command": "analyze INPUT --verify exact",
+    "source_rendering": "NOT_VERIFIED",
+    "exact_compilation": "Separate pinned-compiler evidence",
+    "structural_comparison": "Scoped bodies, global properties and external defaults",
+    "restricted_proof": "Only supported models with explicit assumptions",
+    "native_runtime": "Requires accepted Linux image/host/boot/runtime/expiry attestation",
+    "local_default": "UNAVAILABLE without native verification configuration",
+    "legacy_validate_command": "Research compatibility only; --trust-compiled asserts self-compiled trusted input",
+    "limitations": [
+      "finite native agreement is not universal equivalence",
+      "Mailstrix whole-artifact equivalence remains inconclusive"
+    ]
+  },
+  "crypto": {
+    "distribution": "yaradec-crypto==0.1.2",
+    "commands": "yaradec crypto / yaradec-crypto",
+    "formats": [
+      {
+        "format": "PEM/DER RSA PKCS1/PKCS8",
+        "recognition": "PARSE",
+        "decryption": "SUPPLIED_PRIVATE_KEY",
+        "limits": "No key bytes in metadata"
+      },
+      {
+        "format": "Encrypted PKCS8",
+        "recognition": "RECOGNIZE_AND_LOAD_WITH_PASSWORD",
+        "decryption": "PASSWORD_REQUIRED",
+        "limits": "No password guessing"
+      },
+      {
+        "format": "X.509",
+        "recognition": "PARSE",
+        "decryption": "NOT_A_DECRYPTION_FORMAT",
+        "limits": "No trust/chain validation"
+      },
+      {
+        "format": "RSA-OAEP",
+        "recognition": "EXPLICIT_ENVELOPE",
+        "decryption": "2048/3072/4096; SHA256/384/512",
+        "limits": "Padding-valid bytes remain unauthenticated"
+      },
+      {
+        "format": "A128GCM/A256GCM",
+        "recognition": "EXPLICIT_ENVELOPE",
+        "decryption": "AEAD_VERIFIED",
+        "limits": "12-byte nonce;16-byte tag"
+      },
+      {
+        "format": "C20P",
+        "recognition": "EXPLICIT_ENVELOPE",
+        "decryption": "AEAD_VERIFIED",
+        "limits": "32-byte key;12-byte nonce;16-byte tag"
+      },
+      {
+        "format": "RSA-OAEP+A256GCM",
+        "recognition": "EXPLICIT_ENVELOPE",
+        "decryption": "AEAD_VERIFIED",
+        "limits": "Private key and exact OAEP parameters"
+      },
+      {
+        "format": "JWE compact",
+        "recognition": "RESTRICTED_SUBSET",
+        "decryption": "dir/RSA-OAEP-256 with A128GCM/A256GCM",
+        "limits": "No additional headers/compression"
+      },
+      {
+        "format": "A256CBC-PKCS7",
+        "recognition": "EXPLICIT_ENVELOPE",
+        "decryption": "UNAUTHENTICATED_OPT_IN",
+        "limits": "Not verified success"
+      },
+      {
+        "format": "OpenPGP",
+        "recognition": "FRAMING_OR_ARMOR_HEADER_ONLY",
+        "decryption": "UNSUPPORTED",
+        "limits": "No semantic/integrity validation"
+      },
+      {
+        "format": "OpenSSL Salted__",
+        "recognition": "HEADER_ONLY",
+        "decryption": "UNSUPPORTED",
+        "limits": "Cipher/KDF unknown"
+      },
+      {
+        "format": "Base64/hex",
+        "recognition": "EXPLICIT_TRANSFORM",
+        "decryption": "NOT_ENCRYPTION",
+        "limits": "No recursive automatic decoding"
+      },
+      {
+        "format": "gzip",
+        "recognition": "BOUNDED_SINGLE_MEMBER",
+        "decryption": "NOT_ENCRYPTION",
+        "limits": "Output limit and trailing-data rejection"
+      },
+      {
+        "format": "Opaque ciphertext/digests",
+        "recognition": "UNKNOWN",
+        "decryption": "KEY_AND_PARAMETERS_REQUIRED",
+        "limits": "No entropy inference or hash reversal"
+      }
+    ],
+    "maximum_input_bytes": 16777216,
+    "maximum_key_container_bytes": 65536,
+    "maximum_code_bytes": 262144,
+    "largest_phase25_roundtrip_plaintext_bytes": 1048576,
+    "sender_authentication": "Not established by OAEP or AEAD alone",
+    "no_key": "KEY_REQUIRED; no password cracking or keyless RSA break"
+  },
+  "models": {
+    "default": "DISABLED",
+    "hardware_tested": "M4 Pro 24GiB; MLX local quantized inference",
+    "tasks": "Experimental public-fact interpretation and parameter diagnosis",
+    "phase24_workflow_final_cases": 28,
+    "strict_accepted_adapter": 0,
+    "strict_accepted_7b": 0,
+    "incremental_value": 0,
+    "abstention_reliability": "INSUFFICIENT",
+    "training": "NOT_JUSTIFIED",
+    "gate": "Model proposals never bypass deterministic verification or execute decryption"
+  },
+  "platforms": {
+    "offline_distribution": "macOS arm64 Python3.13 tested",
+    "native_validation": "recorded Linux aarch64 environment only",
+    "windows": "UNTESTED",
+    "generic_linux": "UNQUALIFIED"
+  },
+  "publication": "UNPUBLISHED",
+  "hosted_beta": "NOT_APPROVED"
+}

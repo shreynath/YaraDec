@@ -1,0 +1,57 @@
+Making check in libyara
+make[1]: Entering directory '/research/yara420/libyara'
+make  check-am
+make[2]: Entering directory '/research/yara420/libyara'
+make[2]: Leaving directory '/research/yara420/libyara'
+make[1]: Leaving directory '/research/yara420/libyara'
+make[1]: Entering directory '/research/yara420'
+make  test-arena test-alignment test-atoms test-api test-rules test-pe test-elf test-version test-bitmask test-math test-stack test-re-split test-async test-exception   test-dotnet 
+make[2]: Entering directory '/research/yara420'
+make[2]: 'test-arena' is up to date.
+make[2]: 'test-alignment' is up to date.
+make[2]: 'test-atoms' is up to date.
+make[2]: 'test-api' is up to date.
+make[2]: 'test-rules' is up to date.
+make[2]: 'test-pe' is up to date.
+make[2]: 'test-elf' is up to date.
+make[2]: 'test-version' is up to date.
+make[2]: 'test-bitmask' is up to date.
+make[2]: 'test-math' is up to date.
+make[2]: 'test-stack' is up to date.
+make[2]: 'test-re-split' is up to date.
+make[2]: 'test-async' is up to date.
+make[2]: 'test-exception' is up to date.
+make[2]: 'test-dotnet' is up to date.
+make[2]: Leaving directory '/research/yara420'
+make  check-TESTS
+make[2]: Entering directory '/research/yara420'
+make[3]: Entering directory '/research/yara420'
+PASS: test-arena
+PASS: test-alignment
+PASS: test-atoms
+PASS: test-api
+PASS: test-rules
+PASS: test-pe
+PASS: test-elf
+PASS: test-version
+PASS: test-bitmask
+PASS: test-math
+PASS: test-stack
+PASS: test-re-split
+PASS: test-async
+PASS: test-exception
+PASS: test-dotnet
+============================================================================
+Testsuite summary for yara 4.2.0
+============================================================================
+# TOTAL: 15
+# PASS:  15
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/research/yara420'
+make[2]: Leaving directory '/research/yara420'
+make[1]: Leaving directory '/research/yara420'

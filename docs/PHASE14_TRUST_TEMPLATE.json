@@ -1,0 +1,13 @@
+{
+  "schema": "yaradec.attestation-trust/v1",
+  "isolation_test_suite_sha256": "REPLACE_WITH_REVIEWED_SUITE_SHA256",
+  "keys": {
+    "REPLACE_WITH_PUBLIC_KEY_SHA256": {
+      "public_key": "attestation-signing-public.pem",
+      "revoked": true,
+      "host_ids": ["REPLACE_WITH_APPROVED_HOST_ID"],
+      "not_before": "2026-11-27T00:00:00-06:00",
+      "expires_at": "2026-11-27T00:00:00-06:00"
+    }
+  }
+}

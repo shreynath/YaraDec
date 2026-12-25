@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "permitted_fields",
+    "permission_to_share"
+  ],
+  "properties": {
+    "schema": {
+      "const": "yaradec.export-consent/v1"
+    },
+    "permitted_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 13,
+      "items": {
+        "enum": [
+          "tool",
+          "input_sha256",
+          "provenance_class",
+          "producer_identifier",
+          "participant_id",
+          "format",
+          "recovery",
+          "verification",
+          "metrics",
+          "source_sha256",
+          "errors",
+          "sealed_at",
+          "provenance"
+        ]
+      }
+    },
+    "permission_to_share": {
+      "const": true
+    }
+  }
+}

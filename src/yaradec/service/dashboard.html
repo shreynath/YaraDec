@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>YaraDec researcher console</title><body>
+<h1>YaraDec researcher console</h1>
+<p>Authorized files only. Reconstruction is not an equivalence guarantee. Production native verification is unavailable.</p>
+<label>API bearer token <input id="token" type="password" autocomplete="off"></label>
+<label>Files <input id="files" type="file" multiple></label>
+<label><input id="authorized" type="checkbox"> I am authorized to analyze and upload these files under the operator’s data policy.</label>
+<button id="submit">Submit files</button><button id="refresh">Refresh jobs</button>
+<p id="status" role="status"></p><ol id="jobs"></ol>
+<h2>Selected analysis</h2><button id="download" disabled>Download JSON results</button><button id="source" disabled>Download complete source bundle</button>
+<button id="delete" disabled>Delete selected artifact and results</button>
+<p>Downloads may contain confidential source and metadata. Inspect locally before sharing. For metadata-only sharing, use the local pilot workflow.</p><pre id="result"></pre>
+<script src="/dashboard.js" defer></script></body></html>

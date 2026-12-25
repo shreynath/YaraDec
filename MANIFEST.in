@@ -1,0 +1,19 @@
+include requirements-production-lock.txt
+recursive-include docs *.md
+include docs/PHASE13_CONTRIBUTOR_MANIFEST_TEMPLATE.json
+recursive-include schemas *.json
+recursive-include tests *.py *.yar
+include tests/fixtures/production_namespaced.yarc
+recursive-include deploy *.yaml Dockerfile* *.md *.sh Caddyfile *.service *.example
+include scripts/phase10_*.py
+include scripts/phase10_*.sh
+include scripts/phase11_*.py
+include scripts/phase12_*.py
+include scripts/phase13_*.py
+include native/security_probe.c
+
+include scripts/phase14_*.py
+include docs/PHASE14_*.json
+
+# Independent finite-verifier regression tests import this standalone checker.
+include scripts/phase20_1_proof.py
