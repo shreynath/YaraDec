@@ -1,0 +1,52 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-17M-v0.4.1",
+  "dataset": "build/scratch-synthetic/seed-1458-count-2000/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/seed-1458-count-2000/compiled",
+  "output_directory": "build/models/YaraDec-Condition-17M-v0.4.1",
+  "seed": 1458,
+  "split_strategy": "within-structure-70-15-15",
+  "model": {
+    "dimensions": 384,
+    "heads": 6,
+    "encoder_layers": 4,
+    "decoder_layers": 4,
+    "mlp_dimensions": 1536,
+    "dropout": 0.1,
+    "convolution_kernel": 1,
+    "convolution_stride": 1,
+    "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 4,
+    "learning_rate": 0.0002,
+    "learning_rate_schedule": [
+      {"epoch": 1, "learning_rate": 0.0002},
+      {"epoch": 21, "learning_rate": 0.00006},
+      {"epoch": 41, "learning_rate": 0.00002},
+      {"epoch": 61, "learning_rate": 0.000006}
+    ],
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "max_input_bytes": 2048,
+    "max_target_bytes": 192,
+    "checkpoint_every_epochs": 5,
+    "sample_every_epochs": 2,
+    "sample_count_per_split": 2,
+    "generation_eval_every_epochs": 5,
+    "stop_when_generation_exact": true,
+    "early_stopping_patience": 20
+  },
+  "provenance": {
+    "initialization": "random",
+    "pretrained_weights": false,
+    "pretrained_tokenizer": false,
+    "evidence_schema": "shared train-and-deploy v2 with numeric identity preservation and literal-one semantics",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "canonical YARA condition template with lossless operand slots",
+    "lossless_fields": "rule names, strings, metadata, tags and namespaces remain deterministic",
+    "lossless_operands": "numeric, string, rule and text operands are substituted after generation",
+    "network_required": false
+  }
+}

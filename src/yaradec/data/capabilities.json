@@ -12,6 +12,7 @@
         ],
         "layout": "64-bit little-endian;12 sections",
         "commands": [
+          "decompile",
           "detect",
           "analyze",
           "recover"

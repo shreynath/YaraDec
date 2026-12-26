@@ -4,6 +4,7 @@ import io
 import json
 import os
 import sys
+from importlib.resources import files
 
 import pytest
 
@@ -34,6 +35,46 @@ def test_installed_demo_and_discovery(tmp_path, capsys):
     assert report is not None
     assert (folder / "demo.yar").exists()
     assert main(["demo", "--output-dir", str(folder)]) == 1
+
+
+def test_one_step_decompile_emits_source_and_refuses_overwrite(tmp_path, capsys):
+    compiled = files("yaradec.data").joinpath("demo.yarc")
+
+    assert main(["decompile", str(compiled)]) == 0
+    captured = capsys.readouterr()
+    assert "rule Literal_Modifiers" in captured.out
+    assert captured.err == ""
+
+    output = tmp_path / "recovered.yar"
+    assert main(["decompile", str(compiled), "--output", str(output)]) == 0
+    original = output.read_bytes()
+    assert b"rule Numeric_Reads" in original
+    assert main(["decompile", str(compiled), "--output", str(output)]) == 2
+    assert output.read_bytes() == original
+
+
+def test_one_step_decompile_fails_closed_on_invalid_input(tmp_path, capsys):
+    invalid = tmp_path / "not-yara.bin"
+    invalid.write_bytes(b"not a compiled ruleset")
+    output = tmp_path / "must-not-exist.yar"
+
+    assert main(["decompile", str(invalid), "--output", str(output)]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "decompilation failed" in captured.err
+    assert not output.exists()
+
+
+def test_one_step_decompile_preserves_namespace_bundle(tmp_path, capsys):
+    bundle = tmp_path / "recovered"
+    compiled = "tests/fixtures/production_namespaced.yarc"
+
+    assert main(["decompile", compiled, "--bundle", str(bundle)]) == 0
+    manifest = json.loads((bundle / "manifest.json").read_text())
+    assert {item["namespace"] for item in manifest} == {"alpha", "beta"}
+    assert all((bundle / item["file"]).is_file() for item in manifest)
+    assert main(["decompile", compiled, "--bundle", str(bundle)]) == 2
+    assert "destination already exists" in capsys.readouterr().err
 
 
 def test_capabilities_keep_claims_separate():

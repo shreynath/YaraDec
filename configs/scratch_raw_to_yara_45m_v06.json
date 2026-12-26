@@ -1,0 +1,55 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-45M-v0.6",
+  "dataset": "build/scratch-synthetic/seed-1458-count-2000/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/seed-1458-count-2000/compiled",
+  "output_directory": "build/models/YaraDec-Condition-45M-v0.6",
+  "seed": 1458,
+  "split_strategy": "within-structure-70-15-15",
+  "model": {
+    "dimensions": 512,
+    "heads": 8,
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "mlp_dimensions": 2048,
+    "dropout": 0.05,
+    "convolution_kernel": 1,
+    "convolution_stride": 1,
+    "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "learning_rate_schedule": [
+      {"epoch": 1, "learning_rate": 0.0001},
+      {"epoch": 21, "learning_rate": 0.00003},
+      {"epoch": 41, "learning_rate": 0.00001},
+      {"epoch": 61, "learning_rate": 0.000003}
+    ],
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "token_weighting": "inverse_sqrt",
+    "max_token_weight": 4.0,
+    "max_input_bytes": 2048,
+    "max_target_bytes": 192,
+    "checkpoint_every_epochs": 5,
+    "sample_every_epochs": 2,
+    "sample_count_per_split": 2,
+    "generation_eval_every_epochs": 5,
+    "stop_when_generation_exact": true,
+    "early_stopping_patience": 20
+  },
+  "provenance": {
+    "initialization": "random",
+    "pretrained_weights": false,
+    "pretrained_tokenizer": false,
+    "objective_basis": "45M v0.5 plateaued at 234/280 while token loss remained low; inverse-square-root token weighting emphasizes rare distinguishing operators",
+    "evidence_schema": "shared train-and-deploy v3 with numeric identity preservation, explicit slot reuse, and literal-one semantics",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "canonical YARA condition template with lossless operand slots",
+    "lossless_fields": "rule names, strings, metadata, tags and namespaces remain deterministic",
+    "lossless_operands": "numeric, string, rule and text operands are substituted after generation",
+    "network_required": false
+  }
+}

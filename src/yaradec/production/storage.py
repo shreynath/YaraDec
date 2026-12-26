@@ -39,6 +39,24 @@ def atomic_write(path: Path, data: bytes) -> None:
             os.unlink(name)
 
 
+def atomic_write_new(path: Path, data: bytes) -> None:
+    """Atomically publish a new regular file without replacing an existing path."""
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with tempfile.TemporaryDirectory(prefix=".pending-", dir=path.parent) as raw:
+        staged = Path(raw) / "content"
+        fd = os.open(staged, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.link(staged, path, follow_symlinks=False)
+        directory = os.open(path.parent, os.O_RDONLY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+
+
 def read_regular(path: Path, maximum: int) -> bytes:
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     with os.fdopen(fd, "rb") as stream:

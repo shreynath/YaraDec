@@ -41,22 +41,25 @@ all workflows below. Its tested negative results remain in the readiness report.
 
 ```sh
 .venv/bin/yaradec demo --output-dir demo
-.venv/bin/yaradec detect demo/demo.yarc
-.venv/bin/yaradec analyze demo/demo.yarc --output results
+.venv/bin/yaradec decompile demo/demo.yarc --output recovered.yar
 ```
 
-The last command prints a result identifier. Substitute it below:
+Open `recovered.yar` with any text editor. This direct command uses the same
+bounded isolated worker as the production analysis path and emits nothing when
+recovery is incomplete. For inputs with named namespaces or multiple embedded
+artifacts, preserve their compilation mapping in a bundle:
 
 ```sh
-.venv/bin/yaradec report RESULT_ID --store results
-.venv/bin/yaradec export RESULT_ID --store results --format yara --output recovered
+.venv/bin/yaradec decompile INPUT --bundle recovered
 ```
 
-Open the `.yar` files in `recovered` with any text editor. The manifest preserves
-namespace assignments. A reconstructed source result is **not** a verified rule.
-For a single simple source, the existing `recover INPUT --output FILE` command
-remains available. `legacy-recover INPUT --output-dir NEW_DIRECTORY` explicitly
-selects experimental version-19 recovery; ordinary `analyze` remains modern-only.
+The bundle manifest preserves namespace assignments. A reconstructed source
+result is **not** a verified rule. `analyze`, `report`, and `export` remain
+available when a durable machine-readable analysis record is required. The
+lower-level `recover INPUT --output FILE` command remains available for trusted
+research inputs. `legacy-recover INPUT --output-dir NEW_DIRECTORY` explicitly
+selects experimental version-19 recovery; ordinary `decompile` and `analyze`
+remain modern-only.
 
 ## Understand verification
 
@@ -108,7 +111,7 @@ Remove only the demonstration files you just created:
 
 ```sh
 rm -rf demo results recovered crypto-demo
-rm plaintext.txt
+rm recovered.yar plaintext.txt
 ```
 
 Keep real inputs, keys and saved results separate from this disposable workflow.

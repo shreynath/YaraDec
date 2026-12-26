@@ -1,0 +1,135 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("mlx.core")
+
+from tests.test_patterns import compile_source
+from yaradec.scratch_model import (
+    ScratchConditionModel,
+    ScratchModelError,
+    ScratchProposal,
+    resolved_instruction_evidence,
+    substitute_slots,
+)
+
+
+def test_numeric_operand_identity_is_preserved_in_evidence_and_target() -> None:
+    condition = "uint8(0) == 7 and uint16(0) + 1 == 8"
+    compiled = compile_source(f"rule Identity {{ condition: {condition} }}")
+
+    evidence, target, _ = resolved_instruction_evidence(compiled, condition)
+
+    assert evidence.count(b"value=<N0>") == 2
+    assert target == b"uint8(<N0>) == <N1> and uint16(<N0>) + <N2> == <N3>"
+
+
+def test_literal_one_marker_disambiguates_any_from_numeric_of() -> None:
+    strings = 'strings: $a = "a" $b = "b" $c = "c"'
+    any_compiled = compile_source(
+        f"rule Any {{ {strings} condition: 1 of ($a, $b, $c) }}"
+    )
+    two_compiled = compile_source(
+        f"rule Two {{ {strings} condition: 2 of ($a, $b, $c) }}"
+    )
+
+    any_evidence, _, _ = resolved_instruction_evidence(
+        any_compiled, "any of ($a, $b, $c)"
+    )
+    two_evidence, _, _ = resolved_instruction_evidence(
+        two_compiled, "2 of ($a, $b, $c)"
+    )
+
+    assert b"value=<N0> slot_new literal_one" in any_evidence
+    assert b"literal_one" not in two_evidence
+
+
+def test_slot_substitution_rejects_unresolved_model_output() -> None:
+    with pytest.raises(ValueError, match="unresolved operand slot"):
+        substitute_slots(b"uint8(<N0>) == <N1>", {"<N0>": "0"})
+
+
+def test_verified_beam_fallback_accepts_only_bytecode_identical_candidate(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    model = ScratchConditionModel.__new__(ScratchConditionModel)
+
+    def proposal(condition: str, rank: int, tried: int) -> ScratchProposal:
+        accepted = condition == "filesize < 7"
+        return ScratchProposal(
+            condition=condition,
+            candidate_source=f"rule Example {{ condition: {condition} }}",
+            candidate_compiled=True,
+            condition_code_identical=accepted,
+            compile_error=None,
+            bundle_name="test",
+            parameters=1,
+            candidate_rank=rank,
+            candidates_tried=tried,
+        )
+
+    monkeypatch.setattr(model, "predict", lambda _compiled: "filesize > 7")
+    monkeypatch.setattr(
+        model,
+        "predict_candidates",
+        lambda _compiled, *, beam_width: ["filesize > 7", "filesize < 7"],
+    )
+    monkeypatch.setattr(
+        model,
+        "verify",
+        lambda _compiled, condition, candidate_rank=1, candidates_tried=1: proposal(
+            condition, candidate_rank, candidates_tried
+        ),
+    )
+
+    result = model.propose(b"compiled", beam_width=8)
+
+    assert result.accepted
+    assert result.condition == "filesize < 7"
+    assert result.candidate_rank == 2
+    assert result.candidates_tried == 2
+
+
+def test_condition_inference_rejects_multiple_rules_before_decoding() -> None:
+    compiled = compile_source(
+        "rule First { condition: true } rule Second { condition: true }"
+    )
+    model = ScratchConditionModel.__new__(ScratchConditionModel)
+
+    with pytest.raises(ScratchModelError, match="requires one rule"):
+        model.predict_candidates(compiled)
+
+
+def test_condition_inference_enforces_configured_input_limit() -> None:
+    model = ScratchConditionModel.__new__(ScratchConditionModel)
+    model.training = {"max_input_bytes": 4, "max_target_bytes": 4}
+
+    with pytest.raises(ScratchModelError, match="input exceeds"):
+        model._templates(b"four", beam_width=1)
+
+
+def test_bundle_loader_rejects_tampered_config(tmp_path: Path) -> None:
+    config = b'{"model": {}, "training": {}}'
+    weights = b"not-real-weights"
+    (tmp_path / "config.json").write_bytes(config)
+    (tmp_path / "model.safetensors").write_bytes(weights)
+    manifest = {
+        "schema": "yaradec.scratch-condition-model/v1",
+        "name": "tamper-test",
+        "parameters": 1,
+        "files": {
+            "config.json": hashlib.sha256(config).hexdigest(),
+            "model.safetensors": hashlib.sha256(weights).hexdigest(),
+        },
+        "validation": {"exact": 1, "total": 1},
+        "test": {"exact": 1, "total": 1},
+    }
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest))
+    (tmp_path / "config.json").write_text("{}")
+
+    with pytest.raises(ScratchModelError, match="hash mismatch: config.json"):
+        ScratchConditionModel(tmp_path)

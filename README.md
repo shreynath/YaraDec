@@ -1,4 +1,24 @@
-# YaraDec — local research tools
+# YaraDec — compiler-aware YARA decompiler
+
+YaraDec's primary job is to turn a supported serialized YARA ruleset back into
+readable, canonical YARA source. It performs bounded static analysis in an
+isolated local worker; it does not load the input into libyara, call a model, or
+use a network service.
+
+```sh
+yaradec decompile compiled.yarc > recovered.yar
+```
+
+Use `--output recovered.yar` for an atomic file write, or `--bundle recovered`
+when an input contains multiple artifacts or named namespaces. Decompilation is
+fail-closed: incomplete recovery returns a nonzero status and emits no source.
+
+The original goal is **semantic recovery**, not verbatim source recovery.
+Compilation removes comments and formatting and can collapse distinct source
+spellings into the same representation. YaraDec therefore emits one canonical
+equivalent for its supported YARA arena and construct subset.
+
+## Additional local capabilities
 
 Release candidate **0.5.0rc3** consolidates three optional, explicit capabilities:
 

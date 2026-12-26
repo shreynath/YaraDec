@@ -1,0 +1,64 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-45M-v0.6-hardening",
+  "dataset": "build/scratch-synthetic/seed-1458-count-2000/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/seed-1458-count-2000/compiled",
+  "output_directory": "build/models/YaraDec-Condition-45M-v0.6-hardening",
+  "seed": 1458,
+  "split_strategy": "within-structure-70-15-15",
+  "model": {
+    "dimensions": 512,
+    "heads": 8,
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "mlp_dimensions": 2048,
+    "dropout": 0.05,
+    "convolution_kernel": 1,
+    "convolution_stride": 1,
+    "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 190,
+    "batch_size": 4,
+    "learning_rate": 0.0000003,
+    "learning_rate_schedule": [
+      {"epoch": 166, "learning_rate": 0.0000003},
+      {"epoch": 181, "learning_rate": 0.0000001}
+    ],
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "token_weighting": "inverse_sqrt",
+    "max_token_weight": 4.0,
+    "max_input_bytes": 2048,
+    "max_target_bytes": 192,
+    "checkpoint_every_epochs": 1,
+    "sample_every_epochs": 1,
+    "sample_count_per_split": 2,
+    "generation_eval_every_epochs": 1,
+    "stop_when_generation_exact": true,
+    "early_stopping_patience": 8,
+    "hard_evidence_repeat": 4,
+    "hard_evidence_sha256": [
+      "220d4304f1e7ea131de70f47bde178dc12caae13041eab1042275c20cf2726ff",
+      "6547787b34fe860de6976fc7e183e38fc9a1198604b726e32e102a81291bed37",
+      "b462fe6f64207ddd296e54f2ab9501e98e3adc576bcbddf7e00bb961b2372182",
+      "c8c6b3f798ae7df7d245f33af2745144726ba9afd9f4b3b32ab28a45446abec1",
+      "d45c133d468db1ca1fe12ed73de73d109c5fe9756d1ed54c391230ce166e434b",
+      "d62fb1d684f686d6e9d1104a424ee5fea8b37a86fccadc8d93cca89b9fe87c47",
+      "fe8160de1520e7572c6bf49c2506e0ec77e18d014bf0d36a16991d9fed9cf2a2"
+    ]
+  },
+  "provenance": {
+    "initialization": "random",
+    "pretrained_weights": false,
+    "pretrained_tokenizer": false,
+    "resume": "fresh optimizer from v0.6 epoch-0165 weights",
+    "hardening_basis": "seven failed validation evidence shapes with 16 matching training examples; only matching shapes receive 4x sampling",
+    "evidence_schema": "shared train-and-deploy v3 with numeric identity preservation, explicit slot reuse, and literal-one semantics",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "canonical YARA condition template with lossless operand slots",
+    "lossless_fields": "rule names, strings, metadata, tags and namespaces remain deterministic",
+    "lossless_operands": "numeric, string, rule and text operands are substituted after generation",
+    "network_required": false
+  }
+}

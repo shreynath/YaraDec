@@ -11,9 +11,11 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from yaradec.production.models import Policy
 from yaradec.production.runner import analyze_file
-from yaradec.production.storage import Store, atomic_write
+from yaradec.production.storage import Store, atomic_write, atomic_write_new
 
 FIXTURE = Path("tests/fixtures/production_namespaced.yarc")
 
@@ -27,6 +29,15 @@ def test_atomic_write_keeps_previous_on_failure(tmp_path: Path) -> None:
         except OSError:
             pass
     assert target.read_bytes() == b"previous"
+    assert not list(tmp_path.glob(".pending-*"))
+
+
+def test_atomic_write_new_never_replaces_existing_file(tmp_path: Path) -> None:
+    target = tmp_path / "source.yar"
+    atomic_write_new(target, b"first")
+    with pytest.raises(FileExistsError):
+        atomic_write_new(target, b"second")
+    assert target.read_bytes() == b"first"
     assert not list(tmp_path.glob(".pending-*"))
 
 
@@ -50,8 +61,6 @@ def test_worker_memory_budget(tmp_path: Path) -> None:
 
 
 def test_discovery_and_recovery_json_schema(tmp_path: Path) -> None:
-    import pytest
-
     jsonschema = pytest.importorskip("jsonschema")
     result = analyze_file(FIXTURE, tmp_path)
     jsonschema.validate(

@@ -1,0 +1,62 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-45M-v0.8",
+  "dataset": "build/scratch-synthetic/seed-5793-count-4100/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/seed-5793-count-4100/compiled",
+  "output_directory": "build/models/YaraDec-Condition-45M-v0.8",
+  "seed": 5793,
+  "split_strategy": "within-structure-70-15-15",
+  "model": {
+    "dimensions": 512,
+    "heads": 8,
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "mlp_dimensions": 2048,
+    "dropout": 0.05,
+    "convolution_kernel": 1,
+    "convolution_stride": 1,
+    "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 177,
+    "batch_size": 4,
+    "learning_rate": 3e-7,
+    "learning_rate_schedule": [
+      {
+        "epoch": 171,
+        "learning_rate": 3e-7
+      }
+    ],
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "token_weighting": "inverse_sqrt",
+    "max_token_weight": 4.0,
+    "max_input_bytes": 2048,
+    "max_target_bytes": 192,
+    "checkpoint_every_epochs": 1,
+    "sample_every_epochs": 1,
+    "sample_count_per_split": 2,
+    "generation_eval_every_epochs": 1,
+    "stop_when_generation_exact": false,
+    "early_stopping_patience": 7,
+    "structure_repeats": {
+      "division": 4,
+      "integer_modulo_reuse": 2,
+      "multiplication": 4
+    }
+  },
+  "provenance": {
+    "initialization": "random",
+    "pretrained_weights": false,
+    "pretrained_tokenizer": false,
+    "resume": "fresh optimizer from v0.7 epoch-0170 weights",
+    "capacity_basis": "holds the 44.5M architecture constant because the fresh-holdout failure maps to a measured coverage gap: the preceding corpus had zero multiplication examples whose result reused the factor slot",
+    "coverage_change": "systematically samples multiplication and division results that reuse an existing operand slot while retaining the modulo-reuse family",
+    "evidence_schema": "shared train-and-deploy v3 with numeric identity preservation, explicit slot reuse, and literal-one semantics",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "canonical YARA condition template with lossless operand slots",
+    "lossless_fields": "rule names, strings, metadata, tags and namespaces remain deterministic",
+    "lossless_operands": "numeric, string, rule and text operands are substituted after generation",
+    "network_required": false
+  }
+}

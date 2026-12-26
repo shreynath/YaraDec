@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="yaradec",
-        description="Offline YARA recovery, scoped verification and optional cryptography",
+        description="Decompile serialized YARA rules into readable, canonical source",
     )
     parser.add_argument("--version", action="version", version=f"yaradec {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -98,6 +98,21 @@ def _parser() -> argparse.ArgumentParser:
     _add_model_limits(model_explain_cmd)
     model_explain_cmd.add_argument("--output", "-o", type=Path)
     model_explain_cmd.set_defaults(func=_model_explain)
+
+    scratch_condition_cmd = model_commands.add_parser(
+        "scratch-condition",
+        help="generate and bytecode-verify one condition with a scratch-model bundle",
+    )
+    scratch_condition_cmd.add_argument("path", type=Path)
+    scratch_condition_cmd.add_argument("--bundle", type=Path, required=True)
+    scratch_condition_cmd.add_argument(
+        "--beam-width", type=int, choices=range(1, 9), default=8
+    )
+    scratch_condition_cmd.add_argument("--output", "-o", type=Path)
+    scratch_condition_cmd.add_argument(
+        "--profile", choices=tuple(RESOURCE_PROFILES), default="standard"
+    )
+    scratch_condition_cmd.set_defaults(func=_model_scratch_condition)
 
     doctor_cmd = commands.add_parser("doctor", help="report the local toolchain")
     doctor_cmd.add_argument("--json", action="store_true")
@@ -198,6 +213,15 @@ def _parser() -> argparse.ArgumentParser:
     generate_cmd.add_argument("--count", type=int, default=1000)
     generate_cmd.add_argument("--seed", type=int, default=458)
     generate_cmd.set_defaults(func=_dataset_generate)
+
+    scratch_generate_cmd = commands.add_parser(
+        "scratch-dataset-generate",
+        help="generate the expanded structure-held-out scratch-model corpus",
+    )
+    scratch_generate_cmd.add_argument("output", type=Path)
+    scratch_generate_cmd.add_argument("--count", type=int, default=2000)
+    scratch_generate_cmd.add_argument("--seed", type=int, default=1458)
+    scratch_generate_cmd.set_defaults(func=_scratch_dataset_generate)
 
     pattern_generate_cmd = commands.add_parser(
         "pattern-dataset-generate",
@@ -436,6 +460,23 @@ def _model_explain(args: argparse.Namespace) -> int:
     }
     _write_or_print(report, args.output)
     return 0 if report["accepted"] else 2
+
+
+def _model_scratch_condition(args: argparse.Namespace) -> int:
+    from yaradec.scratch_model import ScratchConditionModel
+
+    profile = RESOURCE_PROFILES[args.profile]
+    artifact = _read_limited(args.path, profile.max_file_bytes)
+    proposal = ScratchConditionModel(args.bundle).propose(
+        artifact, beam_width=args.beam_width
+    )
+    report = proposal.to_dict()
+    report["schema"] = "yaradec.scratch-condition-proposal/v1"
+    report["artifact_sha256"] = hashlib.sha256(artifact).hexdigest()
+    if proposal.accepted:
+        report["source"] = proposal.candidate_source
+    _write_or_print(report, args.output)
+    return 0 if proposal.accepted else 2
 
 
 def _write_or_print(value: dict[str, Any], output: Path | None) -> None:
@@ -801,6 +842,14 @@ def _dataset_generate(args: argparse.Namespace) -> int:
     from yaradec.training.generator import write_generation
 
     summary = write_generation(args.output, count=args.count, seed=args.seed)
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def _scratch_dataset_generate(args: argparse.Namespace) -> int:
+    from yaradec.training.scratch_generator import write_scratch_generation
+
+    summary = write_scratch_generation(args.output, count=args.count, seed=args.seed)
     print(json.dumps(summary, indent=2))
     return 0
 
