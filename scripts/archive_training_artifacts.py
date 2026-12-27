@@ -42,8 +42,13 @@ def _asset_name(kind: str, *parts: str) -> str:
 def _remote_asset(repo: str, tag: str, name: str) -> dict[str, Any]:
     result = _run(
         "gh",
-        "api",
-        f"repos/{repo}/releases/tags/{tag}",
+        "release",
+        "view",
+        tag,
+        "--repo",
+        repo,
+        "--json",
+        "assets",
         capture=True,
     )
     release = json.loads(result.stdout)
@@ -111,8 +116,8 @@ def _archive_upload_verify(
         {
             "archived_at": datetime.now(UTC).isoformat(),
             "asset": asset_name,
-            "asset_api_url": remote.get("url"),
-            "asset_browser_url": remote.get("browser_download_url"),
+            "asset_api_url": remote.get("apiUrl"),
+            "asset_browser_url": remote.get("url"),
             "bytes": size,
             "release_tag": tag,
             "remote_digest": remote_digest,
