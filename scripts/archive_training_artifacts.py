@@ -66,7 +66,7 @@ def _record(manifest: Path, value: dict[str, Any]) -> None:
         stream.flush()
 
 
-def _upload(repo: str, tag: str, archive: Path, attempts: int = 5) -> None:
+def _upload(repo: str, tag: str, archive: Path, attempts: int = 12) -> None:
     for attempt in range(1, attempts + 1):
         try:
             _run(
@@ -82,7 +82,7 @@ def _upload(repo: str, tag: str, archive: Path, attempts: int = 5) -> None:
         except subprocess.CalledProcessError:
             if attempt == attempts:
                 raise
-            delay = 5 * (2 ** (attempt - 1))
+            delay = min(60, 5 * (2 ** (attempt - 1)))
             print(
                 json.dumps(
                     {
