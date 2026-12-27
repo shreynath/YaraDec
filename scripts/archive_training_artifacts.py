@@ -8,6 +8,7 @@ import json
 import shutil
 import subprocess
 import tempfile
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -65,6 +66,39 @@ def _record(manifest: Path, value: dict[str, Any]) -> None:
         stream.flush()
 
 
+def _upload(repo: str, tag: str, archive: Path, attempts: int = 5) -> None:
+    for attempt in range(1, attempts + 1):
+        try:
+            _run(
+                "gh",
+                "release",
+                "upload",
+                tag,
+                str(archive),
+                "--repo",
+                repo,
+                "--clobber",
+            )
+        except subprocess.CalledProcessError:
+            if attempt == attempts:
+                raise
+            delay = 5 * (2 ** (attempt - 1))
+            print(
+                json.dumps(
+                    {
+                        "event": "upload_retry",
+                        "asset": archive.name,
+                        "attempt": attempt,
+                        "delay_seconds": delay,
+                    }
+                ),
+                flush=True,
+            )
+            time.sleep(delay)
+        else:
+            return
+
+
 def _archive_upload_verify(
     source: Path,
     *,
@@ -95,16 +129,7 @@ def _archive_upload_verify(
             f"archive exceeds GitHub's per-asset limit ({size} bytes): {source}"
         )
     digest = _sha256(archive)
-    _run(
-        "gh",
-        "release",
-        "upload",
-        tag,
-        str(archive),
-        "--repo",
-        repo,
-        "--clobber",
-    )
+    _upload(repo, tag, archive)
     remote = _remote_asset(repo, tag, asset_name)
     if int(remote.get("size", -1)) != size:
         raise RuntimeError(f"remote size mismatch for {asset_name}")
