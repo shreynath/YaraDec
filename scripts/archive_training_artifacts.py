@@ -134,7 +134,7 @@ def _archive_upload_verify(
     if int(remote.get("size", -1)) != size:
         raise RuntimeError(f"remote size mismatch for {asset_name}")
     remote_digest = remote.get("digest")
-    if remote_digest and remote_digest != f"sha256:{digest}":
+    if remote_digest != f"sha256:{digest}":
         raise RuntimeError(f"remote SHA-256 mismatch for {asset_name}")
     _record(
         manifest,
