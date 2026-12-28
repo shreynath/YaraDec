@@ -15,8 +15,8 @@ Other `build/` outputs and local environments were outside this cleanup.
 Every manifest entry records the original relative path, archive size, SHA-256,
 release tag, and asset API URL. The full inventory was reconciled against GitHub:
 163 unique entries, 163 uploaded assets, no missing assets, and all sizes/digests
-matched. Draft-era browser URLs in historical records can be replaced by the
-release tag above; restoration uses the release tag and asset name.
+matched. Browser URLs reference the published release; restoration uses the
+release tag and asset name.
 
 Recovery drills downloaded, hash-verified, and fully extracted the latest
 `seed-6904-count-4100` corpus and the 67M v0.9.2 epoch-0009 checkpoint.
