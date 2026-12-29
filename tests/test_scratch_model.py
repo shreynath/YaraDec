@@ -45,6 +45,28 @@ def test_slot_substitution_rejects_unresolved_model_output() -> None:
         substitute_slots(b"uint8(<N0>) == <N1>", {"<N0>": "0"})
 
 
+def test_compact_candidates_restore_slots_and_enforce_decoded_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from yaradec.training.target_tokens import LEXEME_TARGET, encode_target
+
+    condition = "uint8(0) + uint16(2) == 17"
+    compiled = compile_source(f"rule Compact {{ condition: {condition} }}")
+    _, template, _ = resolved_instruction_evidence(compiled, condition)
+    model = ScratchConditionModel.__new__(ScratchConditionModel)
+    model.training = {
+        "target_tokenization": LEXEME_TARGET,
+        "max_decoded_condition_bytes": len(condition),
+    }
+    monkeypatch.setattr(
+        model, "_templates", lambda *_args: [encode_target(template, LEXEME_TARGET)]
+    )
+    assert model.predict_candidates(compiled) == [condition]
+    model.training["max_decoded_condition_bytes"] = len(condition) - 1
+    with pytest.raises(ScratchModelError, match="no valid bounded candidates"):
+        model.predict_candidates(compiled)
+
+
 def test_verified_beam_fallback_accepts_only_bytecode_identical_candidate(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

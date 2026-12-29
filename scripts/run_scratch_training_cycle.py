@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import TextIO
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,6 +73,22 @@ def wait_for_archived_checkpoints(output: Path, names: list[str], repo: str, tag
             raise ValueError(f"pending backup failed remote verification: {path.name}")
 
 
+def acquire_cycle_lock(lock: TextIO, *, timeout_seconds: float = 0) -> None:
+    deadline = time.monotonic() + timeout_seconds
+    while True:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except BlockingIOError:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError(
+                    "another training cycle is active; local files retained"
+                ) from None
+            print(json.dumps({"event": "awaiting_cycle_lock"}), flush=True)
+            time.sleep(min(30, remaining))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -102,7 +119,9 @@ def main() -> int:
         parser.error("reserve at least 8 GiB of free disk space")
     (ROOT / "build").mkdir(exist_ok=True)
     with (ROOT / "build/.scratch-training-cycle.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # A completed trainer can finish while a different run is uploading.
+        # Queue its finalization without overlapping audits or backup writers.
+        acquire_cycle_lock(lock, timeout_seconds=3600 if args.completed_run else 0)
         run(["gh", "release", "view", args.release_tag, "--repo", args.repo, "--json", "tagName"])
         wait_for_archived_checkpoints(
             output, args.wait_for_archived_checkpoints, args.repo, args.release_tag

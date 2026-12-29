@@ -100,7 +100,9 @@ caffeinate -dimsu .venv-phase16-mlx/bin/python scripts/run_scratch_training_cycl
 ```
 
 Use `--completed-run` instead of `--resume` to finalize an already completed
-run. Add `--challenge-corpus PATH` for the separate composition challenge.
+run. Completed-run finalizers wait up to one hour for another cycle's upload
+to finish; new training cycles refuse an occupied cycle lock immediately.
+Add `--challenge-corpus PATH` for the separate composition challenge.
 Reports are copied to `artifacts/training/RUN_NAME/` before archival. With
 `--publish-reports`, only those reports and the backup manifest are committed
 and pushed. A failed audit is recorded as a research result; it never triggers

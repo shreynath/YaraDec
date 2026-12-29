@@ -9,6 +9,28 @@ import pytest
 from scripts import run_scratch_training_cycle as cycle
 
 
+def test_cycle_lock_waits_for_release_and_times_out_without_work(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    path = tmp_path / "cycle.lock"
+    with path.open("w") as owner, path.open("w") as waiting:
+        cycle.acquire_cycle_lock(owner)
+        with pytest.raises(TimeoutError, match="local files retained"):
+            cycle.acquire_cycle_lock(waiting)
+        waits = []
+
+        def release_owner(seconds: float) -> None:
+            waits.append(seconds)
+            cycle.fcntl.flock(owner, cycle.fcntl.LOCK_UN)
+
+        monkeypatch.setattr(cycle.time, "sleep", release_owner)
+        cycle.acquire_cycle_lock(waiting, timeout_seconds=60)
+        assert waits == [30]
+        with pytest.raises(TimeoutError):
+            cycle.acquire_cycle_lock(owner)
+
+
 def test_incomplete_run_is_never_archived(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     output = tmp_path / "build/models/run"
     output.mkdir(parents=True)
