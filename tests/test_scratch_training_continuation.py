@@ -9,6 +9,7 @@ import pytest
 pytest.importorskip("mlx.core")
 
 from scripts.audit_scratch_checkpoint import _split_rows
+from scripts.export_scratch_model import export_bundle
 from scripts.train_scratch_raw_to_yara import load_examples
 
 from tests.test_patterns import compile_source
@@ -76,3 +77,41 @@ def test_audit_uses_configured_original_splits() -> None:
     assert splits == {"validation": [rows[1]], "test": [rows[2]]}
     with pytest.raises(ValueError, match="unsupported split"):
         _split_rows(rows, "typo")
+
+
+@pytest.mark.parametrize("metrics", [{}, {"total": 0, "exact": 0, "accepted": 0}])
+def test_export_rejects_empty_audit_metrics(tmp_path: Path, metrics: dict[str, object]) -> None:
+    config = tmp_path / "config.json"
+    config.write_text(
+        json.dumps(
+            {
+                "provenance": {
+                    "pretrained_weights": False,
+                    "pretrained_tokenizer": False,
+                }
+            }
+        )
+    )
+    checkpoint = tmp_path / "run/checkpoints/epoch-0001"
+    checkpoint.mkdir(parents=True)
+    weights = checkpoint / "model.safetensors"
+    weights.write_bytes(b"fixture weights")
+    (checkpoint / "state.json").write_text('{"epoch": 1}')
+    audit = tmp_path / "audit.json"
+    audit.write_text(
+        json.dumps(
+            {
+                "schema": "yaradec.scratch-checkpoint-audit/v1",
+                "complete": True,
+                "source_exposed_to_inference": False,
+                "checkpoint": str(checkpoint),
+                "config_sha256": hashlib.sha256(config.read_bytes()).hexdigest(),
+                "weights_sha256": hashlib.sha256(weights.read_bytes()).hexdigest(),
+                "validation": metrics,
+                "test": metrics,
+            }
+        )
+    )
+    with pytest.raises(ValueError, match="audit did not reach exact accepted validation"):
+        export_bundle(config, checkpoint, tmp_path / "bundle", audit)
+    assert not (tmp_path / "bundle").exists()

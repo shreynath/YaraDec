@@ -44,6 +44,13 @@ See [Phase26 qualification](docs/PHASE26_RELEASE_QUALIFICATION.md),
 experimental with no demonstrated incremental recovery. Source publication does not publish a release package or deploy a service.
 Production signing, notarization and external-user acceptance remain separate gates.
 
+The local scratch-model continuation and storage workflow are documented in
+[the v0.9.3 evaluation report](artifacts/training/v093/README.md) and
+[artifact recovery instructions](artifacts/github/README.md). The 66.5M-parameter
+model remains experimental: its strong within-family scores did not transfer to
+the separate composition challenge, and it is not a deployment replacement for
+the deterministic decompiler.
+
 ## Historical project documentation
 
 The earlier release notes and research results below retain their original scope.
