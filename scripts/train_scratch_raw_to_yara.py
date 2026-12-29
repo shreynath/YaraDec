@@ -40,9 +40,11 @@ from yaradec.training.target_tokens import (  # noqa: E402
     BYTE_TARGET,
     LEXEME_BYTES,
     LEXEME_TARGET,
+    TOKEN_CATEGORIES,
     decode_target,
     encode_target,
     target_codec_manifest,
+    token_category,
     validate_target_mode,
 )
 
@@ -222,6 +224,14 @@ def training_token_weights(
     examples: list[Example], indices: list[int], training: dict[str, Any]
 ) -> tuple[mx.array | None, dict[str, object]]:
     strategy = str(training.get("token_weighting", "none"))
+    multipliers = training.get("token_category_multipliers", {})
+    if multipliers:
+        if strategy != "inverse_sqrt" or training.get("target_tokenization") != LEXEME_TARGET:
+            raise ValueError("semantic token weighting requires inverse_sqrt and lexeme targets")
+        if not isinstance(multipliers, dict) or set(multipliers) - TOKEN_CATEGORIES:
+            raise ValueError("unknown semantic token category")
+        if any(not math.isfinite(float(v)) or not 1 <= float(v) <= 8 for v in multipliers.values()):
+            raise ValueError("semantic token multipliers must be finite values from 1 to 8")
     if strategy == "none":
         return None, {"strategy": "none"}
     if strategy != "inverse_sqrt":
@@ -234,6 +244,8 @@ def training_token_weights(
     observed = counts > 0
     raw = np.ones(VOCABULARY_SIZE, dtype=np.float64)
     raw[observed] = np.sqrt(counts[observed].max() / counts[observed])
+    for token in np.flatnonzero(observed):
+        raw[token] *= float(multipliers.get(token_category(int(token)), 1))
     maximum = float(training.get("max_token_weight", 4.0))
     if maximum < 1:
         raise ValueError("maximum token weight must be at least one")
@@ -246,6 +258,7 @@ def training_token_weights(
         "minimum_observed": float(raw[observed].min()),
         "maximum_observed": float(raw[observed].max()),
         "observed_tokens": int(observed.sum()),
+        "category_multipliers": multipliers,
     }
     return mx.array(raw.astype(np.float32)), report
 

@@ -1,0 +1,1095 @@
+{
+  "schema": "yaradec.teacher-forced-token-diagnostic/v1",
+  "teacher_forced": true,
+  "deployment_qualification": false,
+  "checkpoint": "build/models/YaraDec-Condition-67M-v0.11/checkpoints/epoch-0017",
+  "weights_sha256": "e4f811a8a1d54cc47d5510a56009118cb3de991210cf7ecdc8022f5413c75f43",
+  "sampling": "16 training rows per structure, seed 91201; all validation rows; no test rows",
+  "examples": 953,
+  "categories": [
+    {
+      "split": "train",
+      "category": "arithmetic",
+      "total": 304,
+      "correct": 261
+    },
+    {
+      "split": "train",
+      "category": "comparison",
+      "total": 953,
+      "correct": 772
+    },
+    {
+      "split": "train",
+      "category": "operand_slot",
+      "total": 2724,
+      "correct": 2509
+    },
+    {
+      "split": "train",
+      "category": "other",
+      "total": 5480,
+      "correct": 5407
+    },
+    {
+      "split": "train",
+      "category": "read_function",
+      "total": 656,
+      "correct": 519
+    },
+    {
+      "split": "valid",
+      "category": "arithmetic",
+      "total": 41,
+      "correct": 37
+    },
+    {
+      "split": "valid",
+      "category": "comparison",
+      "total": 179,
+      "correct": 89
+    },
+    {
+      "split": "valid",
+      "category": "operand_slot",
+      "total": 394,
+      "correct": 337
+    },
+    {
+      "split": "valid",
+      "category": "other",
+      "total": 771,
+      "correct": 761
+    },
+    {
+      "split": "valid",
+      "category": "read_function",
+      "total": 146,
+      "correct": 66
+    }
+  ],
+  "structures": [
+    {
+      "split": "train",
+      "structure": "all_of_them",
+      "tokens": 192,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "any_of_them",
+      "tokens": 192,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "arithmetic_chain",
+      "tokens": 208,
+      "errors": 23
+    },
+    {
+      "split": "train",
+      "structure": "big_endian_read",
+      "tokens": 112,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "bitwise_mask",
+      "tokens": 144,
+      "errors": 10
+    },
+    {
+      "split": "train",
+      "structure": "bitwise_or",
+      "tokens": 144,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "bitwise_xor",
+      "tokens": 144,
+      "errors": 9
+    },
+    {
+      "split": "train",
+      "structure": "count_exact",
+      "tokens": 80,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "division",
+      "tokens": 144,
+      "errors": 12
+    },
+    {
+      "split": "train",
+      "structure": "filesize_eq",
+      "tokens": 64,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "filesize_interval",
+      "tokens": 128,
+      "errors": 2
+    },
+    {
+      "split": "train",
+      "structure": "filesize_lt",
+      "tokens": 64,
+      "errors": 2
+    },
+    {
+      "split": "train",
+      "structure": "filesize_or_uint",
+      "tokens": 176,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "int8_negative",
+      "tokens": 128,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "integer_modulo",
+      "tokens": 144,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "integer_modulo_reuse",
+      "tokens": 144,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "integer_range_iteration",
+      "tokens": 288,
+      "errors": 22
+    },
+    {
+      "split": "train",
+      "structure": "mask_read_boolean",
+      "tokens": 256,
+      "errors": 39
+    },
+    {
+      "split": "train",
+      "structure": "multiplication",
+      "tokens": 144,
+      "errors": 30
+    },
+    {
+      "split": "train",
+      "structure": "negated_boolean",
+      "tokens": 272,
+      "errors": 37
+    },
+    {
+      "split": "train",
+      "structure": "nested_and_or",
+      "tokens": 176,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "nested_boolean",
+      "tokens": 320,
+      "errors": 29
+    },
+    {
+      "split": "train",
+      "structure": "nested_loop_boolean",
+      "tokens": 464,
+      "errors": 4
+    },
+    {
+      "split": "train",
+      "structure": "numeric_and",
+      "tokens": 256,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "numeric_or",
+      "tokens": 224,
+      "errors": 12
+    },
+    {
+      "split": "train",
+      "structure": "numeric_size_boolean",
+      "tokens": 176,
+      "errors": 26
+    },
+    {
+      "split": "train",
+      "structure": "one_of_explicit",
+      "tokens": 192,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "quantified_nested",
+      "tokens": 192,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "quantified_with_filesize",
+      "tokens": 272,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "range_arithmetic",
+      "tokens": 320,
+      "errors": 34
+    },
+    {
+      "split": "train",
+      "structure": "range_comparison",
+      "tokens": 288,
+      "errors": 25
+    },
+    {
+      "split": "train",
+      "structure": "read_comparison",
+      "tokens": 160,
+      "errors": 26
+    },
+    {
+      "split": "train",
+      "structure": "shift_left",
+      "tokens": 144,
+      "errors": 22
+    },
+    {
+      "split": "train",
+      "structure": "shift_read_boolean",
+      "tokens": 256,
+      "errors": 52
+    },
+    {
+      "split": "train",
+      "structure": "shift_right",
+      "tokens": 144,
+      "errors": 17
+    },
+    {
+      "split": "train",
+      "structure": "size_arithmetic_boolean",
+      "tokens": 208,
+      "errors": 42
+    },
+    {
+      "split": "train",
+      "structure": "string_at",
+      "tokens": 128,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_boolean",
+      "tokens": 112,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_count",
+      "tokens": 80,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_in",
+      "tokens": 144,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_length",
+      "tokens": 80,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_numeric_boolean",
+      "tokens": 272,
+      "errors": 26
+    },
+    {
+      "split": "train",
+      "structure": "string_offset",
+      "tokens": 80,
+      "errors": 1
+    },
+    {
+      "split": "train",
+      "structure": "string_positions",
+      "tokens": 240,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_range_boolean",
+      "tokens": 117,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_set_iteration",
+      "tokens": 448,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "string_three_and",
+      "tokens": 160,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "subtraction",
+      "tokens": 144,
+      "errors": 1
+    },
+    {
+      "split": "train",
+      "structure": "text_enumeration_iteration",
+      "tokens": 384,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "two_of_explicit",
+      "tokens": 208,
+      "errors": 16
+    },
+    {
+      "split": "train",
+      "structure": "two_reads_arithmetic",
+      "tokens": 192,
+      "errors": 34
+    },
+    {
+      "split": "train",
+      "structure": "uint16_arithmetic",
+      "tokens": 144,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "uint32_equal",
+      "tokens": 112,
+      "errors": 0
+    },
+    {
+      "split": "train",
+      "structure": "uint8_equal",
+      "tokens": 112,
+      "errors": 0
+    },
+    {
+      "split": "valid",
+      "structure": "arithmetic_chain",
+      "tokens": 78,
+      "errors": 9
+    },
+    {
+      "split": "valid",
+      "structure": "mask_read_boolean",
+      "tokens": 80,
+      "errors": 12
+    },
+    {
+      "split": "valid",
+      "structure": "negated_boolean",
+      "tokens": 102,
+      "errors": 16
+    },
+    {
+      "split": "valid",
+      "structure": "nested_boolean",
+      "tokens": 380,
+      "errors": 50
+    },
+    {
+      "split": "valid",
+      "structure": "numeric_size_boolean",
+      "tokens": 110,
+      "errors": 25
+    },
+    {
+      "split": "valid",
+      "structure": "range_arithmetic",
+      "tokens": 60,
+      "errors": 6
+    },
+    {
+      "split": "valid",
+      "structure": "range_comparison",
+      "tokens": 180,
+      "errors": 23
+    },
+    {
+      "split": "valid",
+      "structure": "read_comparison",
+      "tokens": 20,
+      "errors": 4
+    },
+    {
+      "split": "valid",
+      "structure": "shift_read_boolean",
+      "tokens": 112,
+      "errors": 28
+    },
+    {
+      "split": "valid",
+      "structure": "size_arithmetic_boolean",
+      "tokens": 39,
+      "errors": 8
+    },
+    {
+      "split": "valid",
+      "structure": "string_numeric_boolean",
+      "tokens": 238,
+      "errors": 25
+    },
+    {
+      "split": "valid",
+      "structure": "two_reads_arithmetic",
+      "tokens": 132,
+      "errors": 35
+    }
+  ],
+  "confusions": [
+    {
+      "split": "train",
+      "expected": "uint8",
+      "predicted": "uint16",
+      "count": 92
+    },
+    {
+      "split": "train",
+      "expected": "<N1>",
+      "predicted": "<N2>",
+      "count": 45
+    },
+    {
+      "split": "valid",
+      "expected": "uint8",
+      "predicted": "uint16",
+      "count": 45
+    },
+    {
+      "split": "train",
+      "expected": " == ",
+      "predicted": " != ",
+      "count": 36
+    },
+    {
+      "split": "train",
+      "expected": "<N0>",
+      "predicted": "<N2>",
+      "count": 35
+    },
+    {
+      "split": "train",
+      "expected": "<N0>",
+      "predicted": "<N1>",
+      "count": 33
+    },
+    {
+      "split": "valid",
+      "expected": "uint16",
+      "predicted": "uint8",
+      "count": 26
+    },
+    {
+      "split": "train",
+      "expected": "uint16",
+      "predicted": "uint8",
+      "count": 25
+    },
+    {
+      "split": "train",
+      "expected": " <= ",
+      "predicted": " != ",
+      "count": 23
+    },
+    {
+      "split": "train",
+      "expected": "<N1>",
+      "predicted": "<N0>",
+      "count": 23
+    },
+    {
+      "split": "train",
+      "expected": " > ",
+      "predicted": " != ",
+      "count": 22
+    },
+    {
+      "split": "train",
+      "expected": " < ",
+      "predicted": " != ",
+      "count": 20
+    },
+    {
+      "split": "train",
+      "expected": "<N0>",
+      "predicted": "<N3>",
+      "count": 18
+    },
+    {
+      "split": "train",
+      "expected": "<N1>",
+      "predicted": "<N3>",
+      "count": 17
+    },
+    {
+      "split": "train",
+      "expected": "'('",
+      "predicted": "not ",
+      "count": 16
+    },
+    {
+      "split": "train",
+      "expected": "'$'",
+      "predicted": "not ",
+      "count": 16
+    },
+    {
+      "split": "train",
+      "expected": "<N0>",
+      "predicted": "any of ",
+      "count": 16
+    },
+    {
+      "split": "train",
+      "expected": " >= ",
+      "predicted": " != ",
+      "count": 15
+    },
+    {
+      "split": "train",
+      "expected": "<N2>",
+      "predicted": "<N3>",
+      "count": 14
+    },
+    {
+      "split": "train",
+      "expected": "filesize",
+      "predicted": "uint16",
+      "count": 13
+    },
+    {
+      "split": "train",
+      "expected": " or ",
+      "predicted": " and ",
+      "count": 13
+    },
+    {
+      "split": "valid",
+      "expected": "<N0>",
+      "predicted": "<N2>",
+      "count": 13
+    },
+    {
+      "split": "valid",
+      "expected": " <= ",
+      "predicted": " != ",
+      "count": 12
+    },
+    {
+      "split": "valid",
+      "expected": "<N1>",
+      "predicted": "<N2>",
+      "count": 12
+    },
+    {
+      "split": "train",
+      "expected": " > ",
+      "predicted": " < ",
+      "count": 11
+    },
+    {
+      "split": "train",
+      "expected": " * ",
+      "predicted": " % ",
+      "count": 11
+    },
+    {
+      "split": "valid",
+      "expected": " > ",
+      "predicted": " != ",
+      "count": 10
+    },
+    {
+      "split": "valid",
+      "expected": "<N2>",
+      "predicted": "<N3>",
+      "count": 10
+    },
+    {
+      "split": "train",
+      "expected": " <= ",
+      "predicted": " < ",
+      "count": 9
+    },
+    {
+      "split": "train",
+      "expected": " >= ",
+      "predicted": " < ",
+      "count": 8
+    },
+    {
+      "split": "train",
+      "expected": " << ",
+      "predicted": " >> ",
+      "count": 8
+    },
+    {
+      "split": "valid",
+      "expected": "<N0>",
+      "predicted": "<N1>",
+      "count": 8
+    },
+    {
+      "split": "valid",
+      "expected": " == ",
+      "predicted": " != ",
+      "count": 8
+    },
+    {
+      "split": "valid",
+      "expected": " >= ",
+      "predicted": " != ",
+      "count": 8
+    },
+    {
+      "split": "train",
+      "expected": "<N1>",
+      "predicted": "uint16",
+      "count": 7
+    },
+    {
+      "split": "valid",
+      "expected": "<N0>",
+      "predicted": "<N3>",
+      "count": 7
+    },
+    {
+      "split": "valid",
+      "expected": " == ",
+      "predicted": " < ",
+      "count": 7
+    },
+    {
+      "split": "train",
+      "expected": "uint8",
+      "predicted": "'('",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "expected": " >> ",
+      "predicted": " % ",
+      "count": 6
+    },
+    {
+      "split": "valid",
+      "expected": "<N1>",
+      "predicted": "<N3>",
+      "count": 6
+    },
+    {
+      "split": "valid",
+      "expected": " != ",
+      "predicted": " < ",
+      "count": 6
+    },
+    {
+      "split": "valid",
+      "expected": " and ",
+      "predicted": " or ",
+      "count": 6
+    },
+    {
+      "split": "valid",
+      "expected": " != ",
+      "predicted": " > ",
+      "count": 6
+    },
+    {
+      "split": "train",
+      "expected": " == ",
+      "predicted": " < ",
+      "count": 5
+    },
+    {
+      "split": "train",
+      "expected": "uint16",
+      "predicted": "not ",
+      "count": 5
+    },
+    {
+      "split": "train",
+      "expected": "uint8",
+      "predicted": "not ",
+      "count": 5
+    },
+    {
+      "split": "train",
+      "expected": " >= ",
+      "predicted": " > ",
+      "count": 4
+    },
+    {
+      "split": "train",
+      "expected": "<N0>",
+      "predicted": "uint16",
+      "count": 4
+    },
+    {
+      "split": "train",
+      "expected": "filesize",
+      "predicted": "uint8",
+      "count": 4
+    },
+    {
+      "split": "train",
+      "expected": " * ",
+      "predicted": " < ",
+      "count": 4
+    },
+    {
+      "split": "train",
+      "expected": " != ",
+      "predicted": " < ",
+      "count": 4
+    },
+    {
+      "split": "train",
+      "expected": " << ",
+      "predicted": " % ",
+      "count": 4
+    },
+    {
+      "split": "valid",
+      "expected": " != ",
+      "predicted": " <= ",
+      "count": 4
+    },
+    {
+      "split": "valid",
+      "expected": " == ",
+      "predicted": " <= ",
+      "count": 4
+    },
+    {
+      "split": "valid",
+      "expected": " < ",
+      "predicted": " <= ",
+      "count": 4
+    },
+    {
+      "split": "valid",
+      "expected": " or ",
+      "predicted": " and ",
+      "count": 4
+    },
+    {
+      "split": "valid",
+      "expected": "uint8",
+      "predicted": "<N1>",
+      "count": 4
+    },
+    {
+      "split": "train",
+      "expected": " < ",
+      "predicted": " > ",
+      "count": 3
+    },
+    {
+      "split": "train",
+      "expected": " >= ",
+      "predicted": " <= ",
+      "count": 3
+    },
+    {
+      "split": "train",
+      "expected": "for any ",
+      "predicted": "for all ",
+      "count": 3
+    },
+    {
+      "split": "train",
+      "expected": " << ",
+      "predicted": " + ",
+      "count": 3
+    },
+    {
+      "split": "valid",
+      "expected": " >= ",
+      "predicted": " < ",
+      "count": 3
+    },
+    {
+      "split": "valid",
+      "expected": " > ",
+      "predicted": " < ",
+      "count": 3
+    },
+    {
+      "split": "valid",
+      "expected": " > ",
+      "predicted": " <= ",
+      "count": 3
+    },
+    {
+      "split": "valid",
+      "expected": "uint16",
+      "predicted": "not ",
+      "count": 3
+    },
+    {
+      "split": "train",
+      "expected": " <= ",
+      "predicted": " > ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " \\ ",
+      "predicted": " + ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " < ",
+      "predicted": " == ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " % ",
+      "predicted": " < ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": "uint8",
+      "predicted": "int8",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": "not ",
+      "predicted": "uint16",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": "<N2>",
+      "predicted": "<N0>",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " < ",
+      "predicted": " <= ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " == ",
+      "predicted": " <= ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " < ",
+      "predicted": " + ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": "'$'",
+      "predicted": "'#'",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " and ",
+      "predicted": " or ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": "uint8",
+      "predicted": "<N1>",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": " <= ",
+      "predicted": " > ",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": " < ",
+      "predicted": " != ",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": " > ",
+      "predicted": " + ",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": "uint8",
+      "predicted": "not ",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": " + ",
+      "predicted": " << ",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": " >= ",
+      "predicted": "<EOS>",
+      "count": 2
+    },
+    {
+      "split": "valid",
+      "expected": " + ",
+      "predicted": " < ",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "expected": " > ",
+      "predicted": " >= ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": "'('",
+      "predicted": "uint16",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " \\ ",
+      "predicted": " << ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": "for all ",
+      "predicted": "for any ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " >= ",
+      "predicted": " + ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " == ",
+      "predicted": " + ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " != ",
+      "predicted": " + ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " == ",
+      "predicted": " > ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " >> ",
+      "predicted": " << ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " != ",
+      "predicted": " > ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": "<N1>",
+      "predicted": "uint8",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " + ",
+      "predicted": " << ",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " < ",
+      "predicted": "<EOS>",
+      "count": 1
+    },
+    {
+      "split": "train",
+      "expected": " > ",
+      "predicted": " <= ",
+      "count": 1
+    },
+    {
+      "split": "valid",
+      "expected": " <= ",
+      "predicted": " < ",
+      "count": 1
+    },
+    {
+      "split": "valid",
+      "expected": " >= ",
+      "predicted": " > ",
+      "count": 1
+    },
+    {
+      "split": "valid",
+      "expected": "<N2>",
+      "predicted": "<N4>",
+      "count": 1
+    },
+    {
+      "split": "valid",
+      "expected": " > ",
+      "predicted": "<EOS>",
+      "count": 1
+    },
+    {
+      "split": "valid",
+      "expected": " <= ",
+      "predicted": "<EOS>",
+      "count": 1
+    }
+  ]
+}

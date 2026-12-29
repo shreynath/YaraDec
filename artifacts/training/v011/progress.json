@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-12-29T17:07:38.748844+00:00",
-  "status": "training",
+  "recorded_at": "2026-12-29T18:38:16.885579+00:00",
+  "status": "archived",
   "run": "YaraDec-Condition-67M-v0.11",
   "deployment_qualified": false,
   "epochs_requested": 18,
@@ -110,7 +110,218 @@
       "train_loss": 0.5677263109492453,
       "validation_loss": 0.44286641478538513,
       "validation_perplexity": 1.5571643063193044
+    },
+    {
+      "best": true,
+      "elapsed_seconds": 609.1136689579998,
+      "epoch": 17,
+      "epoch_seconds": 300.325526083001,
+      "event": "epoch",
+      "generation_validation": {
+        "by_structure": {
+          "arithmetic_chain": {
+            "exact": 1,
+            "total": 6
+          },
+          "mask_read_boolean": {
+            "exact": 0,
+            "total": 5
+          },
+          "negated_boolean": {
+            "exact": 0,
+            "total": 6
+          },
+          "nested_boolean": {
+            "exact": 0,
+            "total": 19
+          },
+          "numeric_size_boolean": {
+            "exact": 0,
+            "total": 10
+          },
+          "range_arithmetic": {
+            "exact": 0,
+            "total": 3
+          },
+          "range_comparison": {
+            "exact": 0,
+            "total": 10
+          },
+          "read_comparison": {
+            "exact": 0,
+            "total": 2
+          },
+          "shift_read_boolean": {
+            "exact": 0,
+            "total": 7
+          },
+          "size_arithmetic_boolean": {
+            "exact": 0,
+            "total": 3
+          },
+          "string_numeric_boolean": {
+            "exact": 0,
+            "total": 14
+          },
+          "two_reads_arithmetic": {
+            "exact": 0,
+            "total": 11
+          }
+        },
+        "exact": 1,
+        "total": 96
+      },
+      "gradient_norm_peak": 93.03606414794922,
+      "learning_rate": 1e-05,
+      "mlx_peak_memory_bytes": 2630360228,
+      "sample_exact": 0,
+      "sample_total": 4,
+      "samples": [
+        {
+          "generated": "uint16(6) ^ uint16(1) != 3",
+          "generated_template": "uint16(<N0>) ^ uint16(<N1>) != <N2>",
+          "identifier": "Curriculum_000000",
+          "split": "train",
+          "target": "uint8(6) ^ uint16(1) >= 3",
+          "target_template": "uint8(<N0>) ^ uint16(<N1>) >= <N2>"
+        },
+        {
+          "generated": "",
+          "generated_template": "uint16(<N0>) & <N1> == <N2> and uint16(<N3>) != <N4>",
+          "identifier": "Curriculum_000002",
+          "split": "train",
+          "target": "uint16(1) & 31 == 1 and uint8(3) > 127",
+          "target_template": "uint16(<N0>) & <N1> == <N0> and uint8(<N2>) > <N3>"
+        },
+        {
+          "generated": "uint16(6) <= 5 and filesize > 130",
+          "generated_template": "uint16(<N0>) <= <N1> and filesize > <N2>",
+          "identifier": "Curriculum_000001",
+          "split": "valid",
+          "target": "uint16(6) < 5 or filesize > 130",
+          "target_template": "uint16(<N0>) < <N1> or filesize > <N2>"
+        },
+        {
+          "generated": "",
+          "generated_template": "uint16(<N0>) + <N1> == <N2>",
+          "identifier": "Curriculum_000009",
+          "split": "valid",
+          "target": "uint16(4) > uint8(7)",
+          "target_template": "uint16(<N0>) > uint8(<N1>)"
+        }
+      ],
+      "step": 22977,
+      "timestamp": 1798564209.577964,
+      "train_loss": 0.3187759196349465,
+      "validation_loss": 0.4106702576391399,
+      "validation_perplexity": 1.5078280797851558
+    },
+    {
+      "best": true,
+      "elapsed_seconds": 914.816200416999,
+      "epoch": 18,
+      "epoch_seconds": 298.33831104100136,
+      "event": "epoch",
+      "generation_validation": {
+        "by_structure": {
+          "arithmetic_chain": {
+            "exact": 0,
+            "total": 6
+          },
+          "mask_read_boolean": {
+            "exact": 0,
+            "total": 5
+          },
+          "negated_boolean": {
+            "exact": 0,
+            "total": 6
+          },
+          "nested_boolean": {
+            "exact": 0,
+            "total": 19
+          },
+          "numeric_size_boolean": {
+            "exact": 0,
+            "total": 10
+          },
+          "range_arithmetic": {
+            "exact": 0,
+            "total": 3
+          },
+          "range_comparison": {
+            "exact": 0,
+            "total": 10
+          },
+          "read_comparison": {
+            "exact": 0,
+            "total": 2
+          },
+          "shift_read_boolean": {
+            "exact": 0,
+            "total": 7
+          },
+          "size_arithmetic_boolean": {
+            "exact": 0,
+            "total": 3
+          },
+          "string_numeric_boolean": {
+            "exact": 0,
+            "total": 14
+          },
+          "two_reads_arithmetic": {
+            "exact": 0,
+            "total": 11
+          }
+        },
+        "exact": 0,
+        "total": 96
+      },
+      "gradient_norm_peak": 139.64739990234375,
+      "learning_rate": 1e-05,
+      "mlx_peak_memory_bytes": 2630360228,
+      "sample_exact": 0,
+      "sample_total": 4,
+      "samples": [
+        {
+          "generated": "uint16(6) ^ uint16(1) >= 3",
+          "generated_template": "uint16(<N0>) ^ uint16(<N1>) >= <N2>",
+          "identifier": "Curriculum_000000",
+          "split": "train",
+          "target": "uint8(6) ^ uint16(1) >= 3",
+          "target_template": "uint8(<N0>) ^ uint16(<N1>) >= <N2>"
+        },
+        {
+          "generated": "",
+          "generated_template": "uint16(<N0>) & <N1> == <N2> and uint8(<N3>) <= <N4>",
+          "identifier": "Curriculum_000002",
+          "split": "train",
+          "target": "uint16(1) & 31 == 1 and uint8(3) > 127",
+          "target_template": "uint16(<N0>) & <N1> == <N0> and uint8(<N2>) > <N3>"
+        },
+        {
+          "generated": "uint16(6) <= 5 and filesize > 130",
+          "generated_template": "uint16(<N0>) <= <N1> and filesize > <N2>",
+          "identifier": "Curriculum_000001",
+          "split": "valid",
+          "target": "uint16(6) < 5 or filesize > 130",
+          "target_template": "uint16(<N0>) < <N1> or filesize > <N2>"
+        },
+        {
+          "generated": "uint8(4) > uint16(7)",
+          "generated_template": "uint8(<N0>) > uint16(<N1>)",
+          "identifier": "Curriculum_000009",
+          "split": "valid",
+          "target": "uint16(4) > uint8(7)",
+          "target_template": "uint16(<N0>) > uint8(<N1>)"
+        }
+      ],
+      "step": 25151,
+      "timestamp": 1798564515.087122,
+      "train_loss": 0.2860662087990496,
+      "validation_loss": 0.3949841517023742,
+      "validation_perplexity": 1.4843606661448796
     }
   ],
-  "next_steps": "Finish epochs 17 and 18; wait for prior backup if needed; run three source-hidden audits; upload and verify completed run before local pruning."
+  "next_steps": "v0.12 semantic-choice continuation; see ../v012/README.md",
+  "selected_epoch": 17
 }

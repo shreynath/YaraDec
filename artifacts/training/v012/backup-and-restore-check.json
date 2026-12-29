@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-12-29T18:38:16.886260+00:00",
+  "completed_runs_locally_removed": [
+    "YaraDec-Condition-67M-v0.10",
+    "YaraDec-Condition-67M-v0.11"
+  ],
+  "releases": [
+    {
+      "tag": "local-training-v010-2026-12-29",
+      "verified_assets": 5,
+      "compressed_bytes": 2702081761
+    },
+    {
+      "tag": "local-training-v011-2026-12-29",
+      "verified_assets": 4,
+      "compressed_bytes": 2698640272
+    }
+  ],
+  "restored_for_next_run": "Only v0.11 epoch-0017 checkpoint and checked-in run.json; no run-root weight download."
+}

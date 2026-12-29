@@ -56,6 +56,21 @@ assert len(LEXEMES) <= 128 and len(LEXEMES) == len(set(LEXEMES))
 LEXEME_BYTES = {128 + index: value.encode("ascii") for index, value in enumerate(LEXEMES)}
 MATCH_ORDER = sorted(LEXEME_BYTES.items(), key=lambda item: -len(item[1]))
 
+TOKEN_CATEGORIES = frozenset({"read_function", "comparison", "arithmetic", "operand_slot", "other"})
+
+
+def token_category(token: int) -> str:
+    value = LEXEME_BYTES.get(token, b"").decode()
+    if value.startswith(("uint", "int")):
+        return "read_function"
+    if value.startswith("<"):
+        return "operand_slot"
+    if value.strip() in {"==", "!=", "<=", ">=", "<", ">"}:
+        return "comparison"
+    if value.strip() in {"+", "-", "*", "\\", "%", "&", "|", "^", "<<", ">>"}:
+        return "arithmetic"
+    return "other"
+
 
 def target_codec_manifest(mode: str = BYTE_TARGET) -> dict[str, object]:
     validate_target_mode(mode)

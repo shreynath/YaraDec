@@ -1,5 +1,15 @@
 # Compact target experiment v0.11
 
+Completed: epoch 17 was selected by structural validation. Beam-8 verified
+recovery reached 15/96 validation and 14/96 test (29/192 combined, versus 2/192
+for v0.10). The inspected composition probe declined to 6/24 (from 10/24), and
+regression recovery declined to 600/615 plus 595/615 (1,195/1,230). The codec
+experiment improved structural recovery but did not solve composition or
+regression failures. All three checkpoints and run-root files were uploaded,
+size/digest verified, and pruned locally. Reports are in
+`../YaraDec-Condition-67M-v0.11/`; backup receipts are in
+`../../github/local-training-v011-2026-12-29.jsonl`.
+
 This experiment continues the project's local random-initialized lineage from
 v0.10 epoch 15. It uses no pretrained weights or tokenizer. The architecture
 remains at 66,549,760 parameters while testing a shorter output representation.

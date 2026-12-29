@@ -48,10 +48,11 @@ The local scratch-model continuation and storage workflow are documented in
 [the v0.10 evaluation report](artifacts/training/v010/README.md),
 [the compact-target experiment](artifacts/training/v011/README.md), and
 [artifact recovery instructions](artifacts/github/README.md). The 66.5M-parameter
-model remains experimental: v0.10 recovered 10/24 inspected composition probes
-but only 2/192 structurally held-out examples, while older regression recovery
-declined to 1,217/1,230. It is not a deployment replacement for the deterministic
-decompiler. The v0.11 experiment reuses the corpus with shorter output tokens.
+model remains experimental: v0.11 recovered 29/192 structural development
+examples, 6/24 inspected composition probes, and 1,195/1,230 regression cases.
+It is not a deployment replacement for the deterministic decompiler. The
+[v0.12 continuation](artifacts/training/v012/README.md) targets incorrect read
+functions, operators, and operand slots while reusing the archived corpus.
 
 ## Historical project documentation
 
