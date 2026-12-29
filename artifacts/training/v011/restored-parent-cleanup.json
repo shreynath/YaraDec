@@ -1,0 +1,171 @@
+{
+  "schema": "yaradec.restored-input-cleanup/v1",
+  "time": "2026-12-29T17:00:33.956745+00:00",
+  "source": "build/models/YaraDec-Condition-67M-v0.9.3",
+  "reason": "Read-only restored parent is no longer needed; its checked-in child run proves matching input hashes; original release archives remain size/digest verified.",
+  "remote_assets": [
+    {
+      "archived_at": "2026-12-29T04:05:42.682808+00:00",
+      "asset": "model--YaraDec-Condition-67M-v0.9.3--checkpoint--epoch-0012.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/962628773",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v093-2026-12-28/model--YaraDec-Condition-67M-v0.9.3--checkpoint--epoch-0012.tar.zst",
+      "bytes": 739630346,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v093-2026-12-28",
+      "remote_digest": "sha256:668f3df8e04527276e7b6508d6e89eb8b9aec1604c68a2e1dd515d59d6e8d6d6",
+      "sha256": "668f3df8e04527276e7b6508d6e89eb8b9aec1604c68a2e1dd515d59d6e8d6d6",
+      "source": "build/models/YaraDec-Condition-67M-v0.9.3/checkpoints/epoch-0012"
+    },
+    {
+      "archived_at": "2026-12-29T04:10:16.450174+00:00",
+      "asset": "model--YaraDec-Condition-67M-v0.9.3--run-root.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/962682539",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v093-2026-12-28/model--YaraDec-Condition-67M-v0.9.3--run-root.tar.zst",
+      "bytes": 246295139,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v093-2026-12-28",
+      "remote_digest": "sha256:6a03916bbc3ce1ed7d9451b57edd47a37e1995f8e059102795fc29f365d9d2a2",
+      "sha256": "6a03916bbc3ce1ed7d9451b57edd47a37e1995f8e059102795fc29f365d9d2a2",
+      "source": "build/models/YaraDec-Condition-67M-v0.9.3"
+    }
+  ],
+  "files": [
+    {
+      "path": "._best-exact.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._best.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._checkpoints",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._composition-probe.events.jsonl",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._composition-probe.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._epoch-0012-beam8-audit.events.jsonl",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._epoch-0012-beam8-audit.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._latest.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._run-history.jsonl",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._run.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "._training.jsonl",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "best-exact.safetensors",
+      "bytes": 266228514,
+      "sha256": "9a19f5c7bcaada51a87ad67bee2c282c083ac075dff9e174dd29cac24859950c"
+    },
+    {
+      "path": "best.safetensors",
+      "bytes": 266228514,
+      "sha256": "9a19f5c7bcaada51a87ad67bee2c282c083ac075dff9e174dd29cac24859950c"
+    },
+    {
+      "path": "checkpoints/epoch-0012/._model.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0012/._optimizer.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0012/._state.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0012/model.safetensors",
+      "bytes": 266228514,
+      "sha256": "9a19f5c7bcaada51a87ad67bee2c282c083ac075dff9e174dd29cac24859950c"
+    },
+    {
+      "path": "checkpoints/epoch-0012/optimizer.safetensors",
+      "bytes": 532458474,
+      "sha256": "04f4c2d18149ad5a7fe5bd2ec5b7a2f604e8f4ab24396e4c4dc13631e60e5104"
+    },
+    {
+      "path": "checkpoints/epoch-0012/state.json",
+      "bytes": 5277,
+      "sha256": "df9b6f533cbbc8b3628b6bd89c3551423e2dd7978dd1ece7677fefa508f5bc76"
+    },
+    {
+      "path": "composition-probe.events.jsonl",
+      "bytes": 8520,
+      "sha256": "39139f7eae7c608b956a6fc5812178813c25eb1f75768d78302902d8b8a05b64"
+    },
+    {
+      "path": "composition-probe.json",
+      "bytes": 8529,
+      "sha256": "0f3c91f0dbb16bc3daea8382e5fb0cdcd5ee7dbd28ac30dbdedb5eb4dda67d74"
+    },
+    {
+      "path": "epoch-0012-beam8-audit.events.jsonl",
+      "bytes": 376666,
+      "sha256": "c08709bbf227cdfc2ecfa00cfc971a24b115e12b8ac520dc59e8852e11e529d5"
+    },
+    {
+      "path": "epoch-0012-beam8-audit.json",
+      "bytes": 9951,
+      "sha256": "2e03747d60fed2814ab97afec98baa9eceeec1b298446bdaa92224328ec14f67"
+    },
+    {
+      "path": "latest.json",
+      "bytes": 5398,
+      "sha256": "d60225830e238f95af850a1e18a67ae353aee498f837639f0a68100b7f2ad5c7"
+    },
+    {
+      "path": "run-history.jsonl",
+      "bytes": 5013,
+      "sha256": "fd0eba970b0fe568fc1fb0681796aeb075183fbe8c36376e347bb77f543006db"
+    },
+    {
+      "path": "run.json",
+      "bytes": 6223,
+      "sha256": "748b22ff871d97054d034be2c6e3567a223df6ad5221e0d3a7238803298d3243"
+    },
+    {
+      "path": "training.jsonl",
+      "bytes": 15833,
+      "sha256": "0a729be66d57b5d83fadbe395a9aebb045f252c3b799fae4f74b0d00087e5806"
+    }
+  ],
+  "logical_bytes": 1331587708,
+  "removed": true
+}
