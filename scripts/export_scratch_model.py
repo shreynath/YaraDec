@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from yaradec.training.input_tokens import BYTE_INPUT, input_codec_manifest
 from yaradec.training.target_tokens import BYTE_TARGET, target_codec_manifest
 
 
@@ -115,6 +116,9 @@ def export_bundle(
             config["training"].get("target_tokenization", BYTE_TARGET)
         ),
         "input_representation": provenance["input"],
+        "input_codec": input_codec_manifest(
+            config["training"].get("input_tokenization", BYTE_INPUT)
+        ),
         "target_representation": provenance["target"],
         "validation": validation,
         "test": test,

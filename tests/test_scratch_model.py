@@ -45,6 +45,42 @@ def test_slot_substitution_rejects_unresolved_model_output() -> None:
         substitute_slots(b"uint8(<N0>) == <N1>", {"<N0>": "0"})
 
 
+def test_runtime_encodes_evidence_lexemes_before_encoder() -> None:
+    import mlx.core as mx
+    import numpy as np
+
+    from yaradec.scratch_model import EOS
+    from yaradec.training.input_tokens import LEXEME_INPUT, encode_evidence
+    from yaradec.training.target_tokens import LEXEME_TARGET
+
+    captured = {}
+
+    class FakeModel:
+        def eval(self):
+            pass
+
+        def encode(self, source, lengths):
+            captured["source"] = np.asarray(source)[0, : int(lengths[0].item())].tolist()
+            return mx.zeros((1, 1, 1)), mx.zeros((1, 1, 1, 1))
+
+        def decode(self, *args):
+            logits = np.full((1, 1, 259), -10, dtype=np.float32)
+            logits[0, 0, EOS] = 10
+            return mx.array(logits)
+
+    model = ScratchConditionModel.__new__(ScratchConditionModel)
+    model.training = {
+        "target_tokenization": LEXEME_TARGET,
+        "input_tokenization": LEXEME_INPUT,
+        "max_input_bytes": 2048,
+        "max_target_bytes": 64,
+    }
+    model.model = FakeModel()
+    evidence = b"0 OP_UINT8\n1 OP_INT_EQ\n"
+    assert model._templates(evidence, 1) == [b""]
+    assert captured["source"] == [*encode_evidence(evidence, LEXEME_INPUT), EOS]
+
+
 def test_compact_candidates_restore_slots_and_enforce_decoded_limit(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

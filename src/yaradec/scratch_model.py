@@ -23,6 +23,7 @@ from yaradec.limits import MAX_PATTERN_BYTES
 from yaradec.pipeline import recover_bytes
 from yaradec.reconstruction.model_adapter import compile_and_compare_code
 from yaradec.reconstruction.source import render_rules_with_condition_text
+from yaradec.training.input_tokens import BYTE_INPUT, encode_evidence, input_codec_manifest
 from yaradec.training.target_tokens import BYTE_TARGET, decode_target, target_codec_manifest
 
 PAD = 256
@@ -313,6 +314,11 @@ class ScratchConditionModel:
         mode = self.training.get("target_tokenization", BYTE_TARGET)
         if mode != BYTE_TARGET and self.manifest.get("target_codec") != target_codec_manifest(mode):
             raise ScratchModelError("scratch-model target codec mismatch")
+        input_mode = self.training.get("input_tokenization", BYTE_INPUT)
+        if input_mode != BYTE_INPUT and self.manifest.get("input_codec") != input_codec_manifest(
+            input_mode
+        ):
+            raise ScratchModelError("scratch-model input codec mismatch")
         self.model = RawYaraTransformer(self.config["model"])
         self.model.load_weights(str(weights_path))
         mx.eval(self.model.parameters())
@@ -325,6 +331,7 @@ class ScratchConditionModel:
             and not evidence.isascii()
         ):
             raise ScratchModelError("lexeme model requires ASCII compiler evidence")
+        evidence = encode_evidence(evidence, self.training.get("input_tokenization", BYTE_INPUT))
         max_input = int(self.training["max_input_bytes"])
         input_length = len(evidence) + 1
         if input_length > max_input:

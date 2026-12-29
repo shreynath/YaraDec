@@ -17,6 +17,8 @@ from scripts.train_scratch_raw_to_yara import (
 )
 
 from tests.test_patterns import compile_source
+from yaradec.scratch_model import resolved_instruction_evidence
+from yaradec.training.input_tokens import LEXEME_INPUT, encode_evidence
 from yaradec.training.target_tokens import LEXEME_BYTES, LEXEME_TARGET, encode_target
 
 
@@ -110,6 +112,26 @@ def test_target_codec_is_shared_by_primary_data_replay_and_generation(tmp_path: 
     assert examples[0].target == examples[1].target == expected_template
     for example in examples:
         assert render_candidate(example.target, example.slots, LEXEME_TARGET) == example.expected
+
+
+def test_input_codec_is_shared_by_primary_and_replay_data(tmp_path: Path) -> None:
+    base = dataset(tmp_path, "base", [("A", "train", "uint8(0) == 2")])
+    supplement = dataset(tmp_path, "extra", [("D", "train", "uint8(0) == 5")])
+    examples = load_examples(
+        {
+            **base,
+            "training_supplements": [supplement],
+            "training": {"target_tokenization": LEXEME_TARGET, "input_tokenization": LEXEME_INPUT},
+        },
+        tmp_path,
+        None,
+    )
+    for example, directory in zip(examples, [base, supplement], strict=True):
+        compiled = (
+            Path(directory["compiled_directory"]) / f"{example.identifier}.yarc"
+        ).read_bytes()
+        evidence, _, _ = resolved_instruction_evidence(compiled)
+        assert example.model_input == encode_evidence(evidence, LEXEME_INPUT)
 
 
 def test_audit_uses_configured_original_splits() -> None:

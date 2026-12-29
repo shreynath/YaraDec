@@ -35,6 +35,13 @@ from yaradec.scratch_model import (  # noqa: E402
     resolved_instruction_evidence,
     substitute_slots,
 )
+from yaradec.training.input_tokens import (  # noqa: E402
+    BYTE_INPUT,
+    LEXEME_INPUT,
+    encode_evidence,
+    input_codec_manifest,
+    validate_input_mode,
+)
 from yaradec.training.resources import configure_mlx_limits, exclusive_mlx_job  # noqa: E402
 from yaradec.training.target_tokens import (  # noqa: E402
     BYTE_TARGET,
@@ -74,6 +81,13 @@ def read_config(path: Path) -> dict[str, Any]:
     if config.get("provenance", {}).get("pretrained_tokenizer") is not False:
         raise ValueError("scratch training must not declare a pretrained tokenizer")
     validate_target_mode(config["training"].get("target_tokenization", BYTE_TARGET))
+    input_mode = config["training"].get("input_tokenization", BYTE_INPUT)
+    validate_input_mode(input_mode)
+    if (
+        input_mode == LEXEME_INPUT
+        and config["training"].get("target_tokenization") != LEXEME_TARGET
+    ):
+        raise ValueError("evidence lexemes require aligned lexeme targets")
     if config["training"].get("target_tokenization", BYTE_TARGET) != BYTE_TARGET:
         if not 1 <= int(config["training"].get("max_decoded_condition_bytes", 0)) <= 4096:
             raise ValueError("lexeme targets require a decoded condition limit from 1 to 4096")
@@ -114,6 +128,9 @@ def load_examples(config: dict[str, Any], root: Path, limit: int | None) -> list
         if mode != BYTE_TARGET and not model_input.isascii():
             raise ValueError("lexeme training requires ASCII compiler evidence")
         target = encode_target(target, mode)
+        model_input = encode_evidence(
+            model_input, config.get("training", {}).get("input_tokenization", BYTE_INPUT)
+        )
         if mode != BYTE_TARGET and "max_decoded_condition_bytes" in config["training"]:
             if len(expected) > int(config["training"]["max_decoded_condition_bytes"]):
                 raise ValueError(f"decoded target exceeds condition limit: {row['identifier']}")
@@ -482,6 +499,7 @@ def main() -> int:
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--resume-weights-only", action="store_true")
     parser.add_argument("--initialize-target-lexemes", action="store_true")
+    parser.add_argument("--retokenize-input", action="store_true")
     parser.add_argument("--grow-from", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--limit", type=int)
@@ -545,6 +563,27 @@ def main() -> int:
         if parent.get("target_tokenization", BYTE_TARGET) != target_mode:
             raise ValueError("target format changed without explicit lexeme initialization")
 
+    input_mode = training.get("input_tokenization", BYTE_INPUT)
+    if args.grow_from:
+        parent = json.loads((args.grow_from.parent.parent / "run.json").read_text())
+        if (
+            parent.get("input_tokenization", BYTE_INPUT) != input_mode
+            or parent.get("target_tokenization", BYTE_TARGET) != target_mode
+        ):
+            raise ValueError("capacity growth requires unchanged input and target codecs")
+    if args.retokenize_input and not (args.resume_weights_only and input_mode == LEXEME_INPUT):
+        parser.error("input retokenization requires weights-only resume and evidence lexemes")
+    if args.resume:
+        parent_input_mode = parent.get("input_tokenization", BYTE_INPUT)
+        if parent_input_mode != input_mode and not args.retokenize_input:
+            raise ValueError("input format changed without explicit retokenization")
+        if args.retokenize_input and parent_input_mode != BYTE_INPUT:
+            raise ValueError("input retokenization requires a byte-input parent")
+        if parent_input_mode != BYTE_INPUT and parent.get("input_codec") != input_codec_manifest(
+            parent_input_mode
+        ):
+            raise ValueError("parent input codec does not match this implementation")
+
     token_weights, token_weighting_report = training_token_weights(
         examples, split_indices["train"], training
     )
@@ -587,6 +626,8 @@ def main() -> int:
         if target_mode == BYTE_TARGET
         else "ASCII bytes plus project-defined YARA lexemes and PAD/BOS/EOS",
         "target_tokenization": target_mode,
+        "input_tokenization": input_mode,
+        "input_codec": input_codec_manifest(input_mode),
         "target_codec": target_codec_manifest(target_mode),
         "target_initialization": target_initialization,
         "input_representation": config["provenance"]["input"],
