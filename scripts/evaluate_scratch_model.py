@@ -10,10 +10,13 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+import mlx.core as mx
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from yaradec.scratch_model import ScratchConditionModel, ScratchModelError  # noqa: E402
+from yaradec.training.resources import configure_mlx_limits, exclusive_mlx_job  # noqa: E402
 
 
 def main() -> int:
@@ -110,4 +113,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    with exclusive_mlx_job(ROOT):
+        configure_mlx_limits(mx)
+        raise SystemExit(main())
