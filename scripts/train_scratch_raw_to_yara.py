@@ -675,6 +675,19 @@ def main() -> int:
                 peak_norm = max(peak_norm, float(norm.item()))
                 seen += size
                 global_step += 1
+                if global_step % 250 == 0:
+                    write_event(
+                        log,
+                        {
+                            "event": "progress",
+                            "epoch": epoch,
+                            "step": global_step,
+                            "examples_seen": seen,
+                            "examples_scheduled": len(order),
+                            "train_loss_so_far": total / seen,
+                            "epoch_elapsed_seconds": time.monotonic() - epoch_start,
+                        },
+                    )
 
             validation = evaluate_loss(model, examples, split_indices["valid"], training)
             metrics: dict[str, Any] = {

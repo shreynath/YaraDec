@@ -112,6 +112,11 @@ cycle. Corpora remain available for reuse until separately archived and pruned.
 
 This is a finite runner, not a continuously scheduled training service.
 
+New trainer processes also record progress every 250 optimizer steps, including
+the current epoch's examples processed and running training loss. These are
+progress indicators, not recovery scores. A trainer already running when this
+logging change was installed continues with its original logging behavior.
+
 For checkpoint selection using actual bounded-beam recovery, pass
 `--selection-regression-spec PATH --minimum-regression-validation COUNT`.
 Every candidate is evaluated on structural validation and the specified older
