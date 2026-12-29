@@ -1,0 +1,283 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.9.3",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.9.3/checkpoints/epoch-0012",
+  "checkpoint_epoch": 12,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "config_sha256": "bcc350b0443c14859c29a08a47ea347ed3be7f96d10acfec2c0ce04e30197f0d",
+  "weights_sha256": "9a19f5c7bcaada51a87ad67bee2c282c083ac075dff9e174dd29cac24859950c",
+  "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "elapsed_seconds": 124.45028783299858,
+  "inference_and_verification_seconds": {
+    "median": 5.107590583500496,
+    "max": 6.268910374998086
+  },
+  "mlx_peak_memory_bytes": 1168974080,
+  "test": {
+    "total": 24,
+    "exact": 0,
+    "accepted": 0,
+    "accepted_candidate_ranks": {
+      "1": 0
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "filesize_modulo": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "mask_or_read": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "numeric_and_size": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "range_all": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "range_mask": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "read_negation": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "shift_and_read": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "string_numeric_mix": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "string_range_mix": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "two_reads_add": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Composition_0000",
+        "structure": "two_reads_add",
+        "target": "uint8(2) + uint8(3) == 13",
+        "generated": "uint8(2) << 3 == 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0001",
+        "structure": "numeric_and_size",
+        "target": "uint16(2) < 13 and filesize > 18",
+        "generated": "filesize < 2 > > > > > or uint8(13) == 18",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected >, expecting '}'"
+      },
+      {
+        "identifier": "Composition_0002",
+        "structure": "mask_or_read",
+        "target": "uint8(2) & 7 == 1 or uint8(3) == 13",
+        "generated": "uint8(2) == 7 or uint16be(1) == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0003",
+        "structure": "shift_and_read",
+        "target": "uint8(2) >> 1 == 7 and uint8(0) == 13",
+        "generated": "uint8(2) == 2 and uint16(2) + 2 == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0004",
+        "structure": "arithmetic_chain",
+        "target": "(uint8(2) + 7) * 2 == 26",
+        "generated": "uint8(2) % 2 == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0005",
+        "structure": "range_mask",
+        "target": "for any i in (0..2) : (uint8(i) & 7 == 1)",
+        "generated": "uint8(1) == 0 or uint16be(2) == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0006",
+        "structure": "range_all",
+        "target": "for all i in (0..2) : (uint8(i) != 13)",
+        "generated": "uint8(0) == 2 and uint16(0) + 0 == 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0007",
+        "structure": "read_negation",
+        "target": "not (uint8(2) == 13 or uint16(0) == 7)",
+        "generated": "uint8(2) == 13 and uint16(2) + 0 == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0008",
+        "structure": "filesize_modulo",
+        "target": "filesize % 7 == 1 and uint8(0) == 13",
+        "generated": "uint8(7) ^ 7 == 1 or uint1>) == 0",
+        "accepted": false,
+        "error": "line 4: undefined identifier \"uint1\""
+      },
+      {
+        "identifier": "Composition_0009",
+        "structure": "read_comparison",
+        "target": "uint8(2) == uint8(3)",
+        "generated": "uint8(2) * 2 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0010",
+        "structure": "string_numeric_mix",
+        "target": "$a and (uint8(2) == 13 or #a > 7)",
+        "generated": "#a >= 2 and @a < 13 and !a == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0011",
+        "structure": "string_range_mix",
+        "target": "$a in (0..13) and filesize >= 18",
+        "generated": "($a or 1>) and filesize < 0",
+        "accepted": false,
+        "error": "line 6: syntax error, unexpected ')'"
+      },
+      {
+        "identifier": "Composition_0012",
+        "structure": "two_reads_add",
+        "target": "uint8(5) + uint8(6) == 29",
+        "generated": "uint8(5) << 6 == 29",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0013",
+        "structure": "numeric_and_size",
+        "target": "uint16(5) < 29 and filesize > 34",
+        "generated": "filesize < 5 > > > > > or uint8(29) == 34",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected >, expecting '}'"
+      },
+      {
+        "identifier": "Composition_0014",
+        "structure": "mask_or_read",
+        "target": "uint8(5) & 3 == 1 or uint8(6) == 29",
+        "generated": "uint8(5) == 3 or uint16be(1) == 6",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0015",
+        "structure": "shift_and_read",
+        "target": "uint8(5) >> 1 == 3 and uint8(0) == 29",
+        "generated": "uint8(5) == 5 and uint16(5) + 5 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0016",
+        "structure": "arithmetic_chain",
+        "target": "(uint8(5) + 3) * 2 == 58",
+        "generated": "uint8(5) % 5 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0017",
+        "structure": "range_mask",
+        "target": "for any i in (0..5) : (uint8(i) & 3 == 1)",
+        "generated": "uint8(1) == 0 or uint16be(5) == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0018",
+        "structure": "range_all",
+        "target": "for all i in (0..5) : (uint8(i) != 29)",
+        "generated": "uint8(0) == 5 and uint16(0) + 0 == 29",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0019",
+        "structure": "read_negation",
+        "target": "not (uint8(5) == 29 or uint16(0) == 3)",
+        "generated": "uint8(5) == 29 and uint16(5) + 0 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0020",
+        "structure": "filesize_modulo",
+        "target": "filesize % 3 == 1 and uint8(0) == 29",
+        "generated": "uint8(3) ^ 3 == 1 or uint1>) == 0",
+        "accepted": false,
+        "error": "line 4: undefined identifier \"uint1\""
+      },
+      {
+        "identifier": "Composition_0021",
+        "structure": "read_comparison",
+        "target": "uint8(5) == uint8(6)",
+        "generated": "uint8(5) * 5 == 6",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0022",
+        "structure": "string_numeric_mix",
+        "target": "$a and (uint8(5) == 29 or #a > 3)",
+        "generated": "#a >= 5 and @a < 29 and !a == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0023",
+        "structure": "string_range_mix",
+        "target": "$a in (0..29) and filesize >= 34",
+        "generated": "($a or 1>) and filesize < 0",
+        "accepted": false,
+        "error": "line 6: syntax error, unexpected ')'"
+      }
+    ]
+  }
+}

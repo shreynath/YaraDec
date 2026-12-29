@@ -1,0 +1,8 @@
+{
+  "schema": "yaradec.composition-probe/v1",
+  "records": 24,
+  "purpose": "source-hidden evaluation on new compositions; not training data",
+  "training_authorized": false,
+  "limits": "small project-authored challenge, not production evidence",
+  "compiler_version": "4.5.8"
+}
