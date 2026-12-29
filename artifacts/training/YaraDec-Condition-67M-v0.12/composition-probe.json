@@ -1,0 +1,167 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.12",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.12/checkpoints/epoch-0021",
+  "checkpoint_epoch": 21,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "config_sha256": "5cab917687b6d4b12f7fce1034f324214cd47f3e98226b2151538d41f9f1d7a6",
+  "weights_sha256": "3969874cb36fb3c2518a2c77759616e69976df5fe6584f3eea7ef403cad44e04",
+  "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 6.841398417000164,
+  "inference_and_verification_seconds": {
+    "median": 0.25293189600051846,
+    "max": 0.6204315409995615
+  },
+  "mlx_peak_memory_bytes": 990881888,
+  "test": {
+    "total": 24,
+    "exact": 15,
+    "accepted": 15,
+    "accepted_candidate_ranks": {
+      "1": 4,
+      "2": 2,
+      "3": 3,
+      "6": 6
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 2,
+        "exact": 1,
+        "accepted": 1
+      },
+      "filesize_modulo": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "mask_or_read": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "numeric_and_size": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_all": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_mask": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_negation": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "shift_and_read": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "string_numeric_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_range_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "two_reads_add": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Composition_0002",
+        "structure": "mask_or_read",
+        "target": "uint8(2) & 7 == 1 or uint8(3) == 13",
+        "generated": "uint16(2) & 7 == 1 or uint16(3) < 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0003",
+        "structure": "shift_and_read",
+        "target": "uint8(2) >> 1 == 7 and uint8(0) == 13",
+        "generated": "uint16(2) >> 1 >= 7 and uint8(0) == 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0004",
+        "structure": "arithmetic_chain",
+        "target": "(uint8(2) + 7) * 2 == 26",
+        "generated": "(uint8(2) + 7) * 2 == 2",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0005",
+        "structure": "range_mask",
+        "target": "for any i in (0..2) : (uint8(i) & 7 == 1)",
+        "generated": "for all i in (1..0) : (uint16(i) & 2 != 7)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Composition_0007",
+        "structure": "read_negation",
+        "target": "not (uint8(2) == 13 or uint16(0) == 7)",
+        "generated": "not (uint16(2) < 13 or uint8(0) == 7)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0014",
+        "structure": "mask_or_read",
+        "target": "uint8(5) & 3 == 1 or uint8(6) == 29",
+        "generated": "uint16(5) & 3 == 1 or uint16(6) < 29",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0015",
+        "structure": "shift_and_read",
+        "target": "uint8(5) >> 1 == 3 and uint8(0) == 29",
+        "generated": "uint16(5) >> 1 >= 3 and uint8(0) == 29",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0017",
+        "structure": "range_mask",
+        "target": "for any i in (0..5) : (uint8(i) & 3 == 1)",
+        "generated": "for all i in (1..0) : (uint16(i) & 5 != 3)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Composition_0019",
+        "structure": "read_negation",
+        "target": "not (uint8(5) == 29 or uint16(0) == 3)",
+        "generated": "not (uint16(5) < 29 or uint8(0) == 3)",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  }
+}
