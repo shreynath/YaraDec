@@ -80,3 +80,32 @@ The script retries interrupted uploads. A failed upload leaves the source
 directory intact. A successful invocation does not schedule future runs: there
 is no recurring backup daemon installed. Invoke backup at each completed batch
 before generating additional corpora or starting another training run.
+
+## Bounded training cycles
+
+`scripts/run_scratch_training_cycle.py` connects training, checkpoint selection,
+source-hidden evaluation, verified upload, and local checkpoint cleanup. Run it
+with the MLX environment, an existing research-backup release, a new output
+directory in the configuration, and a restored parent checkpoint. Each cycle
+allows one to five additional epochs, holds an exclusive cycle lock, and checks
+that estimated checkpoint storage will leave at least 12 GiB free by default.
+It reuses existing corpora instead of regenerating them. This lock coordinates
+cycle-runner invocations; do not run a separate trainer or archiver against the
+same output directory concurrently.
+
+```sh
+caffeinate -dimsu .venv-phase16-mlx/bin/python scripts/run_scratch_training_cycle.py \
+  --config configs/NEXT_CONFIG.json --resume build/models/PARENT/checkpoints/EPOCH \
+  --release-tag NEXT_BACKUP_TAG --publish-reports
+```
+
+Use `--completed-run` instead of `--resume` to finalize an already completed
+run. Add `--challenge-corpus PATH` for the separate composition challenge.
+Reports are copied to `artifacts/training/RUN_NAME/` before archival. With
+`--publish-reports`, only those reports and the backup manifest are committed
+and pushed. A failed audit is recorded as a research result; it never triggers
+deployment promotion. Interrupted audits retain their case journal and require
+review before retrying under a new output name. Failed backup or push stops the
+cycle. Corpora remain available for reuse until separately archived and pruned.
+
+This is a finite runner, not a continuously scheduled training service.

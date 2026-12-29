@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import tarfile
 from pathlib import Path
 
@@ -77,3 +78,37 @@ def test_restore_rejects_escaping_paths_and_links(name: str, kind: bytes) -> Non
 @pytest.mark.parametrize("name", ["epoch/weights", "._epoch"])
 def test_restore_accepts_regular_files_and_macos_root_metadata(name: str) -> None:
     validate_member(tarfile.TarInfo(name), "epoch")
+
+
+def test_exact_source_filter_does_not_prune_similarly_named_runs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    chosen = tmp_path / "build/models/run"
+    checkpoint = chosen / "checkpoints/epoch-0001"
+    checkpoint.mkdir(parents=True)
+    sibling = tmp_path / "build/models/run-other"
+    sibling.mkdir()
+    archived = []
+    monkeypatch.setattr(backup, "ROOT", tmp_path)
+    monkeypatch.setattr(
+        backup, "_archive_upload_verify", lambda source, **kwargs: archived.append(source)
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "backup",
+            "--repo",
+            "owner/repo",
+            "--release-tag",
+            "tag",
+            "--scope",
+            "models",
+            "--source",
+            str(chosen),
+            "--prune",
+        ],
+    )
+    assert backup.main() == 0
+    assert archived == [checkpoint, chosen]
+    assert sibling.is_dir()

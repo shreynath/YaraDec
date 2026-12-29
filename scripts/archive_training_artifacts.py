@@ -208,6 +208,9 @@ def main() -> int:
     )
     parser.add_argument("--prune", action="store_true")
     parser.add_argument("--match", help="archive only units whose source contains this text")
+    parser.add_argument(
+        "--source", type=Path, help="archive only this directory and its checkpoints"
+    )
     args = parser.parse_args()
 
     units: list[tuple[Path, str]] = []
@@ -217,6 +220,9 @@ def main() -> int:
         units.extend(_model_units(ROOT))
     if args.match:
         units = [unit for unit in units if args.match in str(unit[0])]
+    if args.source:
+        source_root = args.source.resolve()
+        units = [unit for unit in units if unit[0].resolve().is_relative_to(source_root)]
     if not units:
         raise ValueError("no matching artifact units")
 
