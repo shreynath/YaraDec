@@ -94,3 +94,35 @@ def test_missing_pending_archive_blocks_follow_on_cleanup(
     monkeypatch.setattr(cycle.subprocess, "check_output", lambda *args, **kwargs: b'{"assets": []}')
     with pytest.raises(ValueError, match="failed remote verification"):
         cycle.wait_for_archived_checkpoints(output, ["epoch-0001"], "owner/repo", "backup")
+
+
+def test_pending_uploads_are_checked_before_reading_or_archiving_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"output_directory": "build/models/run"}))
+    commands = []
+    monkeypatch.setattr(cycle, "ROOT", tmp_path)
+    monkeypatch.setattr(cycle, "run", lambda command, **kwargs: commands.append(command))
+
+    def pending(*args: object) -> None:
+        raise ValueError("pending upload sentinel")
+
+    monkeypatch.setattr(cycle, "wait_for_archived_checkpoints", pending)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "cycle",
+            "--config",
+            str(config),
+            "--completed-run",
+            "--release-tag",
+            "backup",
+            "--wait-for-archived-checkpoints",
+            "epoch-0001",
+        ],
+    )
+    with pytest.raises(ValueError, match="pending upload sentinel"):
+        cycle.main()
+    assert len(commands) == 1 and commands[0][0] == "gh"

@@ -101,6 +101,9 @@ def main() -> int:
     with (ROOT / "build/.scratch-training-cycle.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         run(["gh", "release", "view", args.release_tag, "--repo", args.repo, "--json", "tagName"])
+        wait_for_archived_checkpoints(
+            output, args.wait_for_archived_checkpoints, args.repo, args.release_tag
+        )
         if not args.completed_run:
             assert args.resume is not None
             state = json.loads((args.resume / "state.json").read_text())
@@ -190,9 +193,6 @@ def main() -> int:
                 str(output),
                 "--prune",
             ]
-        )
-        wait_for_archived_checkpoints(
-            output, args.wait_for_archived_checkpoints, args.repo, args.release_tag
         )
         if args.publish_reports:
             paths = [str(review.relative_to(ROOT)), f"artifacts/github/{args.release_tag}.jsonl"]
