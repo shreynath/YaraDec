@@ -1,5 +1,13 @@
 # Composition training v0.10
 
+Completed result: beam-8 verified recovery was 1/96 structural validation and
+1/96 structural test, 10/24 inspected development compositions (previously 0/24),
+and 607/615 plus 610/615 unchanged regression cases (previously 614/615 each).
+This is useful development progress but a regression on older cases and far
+short of deployment readiness. Full source-hidden reports and per-case journals
+are in `../YaraDec-Condition-67M-v0.10/`. The structural partitions are now
+inspected development benchmarks for subsequent experiments.
+
 This continues the random-initialized 66,549,760-parameter local lineage from
 v0.9.3 epoch 12. No pretrained weights or tokenizer are introduced. The preceding
 run passed 614/615 validation and 614/615 test examples within its synthetic

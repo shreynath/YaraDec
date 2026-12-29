@@ -23,6 +23,7 @@ from yaradec.limits import MAX_PATTERN_BYTES
 from yaradec.pipeline import recover_bytes
 from yaradec.reconstruction.model_adapter import compile_and_compare_code
 from yaradec.reconstruction.source import render_rules_with_condition_text
+from yaradec.training.target_tokens import BYTE_TARGET, decode_target, target_codec_manifest
 
 PAD = 256
 BOS = 257
@@ -309,6 +310,9 @@ class ScratchConditionModel:
             ):
                 raise ScratchModelError(f"scratch-model bundle lacks exact {split} evidence")
         self.training = self.config["training"]
+        mode = self.training.get("target_tokenization", BYTE_TARGET)
+        if mode != BYTE_TARGET and self.manifest.get("target_codec") != target_codec_manifest(mode):
+            raise ScratchModelError("scratch-model target codec mismatch")
         self.model = RawYaraTransformer(self.config["model"])
         self.model.load_weights(str(weights_path))
         mx.eval(self.model.parameters())
@@ -316,6 +320,11 @@ class ScratchConditionModel:
     def _templates(self, evidence: bytes, beam_width: int) -> list[bytes]:
         if not 1 <= beam_width <= MAX_BEAM_WIDTH:
             raise ScratchModelError(f"beam width must be between 1 and {MAX_BEAM_WIDTH}")
+        if (
+            self.training.get("target_tokenization", BYTE_TARGET) != BYTE_TARGET
+            and not evidence.isascii()
+        ):
+            raise ScratchModelError("lexeme model requires ASCII compiler evidence")
         max_input = int(self.training["max_input_bytes"])
         input_length = len(evidence) + 1
         if input_length > max_input:
@@ -378,9 +387,7 @@ class ScratchConditionModel:
             # Future token log probabilities cannot improve an active score.
             # Once every retained completion outranks every active prefix,
             # further decoding cannot change the returned candidates.
-            if len(finished) == beam_width and (
-                not active or active[0][1] <= finished[-1][1]
-            ):
+            if len(finished) == beam_width and (not active or active[0][1] <= finished[-1][1]):
                 break
         if not finished:
             raise ScratchModelError("scratch model exceeded its output byte limit")
@@ -400,7 +407,13 @@ class ScratchConditionModel:
         conditions: list[str] = []
         for template in self._templates(evidence, beam_width):
             try:
-                rendered = substitute_slots(template, slots).decode().strip()
+                mode = self.training.get("target_tokenization", BYTE_TARGET)
+                decoded = decode_target(template, mode)
+                rendered = substitute_slots(decoded, slots).decode().strip()
+                if mode != BYTE_TARGET and len(rendered.encode()) > int(
+                    self.training["max_decoded_condition_bytes"]
+                ):
+                    continue
             except (UnicodeDecodeError, ValueError):
                 continue
             if not rendered or any(char in rendered for char in "\r\n{}"):

@@ -36,6 +36,15 @@ from yaradec.scratch_model import (  # noqa: E402
     substitute_slots,
 )
 from yaradec.training.resources import configure_mlx_limits, exclusive_mlx_job  # noqa: E402
+from yaradec.training.target_tokens import (  # noqa: E402
+    BYTE_TARGET,
+    LEXEME_BYTES,
+    LEXEME_TARGET,
+    decode_target,
+    encode_target,
+    target_codec_manifest,
+    validate_target_mode,
+)
 
 
 @dataclass(frozen=True)
@@ -62,6 +71,10 @@ def read_config(path: Path) -> dict[str, Any]:
         raise ValueError("scratch training must not declare pretrained weights")
     if config.get("provenance", {}).get("pretrained_tokenizer") is not False:
         raise ValueError("scratch training must not declare a pretrained tokenizer")
+    validate_target_mode(config["training"].get("target_tokenization", BYTE_TARGET))
+    if config["training"].get("target_tokenization", BYTE_TARGET) != BYTE_TARGET:
+        if not 1 <= int(config["training"].get("max_decoded_condition_bytes", 0)) <= 4096:
+            raise ValueError("lexeme targets require a decoded condition limit from 1 to 4096")
     return config
 
 
@@ -95,6 +108,13 @@ def load_examples(config: dict[str, Any], root: Path, limit: int | None) -> list
             raise ValueError(f"compiled hash mismatch: {row['identifier']}")
         expected = str(row["recovered_condition"]).encode()
         model_input, target, slots = resolved_instruction_evidence(compiled, expected.decode())
+        mode = config.get("training", {}).get("target_tokenization", BYTE_TARGET)
+        if mode != BYTE_TARGET and not model_input.isascii():
+            raise ValueError("lexeme training requires ASCII compiler evidence")
+        target = encode_target(target, mode)
+        if mode != BYTE_TARGET and "max_decoded_condition_bytes" in config["training"]:
+            if len(expected) > int(config["training"]["max_decoded_condition_bytes"]):
+                raise ValueError(f"decoded target exceeds condition limit: {row['identifier']}")
         examples.append(
             Example(
                 identifier=str(row["identifier"]),
@@ -116,6 +136,7 @@ def load_examples(config: dict[str, Any], root: Path, limit: int | None) -> list
             "dataset": supplement["dataset"],
             "compiled_directory": supplement["compiled_directory"],
             "split_strategy": "original",
+            "training": config.get("training", {}),
         }
         additions = load_examples(supplemental_config, root, None)
         for example in additions:
@@ -280,10 +301,10 @@ def greedy_generate(model: RawYaraTransformer, example: Example, training: dict[
     return bytes(generated[1:])
 
 
-def render_candidate(template: bytes, slots: dict[str, str]) -> bytes:
+def render_candidate(template: bytes, slots: dict[str, str], mode: str = BYTE_TARGET) -> bytes:
     """Render a generated template, treating malformed early outputs as non-matches."""
     try:
-        return substitute_slots(template, slots)
+        return substitute_slots(decode_target(template, mode), slots)
     except (UnicodeDecodeError, ValueError):
         return b""
 
@@ -299,7 +320,9 @@ def evaluate_generation(
     for index in indices:
         example = examples[index]
         template = greedy_generate(model, example, training)
-        rendered = render_candidate(template, example.slots)
+        rendered = render_candidate(
+            template, example.slots, training.get("target_tokenization", BYTE_TARGET)
+        )
         totals[example.structure] += 1
         exact[example.structure] += rendered == example.expected
     return {
@@ -314,6 +337,32 @@ def evaluate_generation(
 
 def parameter_count(model: RawYaraTransformer) -> int:
     return sum(int(value.size) for _, value in tree_flatten(model.parameters()))
+
+
+def initialize_target_lexemes(model: RawYaraTransformer) -> dict[str, object]:
+    """Seed previously unused ASCII-high rows from this local model's byte embeddings."""
+    original = model.tokens.weight
+    rows = [original[index] for index in range(VOCABULARY_SIZE)]
+    for token, spelling in LEXEME_BYTES.items():
+        letters = original[mx.array(list(spelling), dtype=mx.int32)]
+        vector = mx.mean(letters, axis=0)
+        desired_norm = mx.mean(mx.linalg.norm(letters, axis=1))
+        rows[token] = vector * desired_norm / mx.maximum(mx.linalg.norm(vector), 1e-8)
+    model.tokens.weight = mx.stack(rows)
+    mx.eval(model.parameters())
+    return {
+        "mode": LEXEME_TARGET,
+        "initialized_rows": len(LEXEME_BYTES),
+        "source": "same local checkpoint's ASCII embeddings",
+        "pretrained": False,
+    }
+
+
+def display_template(template: bytes, training: dict[str, Any]) -> str:
+    try:
+        return decode_target(template, training.get("target_tokenization", BYTE_TARGET)).decode()
+    except (UnicodeError, ValueError):
+        return "[invalid target tokens]"
 
 
 def learning_rate_for_epoch(training: dict[str, Any], epoch: int) -> float:
@@ -419,6 +468,7 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=Path("configs/scratch_raw_to_yara.json"))
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--resume-weights-only", action="store_true")
+    parser.add_argument("--initialize-target-lexemes", action="store_true")
     parser.add_argument("--grow-from", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--limit", type=int)
@@ -468,6 +518,20 @@ def main() -> int:
     elif args.grow_from:
         growth_report = grow_from_checkpoint(args.grow_from, model)
 
+    target_mode = training.get("target_tokenization", BYTE_TARGET)
+    target_initialization = None
+    if args.initialize_target_lexemes:
+        if not args.resume_weights_only or target_mode != LEXEME_TARGET:
+            parser.error("lexeme initialization requires weights-only resume and lexeme targets")
+        parent = json.loads((args.resume.parent.parent / "run.json").read_text())
+        if parent.get("target_tokenization", BYTE_TARGET) != BYTE_TARGET:
+            raise ValueError("parent checkpoint already uses lexeme targets")
+        target_initialization = initialize_target_lexemes(model)
+    elif args.resume:
+        parent = json.loads((args.resume.parent.parent / "run.json").read_text())
+        if parent.get("target_tokenization", BYTE_TARGET) != target_mode:
+            raise ValueError("target format changed without explicit lexeme initialization")
+
     token_weights, token_weighting_report = training_token_weights(
         examples, split_indices["train"], training
     )
@@ -506,7 +570,12 @@ def main() -> int:
         "initialization": "random",
         "pretrained_weights": False,
         "pretrained_tokenizer": False,
-        "vocabulary": "bytes 0-255 plus PAD/BOS/EOS",
+        "vocabulary": "bytes 0-255 plus PAD/BOS/EOS"
+        if target_mode == BYTE_TARGET
+        else "ASCII bytes plus project-defined YARA lexemes and PAD/BOS/EOS",
+        "target_tokenization": target_mode,
+        "target_codec": target_codec_manifest(target_mode),
+        "target_initialization": target_initialization,
         "input_representation": config["provenance"]["input"],
         "target_representation": config["provenance"]["target"],
         "parameters": parameter_count(model),
@@ -623,7 +692,7 @@ def main() -> int:
                     greedy_generate(model, examples[index], training) for index in sample_rows
                 ]
                 rendered = [
-                    render_candidate(candidate, examples[index].slots)
+                    render_candidate(candidate, examples[index].slots, target_mode)
                     for candidate, index in zip(generated, sample_rows, strict=True)
                 ]
                 metrics["sample_exact"] = sum(
@@ -635,9 +704,9 @@ def main() -> int:
                     {
                         "identifier": examples[index].identifier,
                         "split": examples[index].split,
-                        "generated_template": candidate.decode(errors="replace"),
+                        "generated_template": display_template(candidate, training),
                         "generated": output.decode(errors="replace"),
-                        "target_template": examples[index].target.decode(errors="replace"),
+                        "target_template": display_template(examples[index].target, training),
                         "target": examples[index].expected.decode(errors="replace"),
                     }
                     for candidate, output, index in zip(

@@ -1,0 +1,53 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-67M-v0.11",
+  "dataset": "build/scratch-synthetic/composition-curriculum-v1/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/composition-curriculum-v1/compiled",
+  "training_supplements": [
+    {
+      "dataset": "build/scratch-synthetic/composition-curriculum-v1/replay-base.jsonl",
+      "compiled_directory": "build/scratch-synthetic/seed-6904-count-4100/compiled"
+    },
+    {
+      "dataset": "build/scratch-synthetic/operand-coverage-v1/dataset.jsonl",
+      "compiled_directory": "build/scratch-synthetic/operand-coverage-v1/compiled"
+    }
+  ],
+  "output_directory": "build/models/YaraDec-Condition-67M-v0.11",
+  "seed": 91028,
+  "split_strategy": "original",
+  "model": {
+    "dimensions": 512, "heads": 8, "encoder_layers": 9, "decoder_layers": 9,
+    "mlp_dimensions": 2048, "dropout": 0.05,
+    "convolution_kernel": 1, "convolution_stride": 1, "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 18, "batch_size": 3, "learning_rate": 1e-5,
+    "weight_decay": 0.01, "gradient_clip": 1.0,
+    "token_weighting": "inverse_sqrt", "max_token_weight": 4.0,
+    "max_input_bytes": 2048, "max_target_bytes": 64,
+    "target_tokenization": "yara-lexemes-v1", "max_decoded_condition_bytes": 256,
+    "checkpoint_every_epochs": 1, "sample_every_epochs": 1,
+    "sample_count_per_split": 2, "generation_eval_every_epochs": 1,
+    "stop_when_generation_exact": false, "early_stopping_patience": 3,
+    "structure_repeats": {
+      "two_reads_arithmetic": 2, "numeric_size_boolean": 2,
+      "mask_read_boolean": 2, "shift_read_boolean": 2,
+      "arithmetic_chain": 2, "range_arithmetic": 2, "range_comparison": 2,
+      "negated_boolean": 2, "size_arithmetic_boolean": 2,
+      "read_comparison": 2, "string_numeric_boolean": 2,
+      "string_range_boolean": 2, "nested_boolean": 2
+    }
+  },
+  "provenance": {
+    "initialization": "continued from the project's random-initialized local lineage",
+    "pretrained_weights": false, "pretrained_tokenizer": false,
+    "resume": "weights from v0.10 epoch-0015; optimizer reset; explicit lexeme embedding initialization from the same local ASCII embeddings",
+    "capacity": "66,549,760 parameters; unchanged architecture for output representation experiment",
+    "coverage_change": "reuse the immutable composition curriculum and training-only replay; no new corpus",
+    "evaluation_scope": "existing structural validation/test are now development benchmarks after inspected v0.10 results; independent deployment qualification remains required",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "lossless project-defined YARA lexemes over canonical operand-slot templates; ASCII fallback",
+    "evidence_schema": "shared train-and-deploy v3", "network_required": false
+  }
+}

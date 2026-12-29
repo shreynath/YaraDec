@@ -76,6 +76,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--resume-weights-only", action="store_true")
+    parser.add_argument("--initialize-target-lexemes", action="store_true")
     parser.add_argument("--completed-run", action="store_true")
     parser.add_argument("--wait-for-archived-checkpoints", nargs="+", default=[])
     parser.add_argument("--release-tag", required=True, help="an existing research backup release")
@@ -125,6 +127,8 @@ def main() -> int:
                     str(config_path),
                     "--resume",
                     str(args.resume),
+                    *(["--resume-weights-only"] if args.resume_weights_only else []),
+                    *(["--initialize-target-lexemes"] if args.initialize_target_lexemes else []),
                 ]
             )
         events = [json.loads(line) for line in (output / "training.jsonl").read_text().splitlines()]

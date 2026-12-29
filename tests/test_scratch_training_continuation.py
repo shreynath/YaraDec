@@ -10,9 +10,35 @@ pytest.importorskip("mlx.core")
 
 from scripts.audit_scratch_checkpoint import _split_rows
 from scripts.export_scratch_model import export_bundle
-from scripts.train_scratch_raw_to_yara import load_examples
+from scripts.train_scratch_raw_to_yara import (
+    initialize_target_lexemes,
+    load_examples,
+    render_candidate,
+)
 
 from tests.test_patterns import compile_source
+from yaradec.training.target_tokens import LEXEME_BYTES, LEXEME_TARGET, encode_target
+
+
+def test_lexeme_initialization_preserves_input_and_control_embeddings() -> None:
+    from types import SimpleNamespace
+
+    import mlx.core as mx
+    import mlx.nn as nn
+    import numpy as np
+
+    model = SimpleNamespace(tokens=nn.Embedding(259, 8))
+    model.parameters = lambda: model.tokens.parameters()
+    original = np.array(model.tokens.weight)
+    report = initialize_target_lexemes(model)
+    result = np.array(model.tokens.weight)
+    assert np.array_equal(result[:128], original[:128])
+    assert np.array_equal(result[256:], original[256:])
+    assert np.isfinite(result).all()
+    assert report["initialized_rows"] == len(LEXEME_BYTES)
+    for token in LEXEME_BYTES:
+        assert not np.array_equal(result[token], original[token])
+    mx.clear_cache()
 
 
 def dataset(tmp_path: Path, name: str, rows: list[tuple[str, str, str]]) -> dict[str, str]:
@@ -66,6 +92,24 @@ def test_supplements_cannot_supply_evaluation_rows(tmp_path: Path) -> None:
     supplement = dataset(tmp_path, "extra", [("D", "test", "uint8(0) == 5")])
     with pytest.raises(ValueError, match="training records only"):
         load_examples({**base, "training_supplements": [supplement]}, tmp_path, None)
+
+
+def test_target_codec_is_shared_by_primary_data_replay_and_generation(tmp_path: Path) -> None:
+    base = dataset(tmp_path, "base", [("A", "train", "uint8(0) == 2")])
+    supplement = dataset(tmp_path, "extra", [("D", "train", "uint8(0) == 5")])
+    examples = load_examples(
+        {
+            **base,
+            "training_supplements": [supplement],
+            "training": {"target_tokenization": LEXEME_TARGET},
+        },
+        tmp_path,
+        None,
+    )
+    expected_template = encode_target(b"uint8(<N0>) == <N1>", LEXEME_TARGET)
+    assert examples[0].target == examples[1].target == expected_template
+    for example in examples:
+        assert render_candidate(example.target, example.slots, LEXEME_TARGET) == example.expected
 
 
 def test_audit_uses_configured_original_splits() -> None:

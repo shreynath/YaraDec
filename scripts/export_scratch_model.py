@@ -10,6 +10,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from yaradec.training.target_tokens import BYTE_TARGET, target_codec_manifest
+
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -106,7 +108,12 @@ def export_bundle(
         "initialization": "random",
         "pretrained_weights": False,
         "pretrained_tokenizer": False,
-        "vocabulary": "bytes 0-255 plus PAD/BOS/EOS",
+        "vocabulary": "bytes 0-255 plus PAD/BOS/EOS"
+        if config["training"].get("target_tokenization", BYTE_TARGET) == BYTE_TARGET
+        else "ASCII bytes plus project-defined YARA lexemes and PAD/BOS/EOS",
+        "target_codec": target_codec_manifest(
+            config["training"].get("target_tokenization", BYTE_TARGET)
+        ),
         "input_representation": provenance["input"],
         "target_representation": provenance["target"],
         "validation": validation,
