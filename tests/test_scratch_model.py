@@ -30,19 +30,11 @@ def test_numeric_operand_identity_is_preserved_in_evidence_and_target() -> None:
 
 def test_literal_one_marker_disambiguates_any_from_numeric_of() -> None:
     strings = 'strings: $a = "a" $b = "b" $c = "c"'
-    any_compiled = compile_source(
-        f"rule Any {{ {strings} condition: 1 of ($a, $b, $c) }}"
-    )
-    two_compiled = compile_source(
-        f"rule Two {{ {strings} condition: 2 of ($a, $b, $c) }}"
-    )
+    any_compiled = compile_source(f"rule Any {{ {strings} condition: 1 of ($a, $b, $c) }}")
+    two_compiled = compile_source(f"rule Two {{ {strings} condition: 2 of ($a, $b, $c) }}")
 
-    any_evidence, _, _ = resolved_instruction_evidence(
-        any_compiled, "any of ($a, $b, $c)"
-    )
-    two_evidence, _, _ = resolved_instruction_evidence(
-        two_compiled, "2 of ($a, $b, $c)"
-    )
+    any_evidence, _, _ = resolved_instruction_evidence(any_compiled, "any of ($a, $b, $c)")
+    two_evidence, _, _ = resolved_instruction_evidence(two_compiled, "2 of ($a, $b, $c)")
 
     assert b"value=<N0> slot_new literal_one" in any_evidence
     assert b"literal_one" not in two_evidence
@@ -95,9 +87,7 @@ def test_verified_beam_fallback_accepts_only_bytecode_identical_candidate(
 
 
 def test_condition_inference_rejects_multiple_rules_before_decoding() -> None:
-    compiled = compile_source(
-        "rule First { condition: true } rule Second { condition: true }"
-    )
+    compiled = compile_source("rule First { condition: true } rule Second { condition: true }")
     model = ScratchConditionModel.__new__(ScratchConditionModel)
 
     with pytest.raises(ScratchModelError, match="requires one rule"):
@@ -132,4 +122,26 @@ def test_bundle_loader_rejects_tampered_config(tmp_path: Path) -> None:
     (tmp_path / "config.json").write_text("{}")
 
     with pytest.raises(ScratchModelError, match="hash mismatch: config.json"):
+        ScratchConditionModel(tmp_path)
+
+
+@pytest.mark.parametrize("metrics", [{}, {"exact": 0, "total": 0}, {"exact": True, "total": True}])
+def test_bundle_loader_rejects_empty_evaluation_evidence(
+    tmp_path: Path, metrics: dict[str, object]
+) -> None:
+    config = b'{"model": {}, "training": {}}'
+    weights = b"not-real-weights"
+    (tmp_path / "config.json").write_bytes(config)
+    (tmp_path / "model.safetensors").write_bytes(weights)
+    manifest = {
+        "schema": "yaradec.scratch-condition-model/v1",
+        "files": {
+            "config.json": hashlib.sha256(config).hexdigest(),
+            "model.safetensors": hashlib.sha256(weights).hexdigest(),
+        },
+        "validation": metrics,
+        "test": metrics,
+    }
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ScratchModelError, match="lacks exact validation evidence"):
         ScratchConditionModel(tmp_path)

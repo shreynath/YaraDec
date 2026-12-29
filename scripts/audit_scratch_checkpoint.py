@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import statistics
 import sys
 import time
 from collections import defaultdict
@@ -31,7 +32,19 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _split_rows(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+def _split_rows(
+    rows: list[dict[str, Any]], strategy: str = "within-structure-70-15-15"
+) -> dict[str, list[dict[str, Any]]]:
+    if strategy == "original":
+        return {
+            name: sorted(
+                [row for row in rows if row["split"] == label],
+                key=lambda item: str(item["identifier"]),
+            )
+            for name, label in (("validation", "valid"), ("test", "test"))
+        }
+    if strategy != "within-structure-70-15-15":
+        raise ValueError(f"unsupported split strategy: {strategy}")
     grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         grouped[str(row["structure"])].append(row)
@@ -67,6 +80,12 @@ def main() -> int:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--beam-width", type=int, choices=range(1, 9), default=8)
+    parser.add_argument(
+        "--corpus", type=Path, help="independent challenge corpus; cannot qualify export"
+    )
+    parser.add_argument(
+        "--identifiers", nargs="+", help="development probe only; cannot qualify export"
+    )
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text())
@@ -80,11 +99,42 @@ def main() -> int:
     parameters = int(run["parameters"])
     dataset = ROOT / str(config["dataset"])
     compiled_root = ROOT / str(config["compiled_directory"])
+    if args.corpus:
+        dataset = args.corpus / "dataset.jsonl"
+        compiled_root = args.corpus / "compiled"
     rows = [json.loads(line) for line in dataset.read_text().splitlines() if line]
-    splits = _split_rows(rows)
+    splits = (
+        {"test": rows}
+        if args.corpus
+        else _split_rows(rows, config.get("split_strategy", "original"))
+    )
+    if args.identifiers:
+        available = {str(row["identifier"]) for values in splits.values() for row in values}
+        if set(args.identifiers) - available:
+            raise ValueError("probe identifiers must belong to validation or test")
+        splits = {
+            name: [row for row in values if row["identifier"] in args.identifiers]
+            for name, values in splits.items()
+        }
     model = _checkpoint_model(config, weights, parameters)
     began = time.monotonic()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    journal = args.output.with_suffix(".events.jsonl")
+    if args.output.exists() or journal.exists():
+        raise FileExistsError("refusing to overwrite an existing audit or journal")
+    header = {
+        "event": "start",
+        "checkpoint": str(args.checkpoint.resolve()),
+        "weights_sha256": _sha256(weights),
+        "dataset_sha256": _sha256(dataset),
+        "config_sha256": _sha256(args.config),
+        "beam_width": args.beam_width,
+        "expected_counts": {name: len(values) for name, values in splits.items()},
+        "partial_probe": bool(args.identifiers),
+    }
+    journal.write_text(json.dumps(header) + "\n")
     report_splits: dict[str, Any] = {}
+    latencies: list[float] = []
     for split, split_rows in splits.items():
         totals: dict[str, int] = defaultdict(int)
         exact: dict[str, int] = defaultdict(int)
@@ -96,7 +146,10 @@ def main() -> int:
             structure = str(row["structure"])
             target = str(row["recovered_condition"])
             compiled = (compiled_root / f"{identifier}.yarc").read_bytes()
+            if hashlib.sha256(compiled).hexdigest() != row["compiled_sha256"]:
+                raise ValueError(f"compiled hash mismatch: {identifier}")
             totals[structure] += 1
+            case_started = time.monotonic()
             try:
                 proposal = model.propose(compiled, beam_width=args.beam_width)
             except (OSError, ScratchModelError, ValueError) as exc:
@@ -107,8 +160,29 @@ def main() -> int:
                 ranks[proposal.candidate_rank] += proposal.accepted
             generated = "" if proposal is None else proposal.condition
             is_accepted = proposal is not None and proposal.accepted
+            latency = time.monotonic() - case_started
+            latencies.append(latency)
             exact[structure] += generated == target
             accepted[structure] += is_accepted
+            with journal.open("a", encoding="utf-8") as stream:
+                stream.write(
+                    json.dumps(
+                        {
+                            "event": "case",
+                            "split": split,
+                            "identifier": identifier,
+                            "structure": structure,
+                            "target": target,
+                            "generated": generated,
+                            "exact": generated == target,
+                            "accepted": is_accepted,
+                            "candidate_rank": None if proposal is None else proposal.candidate_rank,
+                            "error": error,
+                            "inference_and_verification_seconds": latency,
+                        }
+                    )
+                    + "\n"
+                )
             if (generated != target or not is_accepted) and len(failures) < 50:
                 failure = {
                     "identifier": identifier,
@@ -141,9 +215,7 @@ def main() -> int:
             "total": sum(totals.values()),
             "exact": sum(exact.values()),
             "accepted": sum(accepted.values()),
-            "accepted_candidate_ranks": {
-                str(rank): count for rank, count in sorted(ranks.items())
-            },
+            "accepted_candidate_ranks": {str(rank): count for rank, count in sorted(ranks.items())},
             "by_structure": {
                 structure: {
                     "total": total,
@@ -156,7 +228,10 @@ def main() -> int:
         }
 
     report = {
-        "schema": "yaradec.scratch-checkpoint-audit/v1",
+        "schema": "yaradec.scratch-checkpoint-probe/v1"
+        if args.identifiers or args.corpus
+        else "yaradec.scratch-checkpoint-audit/v1",
+        "complete": True,
         "name": config["name"],
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_epoch": int(state["epoch"]),
@@ -167,17 +242,22 @@ def main() -> int:
         "weights_sha256": _sha256(weights),
         "dataset_sha256": _sha256(dataset),
         "elapsed_seconds": time.monotonic() - began,
+        "inference_and_verification_seconds": {
+            "median": statistics.median(latencies) if latencies else None,
+            "max": max(latencies) if latencies else None,
+        },
+        "mlx_peak_memory_bytes": int(mx.get_peak_memory()),
         **report_splits,
     }
     rendered = json.dumps(report, indent=2) + "\n"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(rendered)
+    with journal.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps({"event": "complete", "report": str(args.output)}) + "\n")
     print(rendered, end="")
     complete = all(
-        report[split]["exact"]
-        == report[split]["accepted"]
-        == report[split]["total"]
-        for split in ("validation", "test")
+        report[split]["exact"] == report[split]["accepted"] == report[split]["total"]
+        for split in splits
     )
     return 0 if complete else 2
 

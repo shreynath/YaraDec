@@ -20,11 +20,7 @@ def _sha256(path: Path) -> str:
 
 
 def _read_target_event(log_path: Path, checkpoint: Path) -> dict[str, Any]:
-    events = [
-        json.loads(line)
-        for line in log_path.read_text().splitlines()
-        if line.strip()
-    ]
+    events = [json.loads(line) for line in log_path.read_text().splitlines() if line.strip()]
     matches = [
         event
         for event in events
@@ -36,7 +32,11 @@ def _read_target_event(log_path: Path, checkpoint: Path) -> dict[str, Any]:
     event = matches[0]
     for split in ("generation_validation", "generation_test"):
         metrics = event.get(split)
-        if not isinstance(metrics, dict) or metrics.get("exact") != metrics.get("total"):
+        if not isinstance(metrics, dict) or not (
+            type(metrics.get("total")) is int
+            and metrics["total"] > 0
+            and metrics.get("exact") == metrics["total"]
+        ):
             raise ValueError(f"checkpoint did not reach exact {split}")
     return event
 
@@ -69,6 +69,10 @@ def export_bundle(
         audit = json.loads(audit_path.read_text())
         if audit.get("schema") != "yaradec.scratch-checkpoint-audit/v1":
             raise ValueError("unsupported scratch checkpoint audit")
+        if audit.get("complete", True) is not True:
+            raise ValueError("incomplete scratch checkpoint audit")
+        if audit.get("source_exposed_to_inference") is not False:
+            raise ValueError("audit must attest source-hidden inference")
         if Path(str(audit.get("checkpoint"))).resolve() != checkpoint.resolve():
             raise ValueError("audit checkpoint does not match export checkpoint")
         if audit.get("config_sha256") != _sha256(config_path):
@@ -79,7 +83,9 @@ def export_bundle(
         test = audit.get("test")
         for split, metrics in (("validation", validation), ("test", test)):
             if not isinstance(metrics, dict) or not (
-                metrics.get("exact") == metrics.get("accepted") == metrics.get("total")
+                type(metrics.get("total")) is int
+                and metrics["total"] > 0
+                and metrics.get("exact") == metrics.get("accepted") == metrics["total"]
             ):
                 raise ValueError(f"audit did not reach exact accepted {split}")
         evidence_epoch = int(audit.get("checkpoint_epoch", -2))

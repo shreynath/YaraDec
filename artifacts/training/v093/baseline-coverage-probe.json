@@ -1,0 +1,109 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.9.2",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.9.2/checkpoints/epoch-0009",
+  "checkpoint_epoch": 9,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "config_sha256": "103f3dbd5c78a660c7d8ef0e751a87458026e80e2833c19b5cae613422675c91",
+  "weights_sha256": "5c2331fba0e1bdaa99139748495679ebd45849e228f34ad29ccca1a4ccd1d7c1",
+  "dataset_sha256": "1fb1e3817a9af76ca9b72ab1e010144bfac17fbb18c1f3392c9a263f7c36ab17",
+  "elapsed_seconds": 50.085881332997815,
+  "validation": {
+    "total": 7,
+    "exact": 5,
+    "accepted": 5,
+    "accepted_candidate_ranks": {
+      "1": 4,
+      "3": 1
+    },
+    "by_structure": {
+      "bitwise_mask": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "numeric_and": {
+        "total": 1,
+        "exact": 0,
+        "accepted": 0
+      },
+      "numeric_or": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "shift_left": {
+        "total": 1,
+        "exact": 1,
+        "accepted": 1
+      },
+      "shift_right": {
+        "total": 1,
+        "exact": 0,
+        "accepted": 0
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Scratch_003179",
+        "structure": "numeric_and",
+        "target": "uint8(3) == 2 and uint16(0) + 2 == 52240",
+        "generated": "uint8(3) == 2 and uint16(0) + 3 == 52240",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003266",
+        "structure": "shift_right",
+        "target": "uint8(5) >> 1 == 5",
+        "generated": "uint8(5) >> 1 == 1",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  },
+  "test": {
+    "total": 4,
+    "exact": 3,
+    "accepted": 3,
+    "accepted_candidate_ranks": {
+      "1": 2,
+      "6": 1
+    },
+    "by_structure": {
+      "bitwise_or": {
+        "total": 1,
+        "exact": 1,
+        "accepted": 1
+      },
+      "integer_range_iteration": {
+        "total": 1,
+        "exact": 0,
+        "accepted": 0
+      },
+      "multiplication": {
+        "total": 1,
+        "exact": 1,
+        "accepted": 1
+      },
+      "shift_left": {
+        "total": 1,
+        "exact": 1,
+        "accepted": 1
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Scratch_004077",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..6) : (uint8(i) == 1)",
+        "generated": "for any i in (0..1) : (uint8(i) == 6)",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  }
+}

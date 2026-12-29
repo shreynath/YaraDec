@@ -171,8 +171,7 @@ def resolved_instruction_evidence(
     number_slots: dict[int, str] = {}
     lines = [
         "RULES " + " ".join(f"{index}={name}" for index, name in sorted(rules.items())),
-        "STRINGS "
-        + " ".join(f"{index}={name}" for index, name in sorted(strings.items())),
+        "STRINGS " + " ".join(f"{index}={name}" for index, name in sorted(strings.items())),
         "CODE",
     ]
     for instruction in disassemble(arena):
@@ -302,7 +301,12 @@ class ScratchConditionModel:
             raise ScratchModelError("scratch-model bundle hash mismatch: audit.json")
         for split in ("validation", "test"):
             metrics = self.manifest.get(split)
-            if not isinstance(metrics, dict) or metrics.get("exact") != metrics.get("total"):
+            if not isinstance(metrics, dict) or not (
+                type(metrics.get("total")) is int
+                and metrics["total"] > 0
+                and metrics.get("exact") == metrics["total"]
+                and ("audit.json" not in files or metrics.get("accepted") == metrics["total"])
+            ):
                 raise ScratchModelError(f"scratch-model bundle lacks exact {split} evidence")
         self.training = self.config["training"]
         self.model = RawYaraTransformer(self.config["model"])
@@ -311,9 +315,7 @@ class ScratchConditionModel:
 
     def _templates(self, evidence: bytes, beam_width: int) -> list[bytes]:
         if not 1 <= beam_width <= MAX_BEAM_WIDTH:
-            raise ScratchModelError(
-                f"beam width must be between 1 and {MAX_BEAM_WIDTH}"
-            )
+            raise ScratchModelError(f"beam width must be between 1 and {MAX_BEAM_WIDTH}")
         max_input = int(self.training["max_input_bytes"])
         input_length = len(evidence) + 1
         if input_length > max_input:
@@ -340,9 +342,7 @@ class ScratchConditionModel:
                 if token == EOS:
                     return [bytes(generated[1:])]
                 if not 0 <= token <= 255:
-                    raise ScratchModelError(
-                        "scratch model generated an invalid byte token"
-                    )
+                    raise ScratchModelError("scratch model generated an invalid byte token")
                 generated.append(token)
             raise ScratchModelError("scratch model exceeded its output byte limit")
         active: list[tuple[list[int], float]] = [([BOS], 0.0)]
@@ -363,9 +363,7 @@ class ScratchConditionModel:
             candidates: list[tuple[list[int], float]] = []
             candidate_width = min(VOCABULARY_SIZE, max(beam_width * 2, 4))
             for row, (tokens, score) in enumerate(active):
-                best = np.argpartition(log_probs[row], -candidate_width)[
-                    -candidate_width:
-                ]
+                best = np.argpartition(log_probs[row], -candidate_width)[-candidate_width:]
                 for raw_token in best:
                     token = int(raw_token)
                     candidate_score = score + float(log_probs[row, token])

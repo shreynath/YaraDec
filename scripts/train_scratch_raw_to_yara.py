@@ -93,9 +93,7 @@ def load_examples(config: dict[str, Any], root: Path, limit: int | None) -> list
         if sha256(compiled) != row["compiled_sha256"]:
             raise ValueError(f"compiled hash mismatch: {row['identifier']}")
         expected = str(row["recovered_condition"]).encode()
-        model_input, target, slots = resolved_instruction_evidence(
-            compiled, expected.decode()
-        )
+        model_input, target, slots = resolved_instruction_evidence(compiled, expected.decode())
         examples.append(
             Example(
                 identifier=str(row["identifier"]),
@@ -110,6 +108,24 @@ def load_examples(config: dict[str, Any], root: Path, limit: int | None) -> list
         )
     if not examples:
         raise ValueError("training dataset is empty")
+    held_out = {example.expected for example in examples if example.split != "train"}
+    identifiers = {example.identifier for example in examples}
+    for supplement in config.get("training_supplements", []):
+        supplemental_config = {
+            "dataset": supplement["dataset"],
+            "compiled_directory": supplement["compiled_directory"],
+            "split_strategy": "original",
+        }
+        additions = load_examples(supplemental_config, root, None)
+        for example in additions:
+            if example.split != "train":
+                raise ValueError("supplements must contain training records only")
+            if example.identifier in identifiers:
+                raise ValueError(f"duplicate supplemental identifier: {example.identifier}")
+            if example.expected in held_out:
+                raise ValueError(f"supplement repeats a held-out condition: {example.identifier}")
+            identifiers.add(example.identifier)
+        examples.extend(additions)
     return examples
 
 
@@ -236,9 +252,7 @@ def evaluate_loss(
     return weighted / max(count, 1)
 
 
-def greedy_generate(
-    model: RawYaraTransformer, example: Example, training: dict[str, Any]
-) -> bytes:
+def greedy_generate(model: RawYaraTransformer, example: Example, training: dict[str, Any]) -> bytes:
     max_input = int(training["max_input_bytes"])
     input_length = len(example.model_input) + 1
     source_width = min(max_input, max(64, math.ceil(input_length / 64) * 64))
@@ -246,9 +260,7 @@ def greedy_generate(
     source[0, : len(example.model_input)] = np.frombuffer(example.model_input, dtype=np.uint8)
     source[0, len(example.model_input)] = EOS
     model.eval()
-    memory, source_mask = model.encode(
-        mx.array(source), mx.array([input_length], dtype=mx.int32)
-    )
+    memory, source_mask = model.encode(mx.array(source), mx.array([input_length], dtype=mx.int32))
     generated = [BOS]
     for _ in range(int(training["max_target_bytes"])):
         target = mx.array([generated], dtype=mx.int32)
@@ -353,9 +365,7 @@ def restore_weights(checkpoint: Path, model: RawYaraTransformer) -> tuple[int, i
     return int(state["epoch"]), int(state["step"])
 
 
-def grow_from_checkpoint(
-    checkpoint: Path, model: RawYaraTransformer
-) -> dict[str, int | str]:
+def grow_from_checkpoint(checkpoint: Path, model: RawYaraTransformer) -> dict[str, int | str]:
     """Load every shape-compatible local weight and leave new capacity random."""
     saved = dict(mx.load(str(checkpoint / "model.safetensors")))
     current = dict(tree_flatten(model.parameters()))
@@ -364,13 +374,10 @@ def grow_from_checkpoint(
             "capacity-growth source contains parameters absent from the larger model: "
             + ", ".join(extras)
         )
-    mismatched = sorted(
-        name for name, value in saved.items() if value.shape != current[name].shape
-    )
+    mismatched = sorted(name for name, value in saved.items() if value.shape != current[name].shape)
     if mismatched:
         raise ValueError(
-            "capacity-growth source has incompatible parameter shapes: "
-            + ", ".join(mismatched)
+            "capacity-growth source has incompatible parameter shapes: " + ", ".join(mismatched)
         )
     missing = sorted(current.keys() - saved.keys())
     if not missing:
@@ -382,9 +389,7 @@ def grow_from_checkpoint(
         if name.endswith((".out_proj.weight", ".linear2.weight", ".linear2.bias"))
     ]
     model.update(
-        tree_unflatten(
-            [(name, mx.zeros_like(current[name])) for name in identity_initialized]
-        ),
+        tree_unflatten([(name, mx.zeros_like(current[name])) for name in identity_initialized]),
         strict=False,
     )
     state = json.loads((checkpoint / "state.json").read_text())
@@ -472,9 +477,7 @@ def main() -> int:
     }
     if any(repeats < 1 for repeats in structure_repeats.values()):
         raise ValueError("structure repeat counts must be positive")
-    hard_evidence_sha256 = {
-        str(digest) for digest in training.get("hard_evidence_sha256", [])
-    }
+    hard_evidence_sha256 = {str(digest) for digest in training.get("hard_evidence_sha256", [])}
     if any(len(digest) != 64 for digest in hard_evidence_sha256):
         raise ValueError("hard evidence hashes must be SHA-256 hex digests")
     hard_evidence_repeat = int(training.get("hard_evidence_repeat", 1))
@@ -487,6 +490,18 @@ def main() -> int:
         "name": config["name"],
         "config_sha256": sha256((root / args.config).read_bytes()),
         "dataset_sha256": sha256((root / str(config["dataset"])).read_bytes()),
+        "training_supplements": [
+            {**item, "dataset_sha256": sha256((root / item["dataset"]).read_bytes())}
+            for item in config.get("training_supplements", [])
+        ],
+        "resume_checkpoint": None
+        if args.resume is None
+        else {
+            "path": str(args.resume.resolve()),
+            "weights_sha256": sha256((args.resume / "model.safetensors").read_bytes()),
+            "state_sha256": sha256((args.resume / "state.json").read_bytes()),
+            "parent_run_sha256": sha256((args.resume.parent.parent / "run.json").read_bytes()),
+        },
         "initialization": "random",
         "pretrained_weights": False,
         "pretrained_tokenizer": False,
@@ -516,6 +531,8 @@ def main() -> int:
         "command": " ".join(sys.argv),
     }
     (output / "run.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    with (output / "run-history.jsonl").open("a", encoding="utf-8") as history:
+        history.write(json.dumps(manifest, sort_keys=True) + "\n")
 
     def training_loss(model: RawYaraTransformer, *batch: mx.array) -> mx.array:
         return loss_function(model, *batch, token_weights=token_weights)
@@ -599,8 +616,7 @@ def main() -> int:
             if epoch % int(training["sample_every_epochs"]) == 0:
                 per_split = int(training["sample_count_per_split"])
                 sample_rows = (
-                    split_indices["train"][:per_split]
-                    + split_indices["valid"][:per_split]
+                    split_indices["train"][:per_split] + split_indices["valid"][:per_split]
                 )
                 generated = [
                     greedy_generate(model, examples[index], training) for index in sample_rows
@@ -629,9 +645,7 @@ def main() -> int:
                 ]
 
             if epoch % int(training["generation_eval_every_epochs"]) == 0:
-                generation = evaluate_generation(
-                    model, examples, split_indices["valid"], training
-                )
+                generation = evaluate_generation(model, examples, split_indices["valid"], training)
                 metrics["generation_validation"] = generation
                 if int(generation["exact"]) == int(generation["total"]):
                     metrics["generation_test"] = evaluate_generation(
@@ -646,9 +660,7 @@ def main() -> int:
             write_event(log, metrics)
             checkpoint: Path | None = None
             if epoch % int(training["checkpoint_every_epochs"]) == 0 or epoch == epochs:
-                checkpoint = save_checkpoint(
-                    output, epoch, global_step, model, optimizer, metrics
-                )
+                checkpoint = save_checkpoint(output, epoch, global_step, model, optimizer, metrics)
                 write_event(
                     log,
                     {"event": "checkpoint", "epoch": epoch, "path": str(checkpoint)},

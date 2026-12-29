@@ -1,0 +1,60 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-67M-v0.9.3",
+  "dataset": "build/scratch-synthetic/seed-6904-count-4100/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/seed-6904-count-4100/compiled",
+  "training_supplements": [
+    {
+      "dataset": "build/scratch-synthetic/operand-coverage-v1/dataset.jsonl",
+      "compiled_directory": "build/scratch-synthetic/operand-coverage-v1/compiled"
+    }
+  ],
+  "output_directory": "build/models/YaraDec-Condition-67M-v0.9.3",
+  "seed": 6904,
+  "split_strategy": "within-structure-70-15-15",
+  "model": {
+    "dimensions": 512,
+    "heads": 8,
+    "encoder_layers": 9,
+    "decoder_layers": 9,
+    "mlp_dimensions": 2048,
+    "dropout": 0.05,
+    "convolution_kernel": 1,
+    "convolution_stride": 1,
+    "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 12,
+    "batch_size": 3,
+    "learning_rate": 1e-7,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "token_weighting": "inverse_sqrt",
+    "max_token_weight": 4.0,
+    "max_input_bytes": 2048,
+    "max_target_bytes": 192,
+    "checkpoint_every_epochs": 1,
+    "sample_every_epochs": 1,
+    "sample_count_per_split": 2,
+    "generation_eval_every_epochs": 1,
+    "stop_when_generation_exact": false,
+    "early_stopping_patience": 3,
+    "hard_evidence_repeat": 2,
+    "hard_evidence_sha256": [
+      "034d72fa592fb36a90140abacd2e82c25c0d8f8f49e1990c9457f4592d8e5925"
+    ]
+  },
+  "provenance": {
+    "initialization": "continued from the project's random-initialized local lineage",
+    "pretrained_weights": false,
+    "pretrained_tokenizer": false,
+    "resume": "weights and optimizer from 67M v0.9.2 epoch-0009",
+    "capacity": "66,549,760 parameters; no further growth until coverage is measured",
+    "coverage_change": "reusable enumerated operand-relation supplement; base splits unchanged",
+    "evaluation_scope": "development adaptation after inspecting earlier held-out failures; independent deployment evaluation still required",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "canonical YARA condition template with lossless operand slots",
+    "evidence_schema": "shared train-and-deploy v3",
+    "network_required": false
+  }
+}

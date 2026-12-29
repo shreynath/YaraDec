@@ -1,0 +1,147 @@
+{
+  "schema": "yaradec.operand-supplement/v1",
+  "candidate_count": 1212,
+  "selected_count": 579,
+  "selected_shapes": 226,
+  "base_dataset_sha256": "1fb1e3817a9af76ca9b72ab1e010144bfac17fbb18c1f3392c9a263f7c36ab17",
+  "training_authorized": true,
+  "authorization": "user request to continue local scratch-model training",
+  "evaluation_scope": "development adaptation; existing held-out rows unchanged",
+  "selection": "enumerated operand relations; up to three distinct conditions per rare shape",
+  "before": {
+    "training_shapes": 120,
+    "conflicting_evidence_targets": 0,
+    "splits": {
+      "train": {
+        "rows": 2870,
+        "unique_shapes": 120,
+        "shapes_absent_from_training": 0,
+        "examples_absent_from_training": []
+      },
+      "valid": {
+        "rows": 615,
+        "unique_shapes": 90,
+        "shapes_absent_from_training": 6,
+        "examples_absent_from_training": [
+          {
+            "identifier": "Scratch_002915",
+            "structure": "bitwise_mask",
+            "evidence_sha256": "cabceb80a6c348263e90a4a47d8b3ae7ec234429f33ba512410240ea01c76072"
+          },
+          {
+            "identifier": "Scratch_002934",
+            "structure": "numeric_or",
+            "evidence_sha256": "4b3f5b80348f3151980dd4adaf70203d5c369187aeed642e1ad50af1ee24d34c"
+          },
+          {
+            "identifier": "Scratch_003079",
+            "structure": "bitwise_mask",
+            "evidence_sha256": "3a28f81d0f5a24ba43a8c8938ec73b8b99003307cac4cf705be3639f085fc768"
+          },
+          {
+            "identifier": "Scratch_003179",
+            "structure": "numeric_and",
+            "evidence_sha256": "ca5dcb267bd55a19be023b15a2862a815ba66d9f3deb0d70d08f49ed29656c8a"
+          },
+          {
+            "identifier": "Scratch_003265",
+            "structure": "shift_left",
+            "evidence_sha256": "cc178e2a5b038de45eea64d3986c5fa37951c229aaa0d2d859c01e2139003371"
+          },
+          {
+            "identifier": "Scratch_003266",
+            "structure": "shift_right",
+            "evidence_sha256": "beaf76e839189d07a9bcc72d2cf1445bc7e105a931fae56643930dd3634f0722"
+          },
+          {
+            "identifier": "Scratch_003426",
+            "structure": "numeric_or",
+            "evidence_sha256": "4b3f5b80348f3151980dd4adaf70203d5c369187aeed642e1ad50af1ee24d34c"
+          }
+        ]
+      },
+      "test": {
+        "rows": 615,
+        "unique_shapes": 82,
+        "shapes_absent_from_training": 4,
+        "examples_absent_from_training": [
+          {
+            "identifier": "Scratch_003714",
+            "structure": "bitwise_or",
+            "evidence_sha256": "b61c73d1923fc4c65a3e29140053d4e53ad5be86ce50faef6f8e3183618de4ec"
+          },
+          {
+            "identifier": "Scratch_003962",
+            "structure": "shift_left",
+            "evidence_sha256": "cc178e2a5b038de45eea64d3986c5fa37951c229aaa0d2d859c01e2139003371"
+          },
+          {
+            "identifier": "Scratch_004077",
+            "structure": "integer_range_iteration",
+            "evidence_sha256": "fcda12fea18224cffcaf499257c743aeb943119c8a586e34cdc4d492fed25a4d"
+          },
+          {
+            "identifier": "Scratch_004088",
+            "structure": "multiplication",
+            "evidence_sha256": "719135a07d582a1d333ffa1f998d56604beda771554c857b8972a9a3a23afd50"
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "training_shapes": 303,
+    "conflicting_evidence_targets": 0,
+    "splits": {
+      "train": {
+        "rows": 3449,
+        "unique_shapes": 303,
+        "shapes_absent_from_training": 0,
+        "examples_absent_from_training": []
+      },
+      "valid": {
+        "rows": 615,
+        "unique_shapes": 90,
+        "shapes_absent_from_training": 0,
+        "examples_absent_from_training": []
+      },
+      "test": {
+        "rows": 615,
+        "unique_shapes": 82,
+        "shapes_absent_from_training": 0,
+        "examples_absent_from_training": []
+      }
+    }
+  },
+  "quality": {
+    "records": 579,
+    "recovery_complete": 579,
+    "recovery_rate": 1.0,
+    "behaviorally_agreed": 579,
+    "behavioral_agreement_rate": 1.0,
+    "splits": {
+      "train": 579
+    },
+    "structures_by_split": {
+      "train": [
+        "bitwise_mask",
+        "bitwise_or",
+        "bitwise_xor",
+        "division",
+        "integer_modulo",
+        "integer_range_iteration",
+        "multiplication",
+        "numeric_and",
+        "numeric_or",
+        "shift_left",
+        "shift_right"
+      ]
+    },
+    "structure_leaks": [],
+    "unique_source_hashes": 579,
+    "unique_compiled_hashes": 579,
+    "training_authorized": false,
+    "exact_duplicate_binaries": 0,
+    "compiler_version": "4.5.8"
+  }
+}
