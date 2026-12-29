@@ -1,0 +1,742 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.11",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.11/checkpoints/epoch-0017",
+  "checkpoint_epoch": 17,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "config_sha256": "191ae1d0a7f10f6d6db1795278d81727ee87345ea8b25c936e940181955159f0",
+  "weights_sha256": "e4f811a8a1d54cc47d5510a56009118cb3de991210cf7ecdc8022f5413c75f43",
+  "dataset_sha256": "c8f5fd4d5599c13168ecdf79f67ee9b243733b3f61eb2a2136173ed21297c81d",
+  "evaluation_spec_sha256": "d4e48c5cc8215063181b42529032214489b6c4c73a0e6b26708035211db2a454",
+  "elapsed_seconds": 100.92107870799919,
+  "inference_and_verification_seconds": {
+    "median": 0.047502833000180544,
+    "max": 0.7396249590001389
+  },
+  "mlx_peak_memory_bytes": 1104707696,
+  "validation": {
+    "total": 615,
+    "exact": 600,
+    "accepted": 600,
+    "accepted_candidate_ranks": {
+      "1": 480,
+      "2": 82,
+      "3": 27,
+      "4": 10,
+      "5": 1
+    },
+    "by_structure": {
+      "all_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "any_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "big_endian_read": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_mask": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_xor": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "count_exact": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "division": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_eq": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_interval": {
+        "total": 15,
+        "exact": 14,
+        "accepted": 14
+      },
+      "filesize_lt": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_or_uint": {
+        "total": 15,
+        "exact": 13,
+        "accepted": 13
+      },
+      "int8_negative": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo_reuse": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_range_iteration": {
+        "total": 15,
+        "exact": 12,
+        "accepted": 12
+      },
+      "multiplication": {
+        "total": 15,
+        "exact": 11,
+        "accepted": 11
+      },
+      "nested_and_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "nested_loop_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "one_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_nested": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_with_filesize": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "shift_left": {
+        "total": 15,
+        "exact": 14,
+        "accepted": 14
+      },
+      "shift_right": {
+        "total": 15,
+        "exact": 11,
+        "accepted": 11
+      },
+      "string_at": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_count": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_in": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_length": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_offset": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_positions": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_set_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_three_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "subtraction": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "text_enumeration_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "two_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint16_arithmetic": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint32_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint8_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Scratch_002981",
+        "structure": "multiplication",
+        "target": "uint8(7) * 2 == 2",
+        "generated": "uint8(7) % 7 == 2",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003014",
+        "structure": "filesize_or_uint",
+        "target": "filesize < 394 or uint8(1) == 105",
+        "generated": "uint16(394) <= 1 and filesize > 105",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003020",
+        "structure": "shift_right",
+        "target": "uint8(7) >> 3 == 3",
+        "generated": "uint8(7) % 7 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003061",
+        "structure": "shift_right",
+        "target": "uint8(3) >> 3 == 7",
+        "generated": "uint8(3) % 3 == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003216",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..1) : (uint8(i) == 98)",
+        "generated": "for all i in (1..0) : (uint16(i) != 98)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_003219",
+        "structure": "filesize_or_uint",
+        "target": "filesize < 1563 or uint8(1) == 65",
+        "generated": "uint16(1563) <= 1 and filesize > 65",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003266",
+        "structure": "shift_right",
+        "target": "uint8(5) >> 1 == 5",
+        "generated": "uint8(5) % 5 == 1",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003268",
+        "structure": "multiplication",
+        "target": "uint8(3) * 5 == 5",
+        "generated": "uint8(3) % 3 == 5",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003309",
+        "structure": "multiplication",
+        "target": "uint8(3) * 4 == 4",
+        "generated": "uint8(3) % 3 == 4",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003339",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..1) : (uint8(i) == 104)",
+        "generated": "for all i in (1..0) : (uint16(i) != 104)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_003363",
+        "structure": "filesize_interval",
+        "target": "filesize >= 1 and filesize < 45",
+        "generated": "uint8(1) < 1 and filesize > 45",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003380",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..1) : (uint8(i) == 181)",
+        "generated": "for all i in (1..0) : (uint16(i) != 181)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_003388",
+        "structure": "shift_left",
+        "target": "uint8(2) << 2 == 156",
+        "generated": "uint8(2) % 2 == 156",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003471",
+        "structure": "shift_right",
+        "target": "uint8(5) >> 3 == 3",
+        "generated": "uint8(5) % 5 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003473",
+        "structure": "multiplication",
+        "target": "uint8(4) * 5 == 5",
+        "generated": "uint8(4) % 4 == 5",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  },
+  "test": {
+    "total": 615,
+    "exact": 595,
+    "accepted": 595,
+    "accepted_candidate_ranks": {
+      "1": 486,
+      "2": 76,
+      "3": 26,
+      "4": 4,
+      "5": 3
+    },
+    "by_structure": {
+      "all_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "any_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "big_endian_read": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_mask": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_or": {
+        "total": 15,
+        "exact": 10,
+        "accepted": 10
+      },
+      "bitwise_xor": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "count_exact": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "division": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_eq": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_interval": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_lt": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_or_uint": {
+        "total": 15,
+        "exact": 11,
+        "accepted": 11
+      },
+      "int8_negative": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo_reuse": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_range_iteration": {
+        "total": 15,
+        "exact": 11,
+        "accepted": 11
+      },
+      "multiplication": {
+        "total": 15,
+        "exact": 13,
+        "accepted": 13
+      },
+      "nested_and_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "nested_loop_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "one_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_nested": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_with_filesize": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "shift_left": {
+        "total": 15,
+        "exact": 11,
+        "accepted": 11
+      },
+      "shift_right": {
+        "total": 15,
+        "exact": 14,
+        "accepted": 14
+      },
+      "string_at": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_count": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_in": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_length": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_offset": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_positions": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_set_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_three_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "subtraction": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "text_enumeration_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "two_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint16_arithmetic": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint32_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint8_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Scratch_003503",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..1) : (uint8(i) == 176)",
+        "generated": "for all i in (1..0) : (uint16(i) != 176)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_003506",
+        "structure": "filesize_or_uint",
+        "target": "filesize < 3760 or uint8(1) == 13",
+        "generated": "uint16(3760) <= 1 and filesize > 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003514",
+        "structure": "multiplication",
+        "target": "uint8(7) * 5 == 5",
+        "generated": "uint8(7) % 7 == 5",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003626",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..1) : (uint8(i) == 29)",
+        "generated": "for all i in (1..0) : (uint16(i) != 29)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_003629",
+        "structure": "filesize_or_uint",
+        "target": "filesize < 3167 or uint8(1) == 66",
+        "generated": "uint16(3167) <= 1 and filesize > 66",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003632",
+        "structure": "bitwise_or",
+        "target": "uint8(0) | 63 == 63",
+        "generated": "uint8(0) | 0 == 63",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003708",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..1) : (uint8(i) == 130)",
+        "generated": "for all i in (1..0) : (uint16(i) != 130)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_003714",
+        "structure": "bitwise_or",
+        "target": "uint8(7) | 7 == 7",
+        "generated": "",
+        "accepted": false,
+        "error": "ScratchModelError: scratch model produced no valid bounded candidates"
+      },
+      {
+        "identifier": "Scratch_003716",
+        "structure": "shift_left",
+        "target": "uint8(1) << 1 == 160",
+        "generated": "uint8(1) % 1 == 160",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003758",
+        "structure": "shift_right",
+        "target": "uint8(3) >> 3 == 11",
+        "generated": "uint8(3) % 3 == 11",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003760",
+        "structure": "multiplication",
+        "target": "uint8(5) * 4 == 4",
+        "generated": "uint8(5) % 5 == 4",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003793",
+        "structure": "filesize_or_uint",
+        "target": "filesize < 3644 or uint8(1) == 96",
+        "generated": "uint16(3644) <= 1 and filesize > 96",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003796",
+        "structure": "bitwise_or",
+        "target": "uint8(2) | 63 == 63",
+        "generated": "uint8(2) | 2 == 63",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003798",
+        "structure": "shift_left",
+        "target": "uint8(1) << 1 == 98",
+        "generated": "uint8(1) % 1 == 98",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003880",
+        "structure": "shift_left",
+        "target": "uint8(3) << 3 == 80",
+        "generated": "uint8(3) % 3 == 80",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_003919",
+        "structure": "bitwise_or",
+        "target": "uint8(3) | 63 == 63",
+        "generated": "uint8(3) | 3 == 63",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_004003",
+        "structure": "shift_left",
+        "target": "uint8(1) << 1 == 140",
+        "generated": "uint8(1) % 1 == 140",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_004077",
+        "structure": "integer_range_iteration",
+        "target": "for any i in (0..6) : (uint8(i) == 1)",
+        "generated": "for all i in (1..0) : (uint16(i) != 6)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Scratch_004080",
+        "structure": "filesize_or_uint",
+        "target": "filesize < 2143 or uint8(1) == 112",
+        "generated": "uint16(2143) <= 1 and filesize > 112",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Scratch_004083",
+        "structure": "bitwise_or",
+        "target": "uint8(7) | 15 == 15",
+        "generated": "uint8(7) | 7 == 15",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  }
+}
