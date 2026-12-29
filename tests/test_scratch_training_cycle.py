@@ -70,3 +70,27 @@ def test_changed_configuration_blocks_finalization(
     with pytest.raises(ValueError, match="configuration changed"):
         cycle.main()
     assert len(commands) == 1
+
+
+def test_missing_pending_archive_blocks_follow_on_cleanup(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    output = tmp_path / "build/models/run"
+    output.mkdir(parents=True)
+    manifest = tmp_path / "artifacts/github/backup.jsonl"
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text(
+        json.dumps(
+            {
+                "source": "build/models/run/checkpoints/epoch-0001",
+                "asset": "checkpoint.tar.zst",
+                "bytes": 123,
+                "sha256": "expected",
+            }
+        )
+        + "\n"
+    )
+    monkeypatch.setattr(cycle, "ROOT", tmp_path)
+    monkeypatch.setattr(cycle.subprocess, "check_output", lambda *args, **kwargs: b'{"assets": []}')
+    with pytest.raises(ValueError, match="failed remote verification"):
+        cycle.wait_for_archived_checkpoints(output, ["epoch-0001"], "owner/repo", "backup")

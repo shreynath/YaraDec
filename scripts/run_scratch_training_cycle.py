@@ -7,9 +7,11 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,11 +36,48 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def wait_for_archived_checkpoints(output: Path, names: list[str], repo: str, tag: str) -> None:
+    """Wait for independently running uploads, then verify their completion receipts."""
+    if not names:
+        return
+    if any(re.fullmatch(r"epoch-\d{4}", name) is None for name in names):
+        raise ValueError("pending checkpoint names must have the form epoch-0001")
+    paths = [output / "checkpoints" / name for name in names]
+    deadline = time.monotonic() + 3600
+    while remaining := [path.name for path in paths if path.exists()]:
+        if time.monotonic() >= deadline:
+            raise TimeoutError(
+                "pending uploads did not finish within one hour; local files retained"
+            )
+        print(
+            json.dumps({"event": "awaiting_verified_backups", "checkpoints": remaining}), flush=True
+        )
+        time.sleep(30)
+    manifest = ROOT / "artifacts/github" / f"{tag}.jsonl"
+    records = [json.loads(line) for line in manifest.read_text().splitlines()]
+    release = json.loads(
+        subprocess.check_output(
+            ["gh", "release", "view", tag, "--repo", repo, "--json", "assets"],
+            cwd=ROOT,
+        )
+    )
+    assets = {asset["name"]: asset for asset in release["assets"]}
+    for path in paths:
+        matches = [row for row in records if row["source"] == str(path.relative_to(ROOT))]
+        if len(matches) != 1:
+            raise ValueError(f"missing or ambiguous backup receipt for {path.name}")
+        row = matches[0]
+        remote = assets.get(row["asset"], {})
+        if remote.get("size") != row["bytes"] or remote.get("digest") != f"sha256:{row['sha256']}":
+            raise ValueError(f"pending backup failed remote verification: {path.name}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--completed-run", action="store_true")
+    parser.add_argument("--wait-for-archived-checkpoints", nargs="+", default=[])
     parser.add_argument("--release-tag", required=True, help="an existing research backup release")
     parser.add_argument("--repo", default="shreynath/YaraDec")
     parser.add_argument("--challenge-corpus", type=Path)
@@ -54,6 +93,8 @@ def main() -> int:
         raise ValueError("run output must be a child of build/models")
     if not args.completed_run and args.resume is None:
         parser.error("--resume is required unless --completed-run is used")
+    if args.wait_for_archived_checkpoints and not args.completed_run:
+        parser.error("waiting for other uploads is only supported with --completed-run")
     if args.minimum_free_gib < 8:
         parser.error("reserve at least 8 GiB of free disk space")
     (ROOT / "build").mkdir(exist_ok=True)
@@ -149,6 +190,9 @@ def main() -> int:
                 str(output),
                 "--prune",
             ]
+        )
+        wait_for_archived_checkpoints(
+            output, args.wait_for_archived_checkpoints, args.repo, args.release_tag
         )
         if args.publish_reports:
             paths = [str(review.relative_to(ROOT)), f"artifacts/github/{args.release_tag}.jsonl"]
