@@ -375,6 +375,13 @@ class ScratchConditionModel:
             active = candidates[:beam_width]
             finished.sort(key=lambda item: item[1], reverse=True)
             finished = finished[:beam_width]
+            # Future token log probabilities cannot improve an active score.
+            # Once every retained completion outranks every active prefix,
+            # further decoding cannot change the returned candidates.
+            if len(finished) == beam_width and (
+                not active or active[0][1] <= finished[-1][1]
+            ):
+                break
         if not finished:
             raise ScratchModelError("scratch model exceeded its output byte limit")
         unique: list[bytes] = []

@@ -145,3 +145,37 @@ def test_bundle_loader_rejects_empty_evaluation_evidence(
     (tmp_path / "manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ScratchModelError, match="lacks exact validation evidence"):
         ScratchConditionModel(tmp_path)
+
+
+def test_beam_stops_when_completed_candidates_dominate_all_remaining_prefixes() -> None:
+    import math
+
+    import mlx.core as mx
+
+    from yaradec.scratch_model import EOS, VOCABULARY_SIZE
+
+    class PredictableModel:
+        calls = 0
+
+        def eval(self) -> None:
+            pass
+
+        def encode(self, *args: object) -> tuple[mx.array, mx.array]:
+            return mx.zeros((1, 1, 1)), mx.zeros((1, 1, 1, 1))
+
+        def decode(self, target: mx.array, *args: object) -> mx.array:
+            self.calls += 1
+            probabilities = (0.6, 0.3) if self.calls == 1 else (0.1, 0.9)
+            logits = [-1e9] * VOCABULARY_SIZE
+            logits[ord("a") if self.calls == 1 else ord("b")] = math.log(probabilities[0])
+            logits[EOS] = math.log(probabilities[1])
+            return mx.broadcast_to(
+                mx.array(logits), (target.shape[0], target.shape[1], len(logits))
+            )
+
+    model = ScratchConditionModel.__new__(ScratchConditionModel)
+    model.training = {"max_input_bytes": 64, "max_target_bytes": 192}
+    predictable = PredictableModel()
+    model.model = predictable
+    assert model._templates(b"facts", beam_width=2) == [b"a", b""]
+    assert predictable.calls == 2
