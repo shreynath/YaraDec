@@ -1,0 +1,13 @@
+{
+  "schema": "yaradec.combined-training-boundary-check/v1",
+  "config": "configs/scratch_raw_to_yara_67m_v010.json",
+  "examples": 5177,
+  "training_examples": 4985,
+  "validation_examples": 96,
+  "test_examples": 96,
+  "evidence_target_conflicts": 0,
+  "train_validation_canonical_structure_overlap": 0,
+  "train_test_canonical_structure_overlap": 0,
+  "includes_training_replay": true,
+  "model_evaluation": false
+}

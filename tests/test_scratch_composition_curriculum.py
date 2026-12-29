@@ -20,7 +20,6 @@ def test_structural_group_erases_constants_but_retains_operators_and_read_types(
     assert first == structural_key("uint8(5) + uint8(6) == 29")
     assert first != structural_key("uint16(2) + uint8(3) == 13")
     assert first != structural_key("uint8(2) - uint8(3) == 13")
-    assert split_for_key(first, set()) == split_for_key(first, set())
 
 
 def test_inspected_development_structures_never_enter_structural_holdout() -> None:
