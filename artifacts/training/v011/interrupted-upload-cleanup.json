@@ -1,0 +1,8 @@
+{
+  "time": "2026-12-29T17:09:34.782790+00:00",
+  "removed": "build/.github-artifact-staging/tmp7nuk5zl6",
+  "bytes": 736068001,
+  "sha256": "bb22ac40e745633ef60eb0667fab04ea537f7f590393e8450abec759f7f62f93",
+  "remote_asset": "https://github.com/shreynath/YaraDec/releases/download/local-training-v010-2026-12-29/model--YaraDec-Condition-67M-v0.10--checkpoint--epoch-0014.tar.zst",
+  "reason": "Interrupted upload temporary archive is byte-identical to the newly verified GitHub asset."
+}
