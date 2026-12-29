@@ -94,3 +94,25 @@ def input_codec_manifest(mode: str = BYTE_INPUT) -> dict[str, object]:
             ).hexdigest(),
         )
     return result
+
+
+def validate_input_transition(
+    parent: dict | None,
+    mode: str,
+    *,
+    retokenize: bool,
+    weights_only: bool,
+) -> None:
+    validate_input_mode(mode)
+    if retokenize and not (parent is not None and weights_only and mode == LEXEME_INPUT):
+        raise ValueError("input retokenization requires weights-only resume and evidence lexemes")
+    if parent is None:
+        return
+    previous = parent.get("input_tokenization", BYTE_INPUT)
+    validate_input_mode(previous)
+    if previous != mode and not retokenize:
+        raise ValueError("input format changed without explicit retokenization")
+    if retokenize and previous != BYTE_INPUT:
+        raise ValueError("input retokenization requires a byte-input parent")
+    if previous != BYTE_INPUT and parent.get("input_codec") != input_codec_manifest(previous):
+        raise ValueError("parent input codec does not match this implementation")

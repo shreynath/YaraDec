@@ -41,6 +41,7 @@ from yaradec.training.input_tokens import (  # noqa: E402
     encode_evidence,
     input_codec_manifest,
     validate_input_mode,
+    validate_input_transition,
 )
 from yaradec.training.resources import configure_mlx_limits, exclusive_mlx_job  # noqa: E402
 from yaradec.training.target_tokens import (  # noqa: E402
@@ -571,18 +572,12 @@ def main() -> int:
             or parent.get("target_tokenization", BYTE_TARGET) != target_mode
         ):
             raise ValueError("capacity growth requires unchanged input and target codecs")
-    if args.retokenize_input and not (args.resume_weights_only and input_mode == LEXEME_INPUT):
-        parser.error("input retokenization requires weights-only resume and evidence lexemes")
-    if args.resume:
-        parent_input_mode = parent.get("input_tokenization", BYTE_INPUT)
-        if parent_input_mode != input_mode and not args.retokenize_input:
-            raise ValueError("input format changed without explicit retokenization")
-        if args.retokenize_input and parent_input_mode != BYTE_INPUT:
-            raise ValueError("input retokenization requires a byte-input parent")
-        if parent_input_mode != BYTE_INPUT and parent.get("input_codec") != input_codec_manifest(
-            parent_input_mode
-        ):
-            raise ValueError("parent input codec does not match this implementation")
+    validate_input_transition(
+        parent if args.resume or args.grow_from else None,
+        input_mode,
+        retokenize=args.retokenize_input,
+        weights_only=args.resume_weights_only,
+    )
 
     token_weights, token_weighting_report = training_token_weights(
         examples, split_indices["train"], training

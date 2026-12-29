@@ -7,6 +7,7 @@ from yaradec.training.input_tokens import (
     decode_evidence,
     encode_evidence,
     input_codec_manifest,
+    validate_input_transition,
 )
 from yaradec.training.target_tokens import LEXEME_BYTES
 
@@ -44,3 +45,26 @@ def test_unknown_evidence_tokens_and_non_ascii_are_rejected() -> None:
         decode_evidence(bytes([missing]), LEXEME_INPUT)
     with pytest.raises(ValueError, match="unsupported input"):
         encode_evidence(b"OP_UINT8", "unknown")
+
+
+def test_input_transition_requires_explicit_weights_only_migration() -> None:
+    parent = {"input_tokenization": BYTE_INPUT}
+    validate_input_transition(parent, BYTE_INPUT, retokenize=False, weights_only=False)
+    with pytest.raises(ValueError, match="explicit retokenization"):
+        validate_input_transition(parent, LEXEME_INPUT, retokenize=False, weights_only=True)
+    with pytest.raises(ValueError, match="weights-only"):
+        validate_input_transition(parent, LEXEME_INPUT, retokenize=True, weights_only=False)
+    validate_input_transition(parent, LEXEME_INPUT, retokenize=True, weights_only=True)
+    with pytest.raises(ValueError, match="weights-only"):
+        validate_input_transition(None, LEXEME_INPUT, retokenize=True, weights_only=True)
+
+
+def test_resumed_evidence_codec_must_match_its_recorded_table() -> None:
+    parent = {"input_tokenization": LEXEME_INPUT, "input_codec": input_codec_manifest(LEXEME_INPUT)}
+    validate_input_transition(parent, LEXEME_INPUT, retokenize=False, weights_only=False)
+    with pytest.raises(ValueError, match="byte-input parent"):
+        validate_input_transition(parent, LEXEME_INPUT, retokenize=True, weights_only=True)
+    with pytest.raises(ValueError, match="does not match"):
+        validate_input_transition(
+            {**parent, "input_codec": {}}, LEXEME_INPUT, retokenize=False, weights_only=False
+        )
