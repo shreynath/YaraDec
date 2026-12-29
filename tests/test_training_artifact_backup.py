@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
+import subprocess
 import sys
 import tarfile
 from pathlib import Path
@@ -24,7 +26,9 @@ def test_prune_requires_remote_digest(
     payload = b"archive bytes"
     digest = hashlib.sha256(payload).hexdigest()
     monkeypatch.setattr(backup, "ROOT", tmp_path)
-    monkeypatch.setattr(backup, "_run", lambda *args: Path(args[3]).write_bytes(payload))
+    monkeypatch.setattr(
+        backup, "_create_archive", lambda source, archive: archive.write_bytes(payload)
+    )
     monkeypatch.setattr(backup, "_upload", lambda *args: None)
     monkeypatch.setattr(
         backup,
@@ -112,3 +116,28 @@ def test_exact_source_filter_does_not_prune_similarly_named_runs(
     assert backup.main() == 0
     assert archived == [checkpoint, chosen]
     assert sibling.is_dir()
+
+
+@pytest.mark.skipif(not shutil.which("zstd"), reason="zstd is required for archive recovery")
+def test_long_window_archive_round_trips_regular_files(tmp_path: Path) -> None:
+    source = tmp_path / "run"
+    source.mkdir()
+    payload = bytes(range(256)) * 100
+    (source / "weights").write_bytes(payload)
+    archive = tmp_path / "run.tar.zst"
+    backup._create_archive(source, archive)
+    with subprocess.Popen(
+        ["zstd", "-M512MB", "-dc", str(archive)], stdout=subprocess.PIPE
+    ) as process:
+        assert process.stdout is not None
+        with tarfile.open(fileobj=process.stdout, mode="r|") as tar:
+            for member in tar:
+                validate_member(member, "run")
+                if member.name == "run/weights":
+                    stream = tar.extractfile(member)
+                    assert stream is not None and stream.read() == payload
+                    break
+            else:
+                pytest.fail("weights were missing from the archive")
+        process.stdout.close()
+        assert process.wait() == 0

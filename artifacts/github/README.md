@@ -109,3 +109,9 @@ review before retrying under a new output name. Failed backup or push stops the
 cycle. Corpora remain available for reuse until separately archived and pruned.
 
 This is a finite runner, not a continuously scheduled training service.
+
+New archives use a 512-MiB compression window so identical best-weight snapshots
+can compress together while remaining separate, ordinary files in the archive.
+The restore helper explicitly allows that bounded decompression window. Archives
+remain self-contained; they do not require another checkpoint as a compression
+dictionary. Use the current restore helper for these archives.

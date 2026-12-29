@@ -81,7 +81,9 @@ def main() -> int:
             extracted = work / "extracted"
             extracted.mkdir()
             files = 0
-            with subprocess.Popen(["zstd", "-dc", str(archive)], stdout=subprocess.PIPE) as process:
+            with subprocess.Popen(
+                ["zstd", "-M512MB", "-dc", str(archive)], stdout=subprocess.PIPE
+            ) as process:
                 assert process.stdout is not None
                 try:
                     with tarfile.open(fileobj=process.stdout, mode="r|") as tar:

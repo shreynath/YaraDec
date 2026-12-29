@@ -40,6 +40,28 @@ def _asset_name(kind: str, *parts: str) -> str:
     return "--".join((kind, *safe)) + ".tar.zst"
 
 
+def _create_archive(source: Path, archive: Path) -> None:
+    # A 512-MiB window can compress repeated best-weight snapshots together.
+    # Keep ordinary tar files, not links or external-reference delta archives.
+    with subprocess.Popen(
+        ["tar", "-cf", "-", "-C", str(source.parent), source.name],
+        stdout=subprocess.PIPE,
+    ) as process:
+        assert process.stdout is not None
+        try:
+            with archive.open("wb") as stream:
+                subprocess.run(
+                    ["zstd", "-q", "--long=29", "-T2", "-c"],
+                    stdin=process.stdout,
+                    stdout=stream,
+                    check=True,
+                )
+        finally:
+            process.stdout.close()
+        if process.wait() != 0:
+            raise RuntimeError(f"tar failed while archiving {source}")
+
+
 def _remote_asset(repo: str, tag: str, name: str) -> dict[str, Any]:
     result = _run(
         "gh",
@@ -114,20 +136,10 @@ def _archive_upload_verify(
     archive = staging / asset_name
     if archive.exists():
         archive.unlink()
-    _run(
-        "tar",
-        "--zstd",
-        "-cf",
-        str(archive),
-        "-C",
-        str(source.parent),
-        source.name,
-    )
+    _create_archive(source, archive)
     size = archive.stat().st_size
     if size > MAX_ASSET_BYTES:
-        raise RuntimeError(
-            f"archive exceeds GitHub's per-asset limit ({size} bytes): {source}"
-        )
+        raise RuntimeError(f"archive exceeds GitHub's per-asset limit ({size} bytes): {source}")
     digest = _sha256(archive)
     _upload(repo, tag, archive)
     remote = _remote_asset(repo, tag, asset_name)
@@ -148,6 +160,7 @@ def _archive_upload_verify(
             "remote_digest": remote_digest,
             "sha256": digest,
             "source": str(source.relative_to(ROOT)),
+            "compression_window_log": 29,
         },
     )
     archive.unlink()
@@ -203,9 +216,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", required=True)
     parser.add_argument("--release-tag", required=True)
-    parser.add_argument(
-        "--scope", choices=("corpora", "models", "all"), default="all"
-    )
+    parser.add_argument("--scope", choices=("corpora", "models", "all"), default="all")
     parser.add_argument("--prune", action="store_true")
     parser.add_argument("--match", help="archive only units whose source contains this text")
     parser.add_argument(
