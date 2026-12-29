@@ -112,6 +112,15 @@ cycle. Corpora remain available for reuse until separately archived and pruned.
 
 This is a finite runner, not a continuously scheduled training service.
 
+For checkpoint selection using actual bounded-beam recovery, pass
+`--selection-regression-spec PATH --minimum-regression-validation COUNT`.
+Every candidate is evaluated on structural validation and the specified older
+validation set. Candidates meeting the older-validation target are ranked by
+structural recovery; otherwise older-validation recovery takes priority. Test
+splits are excluded from selection. The chosen checkpoint receives the complete
+audits afterward. The runner retains every selection report and case journal
+in both the archived run and the checked-in review directory.
+
 New archives use a 512-MiB compression window so identical best-weight snapshots
 can compress together while remaining separate, ordinary files in the archive.
 The restore helper explicitly allows that bounded decompression window. Archives

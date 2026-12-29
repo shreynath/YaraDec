@@ -1,0 +1,28 @@
+{
+  "examples": 5177,
+  "splits": {
+    "train": 4985,
+    "valid": 96,
+    "test": 96
+  },
+  "training_draws_per_epoch": 8930,
+  "boosted_training_identifiers": [
+    "Scratch_002215"
+  ],
+  "token_weighting": {
+    "strategy": "inverse_sqrt",
+    "maximum_configured": 4.0,
+    "minimum_observed": 0.38668946872760224,
+    "maximum_observed": 1.546757874910409,
+    "observed_tokens": 62,
+    "category_multipliers": {
+      "read_function": 3,
+      "comparison": 3,
+      "arithmetic": 2,
+      "operand_slot": 2
+    }
+  },
+  "config_sha256": "2683fbf92189ded7c6a51b979f3c4fc7097ee020a7dab8182cab099b21620afa",
+  "corpus_reused": true,
+  "new_corpus_generated": false
+}

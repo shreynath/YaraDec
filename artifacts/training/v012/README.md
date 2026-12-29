@@ -1,5 +1,13 @@
 # Semantic-choice training v0.12
 
+Completed result: selected epoch 21 recovered 22/96 structural validation,
+19/96 structural test (41/192 combined), 15/24 inspected composition probes,
+and 614/615 plus 615/615 regression cases (1,229/1,230). Compared with v0.11,
+these improve from 29/192, 6/24, and 1,195/1,230 respectively. One filesize
+interval regression and substantial composition failures remain. All five
+checkpoints and the run-root archive were verified on GitHub and pruned locally.
+Full reports are in `../YaraDec-Condition-67M-v0.12/`.
+
 This continues v0.11 epoch 17, selected by structural validation, with its
 weights and optimizer state. The output codec, input evidence, data partitions,
 and 66,549,760-parameter architecture remain unchanged. No pretrained material

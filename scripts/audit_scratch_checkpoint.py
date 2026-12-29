@@ -81,6 +81,7 @@ def main() -> int:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--beam-width", type=int, choices=range(1, 9), default=8)
+    parser.add_argument("--validation-only", action="store_true")
     parser.add_argument(
         "--corpus", type=Path, help="independent challenge corpus; cannot qualify export"
     )
@@ -91,6 +92,8 @@ def main() -> int:
         "--identifiers", nargs="+", help="development probe only; cannot qualify export"
     )
     args = parser.parse_args()
+    if args.validation_only and (args.corpus or args.identifiers):
+        parser.error("--validation-only cannot be combined with corpus or identifier probes")
 
     config = json.loads(args.config.read_text())
     weights = args.checkpoint / "model.safetensors"
@@ -118,6 +121,10 @@ def main() -> int:
         compiled_root = args.corpus / "compiled"
     rows = [json.loads(line) for line in dataset.read_text().splitlines() if line]
     splits = {"test": rows} if args.corpus else _split_rows(rows, split_strategy)
+    if args.validation_only:
+        if not splits.get("validation"):
+            raise ValueError("validation-only evaluation requires nonempty validation rows")
+        splits = {"validation": splits["validation"]}
     if args.identifiers:
         available = {str(row["identifier"]) for values in splits.values() for row in values}
         if set(args.identifiers) - available:
@@ -141,6 +148,7 @@ def main() -> int:
         "beam_width": args.beam_width,
         "expected_counts": {name: len(values) for name, values in splits.items()},
         "partial_probe": bool(args.identifiers),
+        "validation_only": args.validation_only,
         "evaluation_spec_sha256": None
         if not args.evaluation_spec
         else _sha256(args.evaluation_spec),
@@ -242,7 +250,7 @@ def main() -> int:
 
     report = {
         "schema": "yaradec.scratch-checkpoint-probe/v1"
-        if args.identifiers or args.corpus or args.evaluation_spec
+        if args.identifiers or args.corpus or args.evaluation_spec or args.validation_only
         else "yaradec.scratch-checkpoint-audit/v1",
         "complete": True,
         "name": config["name"],
@@ -251,6 +259,7 @@ def main() -> int:
         "parameters": parameters,
         "beam_width": args.beam_width,
         "source_exposed_to_inference": False,
+        "validation_only": args.validation_only,
         "config_sha256": _sha256(args.config),
         "weights_sha256": _sha256(weights),
         "dataset_sha256": _sha256(dataset),

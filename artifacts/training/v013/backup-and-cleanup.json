@@ -1,0 +1,55 @@
+{
+  "verified_at": "2026-12-29T20:37:54.195863+00:00",
+  "releases": [
+    {
+      "tag": "local-training-v011-2026-12-29",
+      "assets": 4,
+      "compressed_bytes": 2698640272
+    },
+    {
+      "tag": "local-training-v012-2026-12-29",
+      "assets": 6,
+      "compressed_bytes": 3926253400
+    }
+  ],
+  "removed_restored_parent": "build/models/YaraDec-Condition-67M-v0.11",
+  "removed_bytes": 798699834,
+  "files": [
+    {
+      "path": "checkpoints/epoch-0017/._model.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0017/._optimizer.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0017/._state.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0017/model.safetensors",
+      "bytes": 266228514,
+      "sha256": "e4f811a8a1d54cc47d5510a56009118cb3de991210cf7ecdc8022f5413c75f43"
+    },
+    {
+      "path": "checkpoints/epoch-0017/optimizer.safetensors",
+      "bytes": 532458460,
+      "sha256": "ab42c8c69c0af481d94374bdf034e58e036c5a5c5144e86f5d186f4a298151b1"
+    },
+    {
+      "path": "checkpoints/epoch-0017/state.json",
+      "bytes": 2926,
+      "sha256": "b98b2c7716cc3710a05288c1cdb1da0cd40c4cedb5d214d0cd58cbc4538ac159"
+    },
+    {
+      "path": "run.json",
+      "bytes": 9445,
+      "sha256": "f4f8ec6ec58c2b3e568844ae85ec9286be63fca4441198deb5b021fcc8d6f251"
+    }
+  ],
+  "basis": "Read-only restored parent no longer needed; child provenance hashes match and original GitHub archive size/digest remains verified."
+}

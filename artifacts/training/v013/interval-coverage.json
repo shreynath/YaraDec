@@ -1,0 +1,10 @@
+{
+  "training_identifier": "Scratch_002215",
+  "training_condition": "filesize >= 1 and filesize < 129",
+  "training_input_sha256": "a16de52ed711cc2cd5846dde99e1b54feb75eccfbab6dafb0c39a06055d0ad92",
+  "failed_regression_input_sha256": "a16de52ed711cc2cd5846dde99e1b54feb75eccfbab6dafb0c39a06055d0ad92",
+  "same_model_input": true,
+  "previous_training_repeats": 3,
+  "planned_training_repeats": 32,
+  "held_out_row_added_to_training": false
+}

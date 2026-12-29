@@ -89,6 +89,59 @@ def acquire_cycle_lock(lock: TextIO, *, timeout_seconds: float = 0) -> None:
             time.sleep(min(30, remaining))
 
 
+def select_verified_candidate(candidates: list[dict], regression_floor: int) -> dict:
+    if not candidates:
+        raise ValueError("no verified validation candidates")
+    eligible = [c for c in candidates if c["regression_accepted"] >= regression_floor]
+    if eligible:
+        return max(
+            eligible,
+            key=lambda c: (
+                c["structural_accepted"],
+                c["regression_accepted"],
+                -c["validation_loss"],
+                c["epoch"],
+            ),
+        )
+    return max(
+        candidates,
+        key=lambda c: (
+            c["regression_accepted"],
+            c["structural_accepted"],
+            -c["validation_loss"],
+            c["epoch"],
+        ),
+    )
+
+
+def verified_validation_count(
+    report: dict,
+    config_path: Path,
+    weights: Path,
+    dataset: Path,
+    spec: Path | None,
+) -> int:
+    metrics = report.get("validation", {})
+    if not (
+        report.get("complete") is True
+        and report.get("source_exposed_to_inference") is False
+        and report.get("validation_only") is True
+        and report.get("beam_width") == 8
+        and report.get("schema") == "yaradec.scratch-checkpoint-probe/v1"
+        and "test" not in report
+        and report.get("config_sha256") == sha256(config_path)
+        and report.get("weights_sha256") == sha256(weights)
+        and report.get("dataset_sha256") == sha256(dataset)
+        and report.get("evaluation_spec_sha256") == (sha256(spec) if spec else None)
+        and type(metrics.get("total")) is int
+        and metrics["total"] > 0
+        and type(metrics.get("accepted")) is int
+        and 0 <= metrics["accepted"] <= metrics["total"]
+    ):
+        raise ValueError("invalid or mismatched validation selection report")
+    return metrics["accepted"]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -101,6 +154,8 @@ def main() -> int:
     parser.add_argument("--repo", default="shreynath/YaraDec")
     parser.add_argument("--challenge-corpus", type=Path)
     parser.add_argument("--evaluation-spec", type=Path, action="append", default=[])
+    parser.add_argument("--selection-regression-spec", type=Path)
+    parser.add_argument("--minimum-regression-validation", type=int, default=0)
     parser.add_argument("--minimum-free-gib", type=float, default=12)
     parser.add_argument(
         "--publish-reports", action="store_true", help="commit and push review records"
@@ -117,6 +172,8 @@ def main() -> int:
         parser.error("waiting for other uploads is only supported with --completed-run")
     if args.minimum_free_gib < 8:
         parser.error("reserve at least 8 GiB of free disk space")
+    if args.minimum_regression_validation and not args.selection_regression_spec:
+        parser.error("a regression validation floor requires --selection-regression-spec")
     (ROOT / "build").mkdir(exist_ok=True)
     with (ROOT / "build/.scratch-training-cycle.lock").open("w") as lock:
         # A completed trainer can finish while a different run is uploading.
@@ -167,6 +224,85 @@ def main() -> int:
                 e["epoch"],
             ),
         )
+        selection_files: list[Path] = []
+        if args.selection_regression_spec:
+            spec_path = args.selection_regression_spec.resolve()
+            spec = json.loads(spec_path.read_text())
+            if spec.get("schema") != "yaradec.scratch-evaluation/v1":
+                raise ValueError("unsupported selection regression specification")
+            candidates = []
+            for event in epochs_with_metrics:
+                epoch = event["epoch"]
+                candidate = output / "checkpoints" / f"epoch-{epoch:04d}"
+                counts = {}
+                for name, extra, dataset, evaluation_spec in [
+                    ("structural", [], ROOT / config["dataset"], None),
+                    (
+                        "regression",
+                        ["--evaluation-spec", str(spec_path)],
+                        ROOT / spec["dataset"],
+                        spec_path,
+                    ),
+                ]:
+                    path = output / f"epoch-{epoch:04d}-{name}-selection.json"
+                    if not path.exists():
+                        run(
+                            [
+                                sys.executable,
+                                "scripts/audit_scratch_checkpoint.py",
+                                "--config",
+                                str(config_path),
+                                "--checkpoint",
+                                str(candidate),
+                                "--output",
+                                str(path),
+                                "--validation-only",
+                                *extra,
+                            ],
+                            allowed=(0, 2),
+                        )
+                    report = json.loads(path.read_text())
+                    counts[name] = verified_validation_count(
+                        report,
+                        config_path,
+                        candidate / "model.safetensors",
+                        dataset,
+                        evaluation_spec,
+                    )
+                    if name == "regression" and not (
+                        0 <= args.minimum_regression_validation <= report["validation"]["total"]
+                    ):
+                        raise ValueError("regression floor exceeds validation size")
+                    selection_files.extend([path, path.with_suffix(".events.jsonl")])
+                candidates.append(
+                    {
+                        "epoch": epoch,
+                        "structural_accepted": counts["structural"],
+                        "regression_accepted": counts["regression"],
+                        "validation_loss": event["validation_loss"],
+                    }
+                )
+            winner = select_verified_candidate(candidates, args.minimum_regression_validation)
+            chosen = next(
+                event for event in epochs_with_metrics if event["epoch"] == winner["epoch"]
+            )
+            selection_path = output / "checkpoint-selection.json"
+            selection_path.write_text(
+                json.dumps(
+                    {
+                        "schema": "yaradec.verified-validation-selection/v1",
+                        "test_used_for_selection": False,
+                        "minimum_regression_validation": args.minimum_regression_validation,
+                        "regression_floor_met": winner["regression_accepted"]
+                        >= args.minimum_regression_validation,
+                        "selected_epoch": winner["epoch"],
+                        "candidates": candidates,
+                    },
+                    indent=2,
+                )
+                + "\n"
+            )
+            selection_files.append(selection_path)
         checkpoint = output / "checkpoints" / f"epoch-{chosen['epoch']:04d}"
         weights = checkpoint / "model.safetensors"
         if not weights.is_file():
@@ -212,6 +348,7 @@ def main() -> int:
             output / "training.jsonl",
             *[p for p, _ in audits],
             *[p.with_suffix(".events.jsonl") for p, _ in audits],
+            *selection_files,
         ]:
             shutil.copy2(path, review / path.name)
         run(
