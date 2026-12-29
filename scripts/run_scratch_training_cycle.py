@@ -81,6 +81,7 @@ def main() -> int:
     parser.add_argument("--release-tag", required=True, help="an existing research backup release")
     parser.add_argument("--repo", default="shreynath/YaraDec")
     parser.add_argument("--challenge-corpus", type=Path)
+    parser.add_argument("--evaluation-spec", type=Path, action="append", default=[])
     parser.add_argument("--minimum-free-gib", type=float, default=12)
     parser.add_argument(
         "--publish-reports", action="store_true", help="commit and push review records"
@@ -160,6 +161,14 @@ def main() -> int:
             audits.append(
                 (output / "composition-probe.json", ["--corpus", str(args.challenge_corpus)])
             )
+        for spec_path in args.evaluation_spec:
+            spec = json.loads(spec_path.read_text())
+            name = str(spec.get("name", ""))
+            if re.fullmatch(r"[a-zA-Z0-9_-]+", name) is None:
+                raise ValueError("evaluation name must be a safe filename component")
+            audits.append((output / f"{name}-audit.json", ["--evaluation-spec", str(spec_path)]))
+        if len({path for path, _ in audits}) != len(audits):
+            raise ValueError("evaluation output names must be unique")
         for path, extra in audits:
             if not path.exists():
                 run([*audit_command, "--output", str(path), *extra], allowed=(0, 2))
@@ -170,6 +179,9 @@ def main() -> int:
                 and report.get("weights_sha256") == sha256(weights)
             ):
                 raise ValueError(f"audit is incomplete or mismatched: {path}")
+            if extra and extra[0] == "--evaluation-spec":
+                if report.get("evaluation_spec_sha256") != sha256(Path(extra[1])):
+                    raise ValueError(f"evaluation specification changed: {path}")
         review = ROOT / "artifacts/training" / output.name
         review.mkdir(parents=True, exist_ok=True)
         for path in [

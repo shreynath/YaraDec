@@ -1,0 +1,146 @@
+{
+  "schema": "yaradec.composition-curriculum/v1",
+  "seed": 91027,
+  "selected": {
+    "train": 1536,
+    "valid": 96,
+    "test": 96
+  },
+  "replay_base_rows": 2870,
+  "canonical_structures": {
+    "train": 379,
+    "valid": 37,
+    "test": 38
+  },
+  "evidence_shapes": {
+    "train": 1085,
+    "valid": 96,
+    "test": 96
+  },
+  "cross_split_structural_overlap": 0,
+  "cross_split_evidence_overlap": 0,
+  "excluded_development_conditions": 24,
+  "rejections": {
+    "duplicate_or_excluded_condition": 42
+  },
+  "training_authorized": true,
+  "pretrained_material": false,
+  "evaluation_scope": "new operator/type compositions; not an external-user corpus",
+  "quality": {
+    "records": 1728,
+    "recovery_complete": 1728,
+    "recovery_rate": 1.0,
+    "behaviorally_agreed": 1728,
+    "behavioral_agreement_rate": 1.0,
+    "splits": {
+      "test": 96,
+      "train": 1536,
+      "valid": 96
+    },
+    "structures_by_split": {
+      "test": [
+        "arithmetic_chain",
+        "mask_read_boolean",
+        "negated_boolean",
+        "nested_boolean",
+        "numeric_size_boolean",
+        "range_arithmetic",
+        "range_comparison",
+        "read_comparison",
+        "shift_read_boolean",
+        "size_arithmetic_boolean",
+        "string_range_boolean",
+        "two_reads_arithmetic"
+      ],
+      "train": [
+        "arithmetic_chain",
+        "mask_read_boolean",
+        "negated_boolean",
+        "nested_boolean",
+        "numeric_size_boolean",
+        "range_arithmetic",
+        "range_comparison",
+        "read_comparison",
+        "shift_read_boolean",
+        "size_arithmetic_boolean",
+        "string_numeric_boolean",
+        "string_range_boolean",
+        "two_reads_arithmetic"
+      ],
+      "valid": [
+        "arithmetic_chain",
+        "mask_read_boolean",
+        "negated_boolean",
+        "nested_boolean",
+        "numeric_size_boolean",
+        "range_arithmetic",
+        "range_comparison",
+        "read_comparison",
+        "shift_read_boolean",
+        "size_arithmetic_boolean",
+        "string_numeric_boolean",
+        "two_reads_arithmetic"
+      ]
+    },
+    "structure_leaks": [
+      {
+        "left": "test",
+        "right": "train",
+        "structures": [
+          "arithmetic_chain",
+          "mask_read_boolean",
+          "negated_boolean",
+          "nested_boolean",
+          "numeric_size_boolean",
+          "range_arithmetic",
+          "range_comparison",
+          "read_comparison",
+          "shift_read_boolean",
+          "size_arithmetic_boolean",
+          "string_range_boolean",
+          "two_reads_arithmetic"
+        ]
+      },
+      {
+        "left": "test",
+        "right": "valid",
+        "structures": [
+          "arithmetic_chain",
+          "mask_read_boolean",
+          "negated_boolean",
+          "nested_boolean",
+          "numeric_size_boolean",
+          "range_arithmetic",
+          "range_comparison",
+          "read_comparison",
+          "shift_read_boolean",
+          "size_arithmetic_boolean",
+          "two_reads_arithmetic"
+        ]
+      },
+      {
+        "left": "train",
+        "right": "valid",
+        "structures": [
+          "arithmetic_chain",
+          "mask_read_boolean",
+          "negated_boolean",
+          "nested_boolean",
+          "numeric_size_boolean",
+          "range_arithmetic",
+          "range_comparison",
+          "read_comparison",
+          "shift_read_boolean",
+          "size_arithmetic_boolean",
+          "string_numeric_boolean",
+          "two_reads_arithmetic"
+        ]
+      }
+    ],
+    "unique_source_hashes": 1728,
+    "unique_compiled_hashes": 1728,
+    "training_authorized": false,
+    "exact_duplicate_binaries": 0,
+    "compiler_version": "4.5.8"
+  }
+}

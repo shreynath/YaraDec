@@ -1,0 +1,11 @@
+{
+  "schema": "yaradec.frozen-curriculum/v1",
+  "corpus": "build/scratch-synthetic/composition-curriculum-v1",
+  "sha256": {
+    "dataset.jsonl": "ca3adc37a279748689d26a7140b962e95272c2d4ae4a5ef05752873c568a3ac6",
+    "generation.jsonl": "6e13284b7b727bada03f5f5af412c49beb203d87068aaef2789af81698e76953",
+    "replay-base.jsonl": "30283510bf39af14f964e640c29525087c3c6eea637054ba73f3a3a0013f9804",
+    "regression.jsonl": "c8f5fd4d5599c13168ecdf79f67ee9b243733b3f61eb2a2136173ed21297c81d",
+    "regression-spec.json": "d4e48c5cc8215063181b42529032214489b6c4c73a0e6b26708035211db2a454"
+  }
+}

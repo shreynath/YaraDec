@@ -1,0 +1,52 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-67M-v0.10",
+  "dataset": "build/scratch-synthetic/composition-curriculum-v1/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/composition-curriculum-v1/compiled",
+  "training_supplements": [
+    {
+      "dataset": "build/scratch-synthetic/composition-curriculum-v1/replay-base.jsonl",
+      "compiled_directory": "build/scratch-synthetic/seed-6904-count-4100/compiled"
+    },
+    {
+      "dataset": "build/scratch-synthetic/operand-coverage-v1/dataset.jsonl",
+      "compiled_directory": "build/scratch-synthetic/operand-coverage-v1/compiled"
+    }
+  ],
+  "output_directory": "build/models/YaraDec-Condition-67M-v0.10",
+  "seed": 91027,
+  "split_strategy": "original",
+  "model": {
+    "dimensions": 512, "heads": 8, "encoder_layers": 9, "decoder_layers": 9,
+    "mlp_dimensions": 2048, "dropout": 0.05,
+    "convolution_kernel": 1, "convolution_stride": 1, "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 15, "batch_size": 3, "learning_rate": 2e-6,
+    "weight_decay": 0.01, "gradient_clip": 1.0,
+    "token_weighting": "inverse_sqrt", "max_token_weight": 4.0,
+    "max_input_bytes": 2048, "max_target_bytes": 192,
+    "checkpoint_every_epochs": 1, "sample_every_epochs": 1,
+    "sample_count_per_split": 2, "generation_eval_every_epochs": 1,
+    "stop_when_generation_exact": false, "early_stopping_patience": 3,
+    "structure_repeats": {
+      "two_reads_arithmetic": 2, "numeric_size_boolean": 2,
+      "mask_read_boolean": 2, "shift_read_boolean": 2,
+      "arithmetic_chain": 2, "range_arithmetic": 2, "range_comparison": 2,
+      "negated_boolean": 2, "size_arithmetic_boolean": 2,
+      "read_comparison": 2, "string_numeric_boolean": 2,
+      "string_range_boolean": 2, "nested_boolean": 2
+    }
+  },
+  "provenance": {
+    "initialization": "continued from the project's random-initialized local lineage",
+    "pretrained_weights": false, "pretrained_tokenizer": false,
+    "resume": "weights and optimizer from 67M v0.9.3 epoch-0012",
+    "capacity": "66,549,760 parameters; composition curriculum before further capacity growth",
+    "coverage_change": "typed arithmetic, boolean, loop and string compositions plus existing training-only replay",
+    "evaluation_scope": "canonical structural keys and model-input evidence disjoint across primary train/valid/test; inspected development probe excluded from training",
+    "input": "resolved condition bytecode derived statically from serialized YARA arenas",
+    "target": "canonical YARA condition template with lossless operand slots",
+    "evidence_schema": "shared train-and-deploy v3", "network_required": false
+  }
+}

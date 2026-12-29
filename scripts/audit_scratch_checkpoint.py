@@ -84,6 +84,9 @@ def main() -> int:
         "--corpus", type=Path, help="independent challenge corpus; cannot qualify export"
     )
     parser.add_argument(
+        "--evaluation-spec", type=Path, help="separate replay or structural evaluation"
+    )
+    parser.add_argument(
         "--identifiers", nargs="+", help="development probe only; cannot qualify export"
     )
     args = parser.parse_args()
@@ -99,15 +102,21 @@ def main() -> int:
     parameters = int(run["parameters"])
     dataset = ROOT / str(config["dataset"])
     compiled_root = ROOT / str(config["compiled_directory"])
+    split_strategy = config.get("split_strategy", "original")
+    if args.corpus and args.evaluation_spec:
+        parser.error("--corpus and --evaluation-spec are mutually exclusive")
+    if args.evaluation_spec:
+        spec = json.loads(args.evaluation_spec.read_text())
+        if spec.get("schema") != "yaradec.scratch-evaluation/v1":
+            raise ValueError("unsupported evaluation specification")
+        dataset = ROOT / spec["dataset"]
+        compiled_root = ROOT / spec["compiled_directory"]
+        split_strategy = spec.get("split_strategy", "original")
     if args.corpus:
         dataset = args.corpus / "dataset.jsonl"
         compiled_root = args.corpus / "compiled"
     rows = [json.loads(line) for line in dataset.read_text().splitlines() if line]
-    splits = (
-        {"test": rows}
-        if args.corpus
-        else _split_rows(rows, config.get("split_strategy", "original"))
-    )
+    splits = {"test": rows} if args.corpus else _split_rows(rows, split_strategy)
     if args.identifiers:
         available = {str(row["identifier"]) for values in splits.values() for row in values}
         if set(args.identifiers) - available:
@@ -131,6 +140,9 @@ def main() -> int:
         "beam_width": args.beam_width,
         "expected_counts": {name: len(values) for name, values in splits.items()},
         "partial_probe": bool(args.identifiers),
+        "evaluation_spec_sha256": None
+        if not args.evaluation_spec
+        else _sha256(args.evaluation_spec),
     }
     journal.write_text(json.dumps(header) + "\n")
     report_splits: dict[str, Any] = {}
@@ -229,7 +241,7 @@ def main() -> int:
 
     report = {
         "schema": "yaradec.scratch-checkpoint-probe/v1"
-        if args.identifiers or args.corpus
+        if args.identifiers or args.corpus or args.evaluation_spec
         else "yaradec.scratch-checkpoint-audit/v1",
         "complete": True,
         "name": config["name"],
@@ -241,6 +253,9 @@ def main() -> int:
         "config_sha256": _sha256(args.config),
         "weights_sha256": _sha256(weights),
         "dataset_sha256": _sha256(dataset),
+        "evaluation_spec_sha256": None
+        if not args.evaluation_spec
+        else _sha256(args.evaluation_spec),
         "elapsed_seconds": time.monotonic() - began,
         "inference_and_verification_seconds": {
             "median": statistics.median(latencies) if latencies else None,
