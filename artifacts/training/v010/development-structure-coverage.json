@@ -1,0 +1,14 @@
+{
+  "two_reads_add": 2,
+  "numeric_and_size": 6,
+  "mask_or_read": 1,
+  "shift_and_read": 6,
+  "arithmetic_chain": 1,
+  "range_mask": 3,
+  "range_all": 4,
+  "read_negation": 5,
+  "filesize_modulo": 4,
+  "read_comparison": 7,
+  "string_numeric_mix": 6,
+  "string_range_mix": 9
+}

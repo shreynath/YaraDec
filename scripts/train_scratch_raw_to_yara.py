@@ -35,6 +35,7 @@ from yaradec.scratch_model import (  # noqa: E402
     resolved_instruction_evidence,
     substitute_slots,
 )
+from yaradec.training.resources import configure_mlx_limits, exclusive_mlx_job  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -727,4 +728,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    with exclusive_mlx_job(ROOT):
+        configure_mlx_limits(mx)
+        raise SystemExit(main())

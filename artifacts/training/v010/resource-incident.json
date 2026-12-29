@@ -1,0 +1,12 @@
+{
+  "schema": "yaradec.training-resource-incident/v1",
+  "training_run": "YaraDec-Condition-67M-v0.10",
+  "interrupted_job": "epoch-0013 development probe",
+  "reason": "overlapping MLX training and audit coincided with severe swap growth",
+  "swap_used_mib_before_stop": 70317.88,
+  "swap_used_mib_after_stop": 9644.94,
+  "free_disk_gib_after_stop": 92,
+  "action": "terminated only the interim audit; training resumed; partial journal retained",
+  "prevention": "shared exclusive MLX job lock; future jobs use a 6 GiB MLX memory guideline and 512 MiB free-cache limit; this is not an OS memory cap",
+  "deployment_qualified": false
+}

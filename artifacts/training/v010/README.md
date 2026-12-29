@@ -31,3 +31,11 @@ training. Generated source and compiled artifacts are backed up as a single
 reusable corpus. Completed checkpoints, optimizer states and reports are uploaded
 and hash-verified before local deletion. Failed evaluations are retained as
 research evidence and never cause automatic deployment promotion.
+
+An interim epoch-13 probe was interrupted after it overlapped training and system
+swap usage rose sharply. Stopping that probe restored free disk space and training
+continued. Its partial journal is not a completed evaluation. Future trainer and
+auditor invocations share an exclusive MLX process lock; they also configure a
+6-GiB MLX memory guideline and a 512-MiB free-cache limit. The memory guideline is
+not an OS-enforced cap. The cycle runner performs its audits sequentially after
+training exits. See `resource-incident.json` for the observed measurements.
