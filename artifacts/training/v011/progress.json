@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-12-29T17:07:38.748844+00:00",
+  "status": "training",
+  "run": "YaraDec-Condition-67M-v0.11",
+  "deployment_qualified": false,
+  "epochs_requested": 18,
+  "epochs_completed": [
+    {
+      "best": true,
+      "best_generation": true,
+      "elapsed_seconds": 301.5783121249988,
+      "epoch": 16,
+      "epoch_seconds": 301.5743802910001,
+      "event": "epoch",
+      "generation_validation": {
+        "by_structure": {
+          "arithmetic_chain": {
+            "exact": 0,
+            "total": 6
+          },
+          "mask_read_boolean": {
+            "exact": 0,
+            "total": 5
+          },
+          "negated_boolean": {
+            "exact": 0,
+            "total": 6
+          },
+          "nested_boolean": {
+            "exact": 1,
+            "total": 19
+          },
+          "numeric_size_boolean": {
+            "exact": 0,
+            "total": 10
+          },
+          "range_arithmetic": {
+            "exact": 0,
+            "total": 3
+          },
+          "range_comparison": {
+            "exact": 0,
+            "total": 10
+          },
+          "read_comparison": {
+            "exact": 0,
+            "total": 2
+          },
+          "shift_read_boolean": {
+            "exact": 0,
+            "total": 7
+          },
+          "size_arithmetic_boolean": {
+            "exact": 0,
+            "total": 3
+          },
+          "string_numeric_boolean": {
+            "exact": 0,
+            "total": 14
+          },
+          "two_reads_arithmetic": {
+            "exact": 0,
+            "total": 11
+          }
+        },
+        "exact": 1,
+        "total": 96
+      },
+      "gradient_norm_peak": 102.13745880126953,
+      "learning_rate": 1e-05,
+      "mlx_peak_memory_bytes": 2630360228,
+      "sample_exact": 0,
+      "sample_total": 4,
+      "samples": [
+        {
+          "generated": "uint16(6) ^ uint16(1) > 3",
+          "generated_template": "uint16(<N0>) ^ uint16(<N1>) > <N2>",
+          "identifier": "Curriculum_000000",
+          "split": "train",
+          "target": "uint8(6) ^ uint16(1) >= 3",
+          "target_template": "uint8(<N0>) ^ uint16(<N1>) >= <N2>"
+        },
+        {
+          "generated": "",
+          "generated_template": "uint16(<N0>) & <N1> == <N2> and uint16(<N3>) > <N4>",
+          "identifier": "Curriculum_000002",
+          "split": "train",
+          "target": "uint16(1) & 31 == 1 and uint8(3) > 127",
+          "target_template": "uint16(<N0>) & <N1> == <N0> and uint8(<N2>) > <N3>"
+        },
+        {
+          "generated": "uint16(6) >= 5 or filesize > 130",
+          "generated_template": "uint16(<N0>) >= <N1> or filesize > <N2>",
+          "identifier": "Curriculum_000001",
+          "split": "valid",
+          "target": "uint16(6) < 5 or filesize > 130",
+          "target_template": "uint16(<N0>) < <N1> or filesize > <N2>"
+        },
+        {
+          "generated": "uint8(4) != uint16(7)",
+          "generated_template": "uint8(<N0>) != uint16(<N1>)",
+          "identifier": "Curriculum_000009",
+          "split": "valid",
+          "target": "uint16(4) > uint8(7)",
+          "target_template": "uint16(<N0>) > uint8(<N1>)"
+        }
+      ],
+      "step": 20803,
+      "timestamp": 1798563901.8373141,
+      "train_loss": 0.5677263109492453,
+      "validation_loss": 0.44286641478538513,
+      "validation_perplexity": 1.5571643063193044
+    }
+  ],
+  "next_steps": "Finish epochs 17 and 18; wait for prior backup if needed; run three source-hidden audits; upload and verify completed run before local pruning."
+}

@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-29T17:07:08.311165+00:00",
+  "removed": "build/training-resume/v011",
+  "reason": "Training loaded the parent and saved epoch 16. Only temporary hard links are removed; identical original files remain in the completed v0.10 run awaiting verified backup.",
+  "original_retained": "build/models/YaraDec-Condition-67M-v0.10",
+  "parent_hashes": {
+    "path": "/Users/shreyaannath/Programming/YARA/build/training-resume/v011/checkpoints/epoch-0015",
+    "weights_sha256": "25d55dabd898938b1b7f31cc09a0628904c6dcd4599f31dde2b14a512d770324",
+    "state_sha256": "4d9c10bc1ea7a8065d11f91435afcff53a2ae7de4b9bdb9c0dfa6a68e5e0f35a",
+    "parent_run_sha256": "77bc00df327084628215bb0966371554ffea2f714243531e926a2f95112bcba9"
+  }
+}
