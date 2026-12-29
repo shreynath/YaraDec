@@ -1,0 +1,118 @@
+{
+  "recorded_at": "2026-12-29T23:09:56.607971+00:00",
+  "run": "YaraDec-Condition-67M-v0.13",
+  "status_at_recording": "training",
+  "deployment_qualified": false,
+  "config_sha256": "2683fbf92189ded7c6a51b979f3c4fc7097ee020a7dab8182cab099b21620afa",
+  "epochs_requested": 26,
+  "epochs_completed": [
+    {
+      "best": true,
+      "best_generation": true,
+      "elapsed_seconds": 415.79991429200163,
+      "epoch": 22,
+      "epoch_seconds": 415.7962842499983,
+      "event": "epoch",
+      "generation_validation": {
+        "by_structure": {
+          "arithmetic_chain": {
+            "exact": 0,
+            "total": 6
+          },
+          "mask_read_boolean": {
+            "exact": 0,
+            "total": 5
+          },
+          "negated_boolean": {
+            "exact": 0,
+            "total": 6
+          },
+          "nested_boolean": {
+            "exact": 0,
+            "total": 19
+          },
+          "numeric_size_boolean": {
+            "exact": 0,
+            "total": 10
+          },
+          "range_arithmetic": {
+            "exact": 0,
+            "total": 3
+          },
+          "range_comparison": {
+            "exact": 0,
+            "total": 10
+          },
+          "read_comparison": {
+            "exact": 0,
+            "total": 2
+          },
+          "shift_read_boolean": {
+            "exact": 0,
+            "total": 7
+          },
+          "size_arithmetic_boolean": {
+            "exact": 0,
+            "total": 3
+          },
+          "string_numeric_boolean": {
+            "exact": 0,
+            "total": 14
+          },
+          "two_reads_arithmetic": {
+            "exact": 1,
+            "total": 11
+          }
+        },
+        "exact": 1,
+        "total": 96
+      },
+      "gradient_norm_peak": 87.9948501586914,
+      "learning_rate": 1e-05,
+      "mlx_peak_memory_bytes": 2630370988,
+      "sample_exact": 0,
+      "sample_total": 4,
+      "samples": [
+        {
+          "generated": "uint16(6) ^ uint16(1) < 3",
+          "generated_template": "uint16(<N0>) ^ uint16(<N1>) < <N2>",
+          "identifier": "Curriculum_000000",
+          "split": "train",
+          "target": "uint8(6) ^ uint16(1) >= 3",
+          "target_template": "uint8(<N0>) ^ uint16(<N1>) >= <N2>"
+        },
+        {
+          "generated": "uint16(1) & 31 == 31 and uint8(3) < 127",
+          "generated_template": "uint16(<N0>) & <N1> == <N1> and uint8(<N2>) < <N3>",
+          "identifier": "Curriculum_000002",
+          "split": "train",
+          "target": "uint16(1) & 31 == 1 and uint8(3) > 127",
+          "target_template": "uint16(<N0>) & <N1> == <N0> and uint8(<N2>) > <N3>"
+        },
+        {
+          "generated": "uint16(6) >= 5 or filesize > 130",
+          "generated_template": "uint16(<N0>) >= <N1> or filesize > <N2>",
+          "identifier": "Curriculum_000001",
+          "split": "valid",
+          "target": "uint16(6) < 5 or filesize > 130",
+          "target_template": "uint16(<N0>) < <N1> or filesize > <N2>"
+        },
+        {
+          "generated": "uint8(4) < uint16(7)",
+          "generated_template": "uint8(<N0>) < uint16(<N1>)",
+          "identifier": "Curriculum_000009",
+          "split": "valid",
+          "target": "uint16(4) > uint8(7)",
+          "target_template": "uint16(<N0>) > uint8(<N1>)"
+        }
+      ],
+      "step": 36486,
+      "timestamp": 1798585730.365042,
+      "train_loss": 0.22830315616103317,
+      "validation_loss": 0.3191594206728041,
+      "validation_perplexity": 1.3759706655911224
+    }
+  ],
+  "verified_recovery_audits": "pending until training completes; greedy validation is not beam-verified recovery",
+  "remaining_pipeline": "validation-only candidate selection, full recovery audits, GitHub archive verification, local pruning"
+}
