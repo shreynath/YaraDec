@@ -1,0 +1,242 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.13",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.13/checkpoints/epoch-0026",
+  "checkpoint_epoch": 26,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": true,
+  "config_sha256": "2683fbf92189ded7c6a51b979f3c4fc7097ee020a7dab8182cab099b21620afa",
+  "weights_sha256": "37a03c6a9077d20317efb5f2e1f3e102d9a31dea04cd0e6724784f21d2fe53ed",
+  "dataset_sha256": "c8f5fd4d5599c13168ecdf79f67ee9b243733b3f61eb2a2136173ed21297c81d",
+  "evaluation_spec_sha256": "d4e48c5cc8215063181b42529032214489b6c4c73a0e6b26708035211db2a454",
+  "elapsed_seconds": 32.29859362499701,
+  "inference_and_verification_seconds": {
+    "median": 0.03594645900011528,
+    "max": 0.3700525000022026
+  },
+  "mlx_peak_memory_bytes": 933105708,
+  "validation": {
+    "total": 615,
+    "exact": 615,
+    "accepted": 615,
+    "accepted_candidate_ranks": {
+      "1": 585,
+      "2": 19,
+      "3": 3,
+      "4": 1,
+      "5": 2,
+      "6": 5
+    },
+    "by_structure": {
+      "all_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "any_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "big_endian_read": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_mask": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_xor": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "count_exact": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "division": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_eq": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_interval": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_lt": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_or_uint": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "int8_negative": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo_reuse": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_range_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "multiplication": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "nested_and_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "nested_loop_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "one_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_nested": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_with_filesize": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "shift_left": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "shift_right": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_at": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_count": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_in": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_length": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_offset": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_positions": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_set_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_three_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "subtraction": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "text_enumeration_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "two_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint16_arithmetic": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint32_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint8_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      }
+    },
+    "failures": []
+  }
+}

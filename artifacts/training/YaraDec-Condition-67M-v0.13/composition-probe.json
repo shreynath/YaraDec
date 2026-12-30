@@ -1,0 +1,145 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.13",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.13/checkpoints/epoch-0024",
+  "checkpoint_epoch": 24,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": false,
+  "config_sha256": "2683fbf92189ded7c6a51b979f3c4fc7097ee020a7dab8182cab099b21620afa",
+  "weights_sha256": "d663f97369a2382b6387becb8e52fb0ac50fc9bc84ee656f29a4f8738c207928",
+  "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 4.428652791997592,
+  "inference_and_verification_seconds": {
+    "median": 0.149113354002111,
+    "max": 0.4411227919990779
+  },
+  "mlx_peak_memory_bytes": 990763280,
+  "test": {
+    "total": 24,
+    "exact": 18,
+    "accepted": 18,
+    "accepted_candidate_ranks": {
+      "1": 9,
+      "2": 4,
+      "4": 1,
+      "6": 2,
+      "8": 2
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "filesize_modulo": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "mask_or_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "numeric_and_size": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "range_all": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_mask": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_negation": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "shift_and_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_numeric_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_range_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "two_reads_add": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Composition_0001",
+        "structure": "numeric_and_size",
+        "target": "uint16(2) < 13 and filesize > 18",
+        "generated": "uint8(2) >= 13 and filesize > 18",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0005",
+        "structure": "range_mask",
+        "target": "for any i in (0..2) : (uint8(i) & 7 == 1)",
+        "generated": "for all i in (1..0) : (uint8(i) & 2 != 7)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Composition_0008",
+        "structure": "filesize_modulo",
+        "target": "filesize % 7 == 1 and uint8(0) == 13",
+        "generated": "filesize % 7 == 1 and uint8(0) >= 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0013",
+        "structure": "numeric_and_size",
+        "target": "uint16(5) < 29 and filesize > 34",
+        "generated": "uint8(5) >= 29 and filesize > 34",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0017",
+        "structure": "range_mask",
+        "target": "for any i in (0..5) : (uint8(i) & 3 == 1)",
+        "generated": "for all i in (1..0) : (uint8(i) & 5 != 3)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Composition_0020",
+        "structure": "filesize_modulo",
+        "target": "filesize % 3 == 1 and uint8(0) == 29",
+        "generated": "filesize % 3 == 1 and uint8(0) >= 29",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  }
+}

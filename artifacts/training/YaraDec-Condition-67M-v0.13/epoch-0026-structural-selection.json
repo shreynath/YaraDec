@@ -1,0 +1,500 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.13",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.13/checkpoints/epoch-0026",
+  "checkpoint_epoch": 26,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": true,
+  "config_sha256": "2683fbf92189ded7c6a51b979f3c4fc7097ee020a7dab8182cab099b21620afa",
+  "weights_sha256": "37a03c6a9077d20317efb5f2e1f3e102d9a31dea04cd0e6724784f21d2fe53ed",
+  "dataset_sha256": "ca3adc37a279748689d26a7140b962e95272c2d4ae4a5ef05752873c568a3ac6",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 24.490487666000263,
+  "inference_and_verification_seconds": {
+    "median": 0.2503440420023253,
+    "max": 0.44204850000096485
+  },
+  "mlx_peak_memory_bytes": 990767244,
+  "validation": {
+    "total": 96,
+    "exact": 35,
+    "accepted": 35,
+    "accepted_candidate_ranks": {
+      "1": 0,
+      "2": 5,
+      "3": 2,
+      "4": 9,
+      "5": 6,
+      "6": 4,
+      "7": 3,
+      "8": 6
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 6,
+        "exact": 1,
+        "accepted": 1
+      },
+      "mask_read_boolean": {
+        "total": 5,
+        "exact": 1,
+        "accepted": 1
+      },
+      "negated_boolean": {
+        "total": 6,
+        "exact": 1,
+        "accepted": 1
+      },
+      "nested_boolean": {
+        "total": 19,
+        "exact": 3,
+        "accepted": 3
+      },
+      "numeric_size_boolean": {
+        "total": 10,
+        "exact": 9,
+        "accepted": 9
+      },
+      "range_arithmetic": {
+        "total": 3,
+        "exact": 1,
+        "accepted": 1
+      },
+      "range_comparison": {
+        "total": 10,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 1,
+        "accepted": 1
+      },
+      "shift_read_boolean": {
+        "total": 7,
+        "exact": 0,
+        "accepted": 0
+      },
+      "size_arithmetic_boolean": {
+        "total": 3,
+        "exact": 0,
+        "accepted": 0
+      },
+      "string_numeric_boolean": {
+        "total": 14,
+        "exact": 12,
+        "accepted": 12
+      },
+      "two_reads_arithmetic": {
+        "total": 11,
+        "exact": 4,
+        "accepted": 4
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Curriculum_000051",
+        "structure": "nested_boolean",
+        "target": "(uint16(1) >= 13 or uint8(6) == 1) and filesize < 118",
+        "generated": "(uint8(1) > 13 or uint8(13) == 6) and filesize < 118",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000060",
+        "structure": "size_arithmetic_boolean",
+        "target": "filesize % 2 == 1 and uint16(1) == 61",
+        "generated": "filesize % 2 == 1 and uint8(1) > 61",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000068",
+        "structure": "shift_read_boolean",
+        "target": "uint8(3) >> 2 <= 3 or uint16(7) == 127",
+        "generated": "uint16(3) >> 3 <= 2 or uint8(7) == 127",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000071",
+        "structure": "range_comparison",
+        "target": "for any i in (0..5) : (uint16(i) >= 13)",
+        "generated": "for any i in (0..5) : (uint16(i) > 13)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000072",
+        "structure": "negated_boolean",
+        "target": "not (uint16(0) == 7 and uint8(1) == 7)",
+        "generated": "not (uint16(0) > 7 and uint8(7) == 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000112",
+        "structure": "size_arithmetic_boolean",
+        "target": "filesize % 3 == 1 and uint16(4) == 7",
+        "generated": "filesize % 3 == 1 and uint16(4) > 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000123",
+        "structure": "range_comparison",
+        "target": "for any i in (0..2) : (uint16(i) >= 1)",
+        "generated": "for any i in (0..2) : (uint8(i) <= 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000181",
+        "structure": "nested_boolean",
+        "target": "(uint8(7) == 61 or uint16(6) == 7) and filesize < 472",
+        "generated": "(uint16(7) != 61 or uint8(6) == 7) and filesize < 472",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000213",
+        "structure": "range_arithmetic",
+        "target": "for all i in (0..2) : (uint8(i) & 3 <= 1)",
+        "generated": "for all i in (0..2) : (uint8(i) & 3 != 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000285",
+        "structure": "nested_boolean",
+        "target": "(uint8(0) == 61 or uint16(1) == 15) and filesize < 128",
+        "generated": "(uint16(0) != 61 or uint8(1) == 15) and filesize < 128",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000286",
+        "structure": "two_reads_arithmetic",
+        "target": "uint16(4) | uint8(1) != 1",
+        "generated": "uint8(4) | uint16(1) != 4",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000292",
+        "structure": "range_comparison",
+        "target": "for all i in (0..3) : (uint8(i) >= 3)",
+        "generated": "for all i in (0..3) : (uint8(i) > 3)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000312",
+        "structure": "two_reads_arithmetic",
+        "target": "uint8(1) + uint8(1) <= 127",
+        "generated": "uint8(1) > uint8(127)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000340",
+        "structure": "mask_read_boolean",
+        "target": "uint8(1) & 3 == 1 or uint16(5) > 29",
+        "generated": "uint16(1) & 3 == 5 or uint16(1) > 29",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000344",
+        "structure": "range_comparison",
+        "target": "for any i in (0..7) : (uint16(i) <= 7)",
+        "generated": "for any i in (0..7) : (uint8(i) <= 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000378",
+        "structure": "numeric_size_boolean",
+        "target": "uint8(7) == 7 or filesize > 170",
+        "generated": "uint8(7) == 7 and filesize > 170",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000407",
+        "structure": "arithmetic_chain",
+        "target": "(uint8(4) & 1) * 5 <= 305",
+        "generated": "(uint16(4) & 1) * 5 != 305",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000444",
+        "structure": "mask_read_boolean",
+        "target": "uint8(7) & 3 == 1 or uint16(7) > 2",
+        "generated": "uint16(7) & 3 == 1 or uint16(7) > 2",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000507",
+        "structure": "two_reads_arithmetic",
+        "target": "uint16(7) | uint16(2) == 3",
+        "generated": "uint16(7) | uint16(2) * 2 == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000634",
+        "structure": "string_numeric_boolean",
+        "target": "$a or (uint8(1) > 7 or #a > 7)",
+        "generated": "$a or (uint8(1) < 7 or #a > 7)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000640",
+        "structure": "shift_read_boolean",
+        "target": "uint16(3) >> 2 == 3 and uint8(5) == 2",
+        "generated": "not (uint8(3) > 2 and uint16(3) == 5)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000654",
+        "structure": "arithmetic_chain",
+        "target": "(uint16(1) + 3) * 4 >= 28",
+        "generated": "(uint16(1) + 3) * 4 > 28",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000657",
+        "structure": "negated_boolean",
+        "target": "not (uint16(5) == 13 and uint8(5) == 7)",
+        "generated": "not (uint16(5) > 13 and uint8(13) == 7)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000682",
+        "structure": "range_comparison",
+        "target": "for any i in (0..2) : (uint8(i) < 2)",
+        "generated": "for any i in (0..2) : (uint8(i) <= 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000688",
+        "structure": "nested_boolean",
+        "target": "(uint8(4) != 1 or uint8(2) == 1) and filesize < 215",
+        "generated": "(uint8(4) > 1 or uint8(1) == 2) and filesize < 215",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000689",
+        "structure": "two_reads_arithmetic",
+        "target": "uint16(1) | uint16(4) == 3",
+        "generated": "uint8(1) | uint16(4) != 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000692",
+        "structure": "shift_read_boolean",
+        "target": "uint16(5) >> 6 == 3 and uint8(3) == 5",
+        "generated": "not (uint8(5) > 6 and uint16(5) == 3)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000694",
+        "structure": "range_arithmetic",
+        "target": "for all i in (0..3) : (uint8(i) & 1 <= 1)",
+        "generated": "",
+        "accepted": false,
+        "error": "ScratchModelError: scratch model produced no valid bounded candidates"
+      },
+      {
+        "identifier": "Curriculum_000706",
+        "structure": "arithmetic_chain",
+        "target": "(uint16(7) + 7) * 4 <= 12",
+        "generated": "(uint16(7) + 4) * 7 > 12",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000744",
+        "structure": "shift_read_boolean",
+        "target": "uint8(4) >> 5 <= 1 or uint16(1) == 127",
+        "generated": "uint16(4) >> 5 >= 1 or uint16(5) == 127",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000760",
+        "structure": "range_comparison",
+        "target": "for any i in (0..4) : (uint16(i) <= 1)",
+        "generated": "for any i in (0..4) : (uint8(i) <= 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000787",
+        "structure": "negated_boolean",
+        "target": "not (uint16(6) <= 61 or uint16(6) == 31)",
+        "generated": "not (uint16(6) != 61 or uint16(6) == 31)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000809",
+        "structure": "shift_read_boolean",
+        "target": "uint16(5) >> 7 == 7 and uint8(6) == 3",
+        "generated": "uint16(5) >> 7 <= 6 and uint8(7) == 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000818",
+        "structure": "nested_boolean",
+        "target": "(uint8(2) != 13 or uint8(7) == 7) and filesize < 283",
+        "generated": "(uint8(2) < 13 or uint8(7) == 13) and filesize < 283",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000840",
+        "structure": "size_arithmetic_boolean",
+        "target": "filesize % 3 == 1 and uint16(3) == 61",
+        "generated": "filesize % 3 == 1 and uint8(1) > 61",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000891",
+        "structure": "negated_boolean",
+        "target": "not (uint16(2) == 13 and uint8(1) == 3)",
+        "generated": "not (uint16(2) < 13 and uint8(1) == 3)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000916",
+        "structure": "range_comparison",
+        "target": "for all i in (0..3) : (uint16(i) >= 127)",
+        "generated": "for all i in (0..3) : (uint8(i) > 127)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000946",
+        "structure": "string_numeric_boolean",
+        "target": "$a or (uint8(3) > 13 or #a > 3)",
+        "generated": "$a or (uint8(3) < 13 or #a > 13)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000949",
+        "structure": "two_reads_arithmetic",
+        "target": "uint16(2) - uint16(3) < 2",
+        "generated": "uint16(2) - uint16(2) <= 3",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000951",
+        "structure": "mask_read_boolean",
+        "target": "uint8(6) & 15 == 1 or uint16(4) > 1",
+        "generated": "uint16(6) & 15 == 1 or uint16(6) > 4",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000994",
+        "structure": "range_comparison",
+        "target": "for any i in (0..3) : (uint16(i) >= 3)",
+        "generated": "for any i in (0..3) : (uint8(i) <= 1)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001017",
+        "structure": "shift_read_boolean",
+        "target": "uint16(0) >> 1 != 1 and uint8(5) == 7",
+        "generated": "uint8(0) >> 1 == 5 and uint16(0) == 7",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001156",
+        "structure": "nested_boolean",
+        "target": "(uint8(6) == 29 or uint16(7) == 1) and filesize < 179",
+        "generated": "(uint16(6) != 29 or uint8(7) == 1) and filesize < 179",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001164",
+        "structure": "negated_boolean",
+        "target": "not (uint16(1) <= 7 or uint16(7) == 1)",
+        "generated": "not (uint16(1) < 1 or uint16(7) == 7)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001208",
+        "structure": "nested_boolean",
+        "target": "(uint8(7) == 7 or uint16(5) == 31) and filesize < 202",
+        "generated": "(uint8(7) > 5 or uint16(5) == 31) and filesize < 202",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001312",
+        "structure": "nested_boolean",
+        "target": "(uint8(1) == 29 or uint16(0) == 7) and filesize < 71",
+        "generated": "(uint16(1) != 29 or uint8(0) == 7) and filesize < 71",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001351",
+        "structure": "nested_boolean",
+        "target": "(uint16(6) != 5 or uint16(3) == 1) and filesize < 450",
+        "generated": "(uint16(6) != 5 or uint8(3) == 1) and filesize < 450",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001403",
+        "structure": "nested_boolean",
+        "target": "(uint8(0) != 5 or uint8(0) == 3) and filesize < 476",
+        "generated": "(uint8(0) < 5 or uint8(3) == 5) and filesize < 476",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001426",
+        "structure": "read_comparison",
+        "target": "uint16(1) > uint8(0)",
+        "generated": "uint16(1) >= uint8(0)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001433",
+        "structure": "shift_read_boolean",
+        "target": "uint16(1) >> 5 != 7 and uint8(5) == 5",
+        "generated": "not (uint16(1) > 5 and uint8(5) == 7)",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  }
+}
