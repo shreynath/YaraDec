@@ -1,0 +1,33 @@
+{
+  "schema": "yaradec.verified-validation-selection/v1",
+  "test_used_for_selection": false,
+  "minimum_regression_validation": 615,
+  "regression_floor_met": false,
+  "selected_epoch": 28,
+  "candidates": [
+    {
+      "epoch": 25,
+      "structural_accepted": 14,
+      "regression_accepted": 590,
+      "validation_loss": 0.36278828466311097
+    },
+    {
+      "epoch": 26,
+      "structural_accepted": 17,
+      "regression_accepted": 600,
+      "validation_loss": 0.38991723116487265
+    },
+    {
+      "epoch": 27,
+      "structural_accepted": 27,
+      "regression_accepted": 606,
+      "validation_loss": 0.329364538192749
+    },
+    {
+      "epoch": 28,
+      "structural_accepted": 33,
+      "regression_accepted": 612,
+      "validation_loss": 0.3381733065471053
+    }
+  ]
+}

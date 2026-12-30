@@ -1,0 +1,129 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.14",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.14/checkpoints/epoch-0028",
+  "checkpoint_epoch": 28,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": false,
+  "config_sha256": "0378424ea081862c33636739458d48f656ccd446ff74bf09392e0449c400c9e9",
+  "weights_sha256": "477c8fdf5e0976507a535b8194980595326da053aa652f9d6cfefebbe7e64a31",
+  "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 5.473330291999446,
+  "inference_and_verification_seconds": {
+    "median": 0.2104765004987712,
+    "max": 0.4233073750001495
+  },
+  "mlx_peak_memory_bytes": 934244384,
+  "test": {
+    "total": 24,
+    "exact": 20,
+    "accepted": 20,
+    "accepted_candidate_ranks": {
+      "1": 2,
+      "3": 2,
+      "4": 2,
+      "5": 6,
+      "6": 8
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "filesize_modulo": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "mask_or_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "numeric_and_size": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_all": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_mask": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_negation": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "shift_and_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_numeric_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_range_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "two_reads_add": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Composition_0000",
+        "structure": "two_reads_add",
+        "target": "uint8(2) + uint8(3) == 13",
+        "generated": "uint8(2) << 3 == 13",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0004",
+        "structure": "arithmetic_chain",
+        "target": "(uint8(2) + 7) * 2 == 26",
+        "generated": "(uint8(2) + 7) * 26 < 26",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0012",
+        "structure": "two_reads_add",
+        "target": "uint8(5) + uint8(6) == 29",
+        "generated": "uint8(5) << 6 == 29",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Composition_0016",
+        "structure": "arithmetic_chain",
+        "target": "(uint8(5) + 3) * 2 == 58",
+        "generated": "(uint8(5) + 3) * 2 < 58",
+        "accepted": false,
+        "error": null
+      }
+    ]
+  }
+}
