@@ -1,0 +1,97 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-67M-v0.15",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-67M-v0.15/checkpoints/epoch-0032",
+  "checkpoint_epoch": 32,
+  "parameters": 66549760,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": false,
+  "config_sha256": "67a76b4389e5eec91076ccfa5f280b08c1f691d9aac8e40a0d64f0b3fe0de28a",
+  "weights_sha256": "c64bc3316ec1f2c60680a10964c30b4137ac060ad457253cdd4dbee50cfcf2c7",
+  "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 4.40341554099723,
+  "inference_and_verification_seconds": {
+    "median": 0.16483304150096956,
+    "max": 0.42235041600361
+  },
+  "mlx_peak_memory_bytes": 934350880,
+  "test": {
+    "total": 24,
+    "exact": 24,
+    "accepted": 24,
+    "accepted_candidate_ranks": {
+      "1": 6,
+      "2": 4,
+      "3": 6,
+      "4": 1,
+      "5": 2,
+      "6": 5
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "filesize_modulo": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "mask_or_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "numeric_and_size": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_all": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_mask": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_negation": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "shift_and_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_numeric_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_range_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "two_reads_add": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      }
+    },
+    "failures": []
+  }
+}
