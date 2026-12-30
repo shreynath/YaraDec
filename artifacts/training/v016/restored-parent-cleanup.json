@@ -1,0 +1,49 @@
+{
+  "recorded_at": "2026-12-30T13:19:38.602023+00:00",
+  "removed_restored_parent": "build/models/YaraDec-Condition-67M-v0.15",
+  "removed_bytes": 266243491,
+  "reason": "Child growth provenance matches the restored files and completed training steps confirm weights are loaded; original GitHub assets remain size/digest verified. Parent can be restored if training needs restarting.",
+  "remote_assets": [
+    {
+      "archived_at": "2026-12-30T05:38:00.005990+00:00",
+      "asset": "model--YaraDec-Condition-67M-v0.15--checkpoint--epoch-0032.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/969630063",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v015-2026-12-30/model--YaraDec-Condition-67M-v0.15--checkpoint--epoch-0032.tar.zst",
+      "bytes": 735825249,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v015-2026-12-30",
+      "remote_digest": "sha256:518c3f03593e7561d218df5df4178a00e8d435aecb0a7c9dc285afe5e2706fda",
+      "sha256": "518c3f03593e7561d218df5df4178a00e8d435aecb0a7c9dc285afe5e2706fda",
+      "source": "build/models/YaraDec-Condition-67M-v0.15/checkpoints/epoch-0032"
+    },
+    {
+      "archived_at": "2026-12-30T05:41:15.821176+00:00",
+      "asset": "model--YaraDec-Condition-67M-v0.15--run-root.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/969667141",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v015-2026-12-30/model--YaraDec-Condition-67M-v0.15--run-root.tar.zst",
+      "bytes": 246488175,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v015-2026-12-30",
+      "remote_digest": "sha256:0664c8419d753e02aa899be8a814ccc15ece603a47d893eda0054836fb57595d",
+      "sha256": "0664c8419d753e02aa899be8a814ccc15ece603a47d893eda0054836fb57595d",
+      "source": "build/models/YaraDec-Condition-67M-v0.15"
+    }
+  ],
+  "files": [
+    {
+      "path": "run.json",
+      "bytes": 12016,
+      "sha256": "e693d4548c98b85c95301cb91c31bb7f2e7fc3946bc981f15ebd14d64511d950"
+    },
+    {
+      "path": "checkpoints/epoch-0032/model.safetensors",
+      "bytes": 266228514,
+      "sha256": "c64bc3316ec1f2c60680a10964c30b4137ac060ad457253cdd4dbee50cfcf2c7"
+    },
+    {
+      "path": "checkpoints/epoch-0032/state.json",
+      "bytes": 2961,
+      "sha256": "4a055cb02b99695670f26251cd8458ff541c31d8470a4a35b4c006db51dad038"
+    }
+  ]
+}
