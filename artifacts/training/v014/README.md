@@ -31,6 +31,21 @@ not preserve older cases and improve structural recovery, its selection must not
 be described as a promotion over the parent. Full structural, inspected-probe,
 and older-regression audits follow selection. No result auto-deploys the model.
 
+An additional case-preservation comparison keeps v0.13 as the trusted baseline.
+It compares every previously accepted identifier, not just aggregate scores,
+across structural, composition, and older-regression audits. A research promotion
+requires no previously verified case to be lost, all older regressions to pass,
+and at least one new composition/structural recovery. The comparison checks that
+the reports and complete journals describe the same checkpoint and unchanged
+benchmarks. It never replaces the baseline or qualifies deployment automatically.
+An unsuccessful candidate remains archived and can receive further experimental
+training while the trusted baseline stays intact.
+
+The comparison process waits for this run's completed review files, then writes
+`baseline-comparison.json` into the run's review directory. The normal post-backup
+commit includes it. Its two-hour wait is bounded; it does not launch model jobs,
+alter training, or install a recurring service.
+
 Only the parent's weights and state were retained from its verified checkpoint
 archive, plus the checked-in run metadata. The optimizer remains available in
 GitHub. The full compressed archive was downloaded for SHA-256 verification before
