@@ -31,6 +31,30 @@ def test_verified_selection_protects_regressions_and_prefers_actual_recovery() -
         cycle.select_verified_candidate([], 615)
 
 
+def test_selection_keeps_previously_recovered_validation_cases() -> None:
+    candidates = [
+        {
+            "epoch": 1,
+            "structural_accepted": 50,
+            "regression_accepted": 615,
+            "validation_loss": 0.2,
+            "lost_validation_count": 1,
+        },
+        {
+            "epoch": 2,
+            "structural_accepted": 38,
+            "regression_accepted": 615,
+            "validation_loss": 0.4,
+            "lost_validation_count": 0,
+        },
+    ]
+    assert cycle.select_verified_candidate(candidates, 615)["epoch"] == 2
+    # If none preserves the baseline, selection remains a research result and
+    # prefers fewer losses at the same regression score.
+    candidates[1]["lost_validation_count"] = 2
+    assert cycle.select_verified_candidate(candidates, 615)["epoch"] == 1
+
+
 def test_selection_rejects_test_results_and_mismatched_evidence(tmp_path: Path) -> None:
     config, weights, dataset = [tmp_path / name for name in ("config", "weights", "dataset")]
     for path in (config, weights, dataset):

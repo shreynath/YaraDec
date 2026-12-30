@@ -1,0 +1,57 @@
+{
+  "schema": "yaradec.continuation-preflight/v1",
+  "config_sha256": "67a76b4389e5eec91076ccfa5f280b08c1f691d9aac8e40a0d64f0b3fe0de28a",
+  "rows": 5177,
+  "training_rows": 4985,
+  "training_draws_per_epoch": 10140,
+  "changed_replay": {
+    "integer_modulo_reuse": {
+      "training_rows": 70,
+      "previous_repeats": 1,
+      "new_repeats": 6
+    },
+    "two_reads_arithmetic": {
+      "training_rows": 152,
+      "previous_repeats": 3,
+      "new_repeats": 5
+    },
+    "arithmetic_chain": {
+      "training_rows": 159,
+      "previous_repeats": 2,
+      "new_repeats": 4
+    },
+    "read_comparison": {
+      "training_rows": 108,
+      "previous_repeats": 2,
+      "new_repeats": 3
+    },
+    "string_numeric_boolean": {
+      "training_rows": 130,
+      "previous_repeats": 2,
+      "new_repeats": 3
+    }
+  },
+  "training_evidence_with_multiple_targets": 0,
+  "new_corpus": false,
+  "held_out_rows_added_to_training": false,
+  "trusted_baseline": "v0.13 epoch24",
+  "experimental_parent": "v0.14 epoch28",
+  "deployment_qualified": false,
+  "parent_checkpoint": "build/models/YaraDec-Condition-67M-v0.14/checkpoints/epoch-0028",
+  "parent_files": {
+    "model.safetensors": {
+      "bytes": 266228514,
+      "sha256": "477c8fdf5e0976507a535b8194980595326da053aa652f9d6cfefebbe7e64a31"
+    },
+    "optimizer.safetensors": {
+      "bytes": 532458460,
+      "sha256": "1772acde1fe382e42c7da1012f6603745c1eb1dd324acef3f03071eac3e40b09"
+    },
+    "state.json": {
+      "bytes": 2952,
+      "sha256": "379956b5e0ce087491ed040d1be7d0aaf64197fa3b39778b835047ef18813a22"
+    }
+  },
+  "minimum_free_bytes_for_start": 18475731370,
+  "observed_free_bytes": 109962055680
+}

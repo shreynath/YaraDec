@@ -86,6 +86,32 @@ def read_run(directory: Path) -> dict:
     return result
 
 
+def validation_preservation(baseline: dict, candidate: dict) -> dict:
+    """Check only validation identifiers, excluding inspected test outcomes from selection."""
+    if any(
+        baseline["report"].get(key) != candidate["report"].get(key)
+        for key in ("dataset_sha256", "evaluation_spec_sha256")
+    ):
+        raise ValueError("validation benchmark changed; preservation is not comparable")
+    old = {key: value for key, value in baseline["cases"].items() if key[0] == "validation"}
+    new = {key: value for key, value in candidate["cases"].items() if key[0] == "validation"}
+    if not old or old.keys() != new.keys():
+        raise ValueError("validation case coverage changed")
+    lost = [
+        {"split": key[0], "identifier": key[1], "structure": value["structure"]}
+        for key, value in sorted(old.items())
+        if value["accepted"] and not new[key]["accepted"]
+    ]
+    return {
+        "baseline_accepted": sum(value["accepted"] for value in old.values()),
+        "lost": lost,
+        "baseline_report_sha256": baseline["report_sha256"],
+        "baseline_journal_sha256": baseline["journal_sha256"],
+        "candidate_report_sha256": candidate["report_sha256"],
+        "candidate_journal_sha256": candidate["journal_sha256"],
+    }
+
+
 def compare_runs(baseline: dict, candidate: dict) -> dict:
     scopes = {}
     for scope in SCOPES:
@@ -153,8 +179,6 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--wait-up-to-seconds", type=float, default=0)
     args = parser.parse_args()
-    if args.output.exists():
-        raise FileExistsError("refusing to overwrite an existing comparison")
     baseline = read_run(args.baseline)
     deadline = time.monotonic() + args.wait_up_to_seconds
     while not review_ready(args.candidate):
@@ -175,7 +199,11 @@ def main() -> int:
         selected_epoch=selection["selected_epoch"],
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    if args.output.exists():
+        if json.loads(args.output.read_text()) != result:
+            raise FileExistsError("existing comparison does not match the verified audits")
+    else:
+        args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "scopes"}), flush=True)
     return 0
 

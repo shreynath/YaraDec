@@ -53,7 +53,10 @@ examples, 18/24 inspected composition probes, and 1,230/1,230 regression cases.
 It is not a deployment replacement for the deterministic decompiler. The
 [v0.14 experiment](artifacts/training/v014/README.md) targets remaining composition
 failures with lossless opcode/slot input tokens and verified validation-based
-checkpoint selection, while reusing the archived corpus.
+checkpoint selection, while reusing the archived corpus. Its completed results
+improved the probe to 20/24 but lost earlier successes and five regression cases,
+so v0.13 remains the trusted baseline. The [v0.15 continuation](artifacts/training/v015/README.md)
+targets these losses and adds individual-case preservation to validation selection.
 
 ## Historical project documentation
 

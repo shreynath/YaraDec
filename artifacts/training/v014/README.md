@@ -1,5 +1,16 @@
 # Aligned compiler-evidence inputs v0.14
 
+Completed recovery audits selected epoch 28: structural 33/96 validation and
+23/96 test (56/192), composition 20/24, and older regression 612/615 validation
+plus 613/615 test (1,225/1,230). No checkpoint met the 615-validation floor.
+The case comparison rejected research promotion: 22 structural, four composition,
+and five older-regression successes were lost relative to v0.13. The experiment
+gained 15 other structural cases and all six previously failing composition
+cases. All five old-suite failures are integer-modulo reuse; the four lost probe
+cases are two-read addition and arithmetic chains. v0.13 remains trusted.
+The complete reports are in `../YaraDec-Condition-67M-v0.14/`. Backup and verified
+local pruning are in progress; archive receipts are the authority for completion.
+
 This experiment continues the local random-initialized lineage from v0.13
 epoch 24. That parent recovered 63/192 structural development examples, 18/24
 inspected composition probes, and all 1,230 older regression cases. Remaining

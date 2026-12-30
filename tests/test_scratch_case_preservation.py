@@ -1,10 +1,18 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
-from scripts.compare_scratch_runs import SCOPES, compare_runs, read_audit, read_run
+from scripts import compare_scratch_runs
+from scripts.compare_scratch_runs import (
+    SCOPES,
+    compare_runs,
+    read_audit,
+    read_run,
+    validation_preservation,
+)
 
 
 def audit(path: Path, successes: set[str]) -> None:
@@ -74,3 +82,49 @@ def test_incomplete_or_duplicate_journals_cannot_attest_preservation(tmp_path: P
     journal.write_text("\n".join(lines[:2] + [lines[1]] + lines[2:]) + "\n")
     with pytest.raises(ValueError, match="duplicate"):
         read_audit(path)
+
+
+def test_validation_preservation_excludes_test_and_checks_benchmark(tmp_path: Path) -> None:
+    old, new = tmp_path / "old.json", tmp_path / "new.json"
+    audit(old, {"A"})
+    audit(new, {"B"})
+    baseline, candidate = read_audit(old), read_audit(new)
+    baseline["cases"][("test", "unselected")] = {"accepted": True}
+    result = validation_preservation(baseline, candidate)
+    assert result["baseline_accepted"] == 1
+    assert [v["identifier"] for v in result["lost"]] == ["A"]
+    candidate["report"]["dataset_sha256"] = "changed"
+    with pytest.raises(ValueError, match="benchmark changed"):
+        validation_preservation(baseline, candidate)
+
+
+def test_completed_comparison_can_be_verified_on_backup_retry(tmp_path: Path, monkeypatch) -> None:
+    old, new = tmp_path / "old", tmp_path / "new"
+    for pattern in SCOPES.values():
+        name = pattern.replace("*", "0001")
+        audit(old / name, {"A"})
+        audit(new / name, {"A", "B"})
+    (new / "checkpoint-selection.json").write_text(
+        json.dumps({"test_used_for_selection": False, "selected_epoch": 1})
+    )
+    output = new / "baseline-comparison.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "compare",
+            "--baseline",
+            str(old),
+            "--candidate",
+            str(new),
+            "--output",
+            str(output),
+        ],
+    )
+    assert compare_scratch_runs.main() == 0
+    saved = output.read_bytes()
+    assert compare_scratch_runs.main() == 0
+    assert output.read_bytes() == saved
+    output.write_text("{}")
+    with pytest.raises(FileExistsError, match="does not match"):
+        compare_scratch_runs.main()

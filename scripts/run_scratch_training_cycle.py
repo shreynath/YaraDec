@@ -16,6 +16,9 @@ from pathlib import Path
 from typing import TextIO
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.compare_scratch_runs import read_audit, read_run, validation_preservation  # noqa: E402
 
 
 def run(command: list[str], *, allowed: tuple[int, ...] = (0,)) -> None:
@@ -92,7 +95,11 @@ def acquire_cycle_lock(lock: TextIO, *, timeout_seconds: float = 0) -> None:
 def select_verified_candidate(candidates: list[dict], regression_floor: int) -> dict:
     if not candidates:
         raise ValueError("no verified validation candidates")
-    eligible = [c for c in candidates if c["regression_accepted"] >= regression_floor]
+    eligible = [
+        c
+        for c in candidates
+        if c["regression_accepted"] >= regression_floor and c.get("lost_validation_count", 0) == 0
+    ]
     if eligible:
         return max(
             eligible,
@@ -107,6 +114,7 @@ def select_verified_candidate(candidates: list[dict], regression_floor: int) -> 
         candidates,
         key=lambda c: (
             c["regression_accepted"],
+            -c.get("lost_validation_count", 0),
             c["structural_accepted"],
             -c["validation_loss"],
             c["epoch"],
@@ -164,6 +172,7 @@ def main() -> int:
     parser.add_argument("--evaluation-spec", type=Path, action="append", default=[])
     parser.add_argument("--selection-regression-spec", type=Path)
     parser.add_argument("--minimum-regression-validation", type=int, default=0)
+    parser.add_argument("--preservation-baseline", type=Path)
     parser.add_argument("--minimum-free-gib", type=float, default=12)
     parser.add_argument(
         "--publish-reports", action="store_true", help="commit and push review records"
@@ -182,6 +191,11 @@ def main() -> int:
         parser.error("reserve at least 8 GiB of free disk space")
     if args.minimum_regression_validation and not args.selection_regression_spec:
         parser.error("a regression validation floor requires --selection-regression-spec")
+    if args.preservation_baseline and not (
+        args.selection_regression_spec and args.challenge_corpus and args.evaluation_spec
+    ):
+        parser.error("case preservation requires regression selection and all three final audits")
+    baseline = read_run(args.preservation_baseline) if args.preservation_baseline else None
     (ROOT / "build").mkdir(exist_ok=True)
     with (ROOT / "build/.scratch-training-cycle.lock").open("w") as lock:
         # A completed trainer can finish while a different run is uploading.
@@ -244,6 +258,7 @@ def main() -> int:
                 epoch = event["epoch"]
                 candidate = output / "checkpoints" / f"epoch-{epoch:04d}"
                 counts = {}
+                preservation = {}
                 for name, extra, dataset, evaluation_spec in [
                     ("structural", [], ROOT / config["dataset"], None),
                     (
@@ -282,6 +297,10 @@ def main() -> int:
                         0 <= args.minimum_regression_validation <= report["validation"]["total"]
                     ):
                         raise ValueError("regression floor exceeds validation size")
+                    if baseline is not None:
+                        preservation[name] = validation_preservation(
+                            baseline[name], read_audit(path)
+                        )
                     selection_files.extend([path, path.with_suffix(".events.jsonl")])
                 candidates.append(
                     {
@@ -289,6 +308,16 @@ def main() -> int:
                         "structural_accepted": counts["structural"],
                         "regression_accepted": counts["regression"],
                         "validation_loss": event["validation_loss"],
+                        **(
+                            {
+                                "validation_preservation": preservation,
+                                "lost_validation_count": sum(
+                                    len(v["lost"]) for v in preservation.values()
+                                ),
+                            }
+                            if baseline is not None
+                            else {}
+                        ),
                     }
                 )
             winner = select_verified_candidate(candidates, args.minimum_regression_validation)
@@ -304,6 +333,14 @@ def main() -> int:
                         "minimum_regression_validation": args.minimum_regression_validation,
                         "regression_floor_met": winner["regression_accepted"]
                         >= args.minimum_regression_validation,
+                        **(
+                            {
+                                "preservation_baseline": str(args.preservation_baseline),
+                                "validation_preservation_met": winner["lost_validation_count"] == 0,
+                            }
+                            if baseline is not None
+                            else {}
+                        ),
                         "selected_epoch": winner["epoch"],
                         "candidates": candidates,
                     },
@@ -360,6 +397,19 @@ def main() -> int:
             *selection_files,
         ]:
             shutil.copy2(path, review / path.name)
+        if args.preservation_baseline:
+            run(
+                [
+                    sys.executable,
+                    "scripts/compare_scratch_runs.py",
+                    "--baseline",
+                    str(args.preservation_baseline),
+                    "--candidate",
+                    str(review),
+                    "--output",
+                    str(review / "baseline-comparison.json"),
+                ]
+            )
         run(
             [
                 sys.executable,
