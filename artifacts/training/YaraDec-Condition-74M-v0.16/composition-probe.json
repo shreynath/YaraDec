@@ -1,0 +1,112 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "name": "YaraDec-Condition-74M-v0.16",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-74M-v0.16/checkpoints/epoch-0001",
+  "checkpoint_epoch": 1,
+  "parameters": 73900032,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": false,
+  "config_sha256": "f62db5e7ce8f59f064dd9b804434c4234ec638e58d083452507727ab8c818c24",
+  "weights_sha256": "e69705b113e6aefbafdf93ce45f847e8b419afcd383f697f93e0aa9ba58330f7",
+  "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 5.037422458000947,
+  "inference_and_verification_seconds": {
+    "median": 0.18475949999992736,
+    "max": 0.4808929579958203
+  },
+  "mlx_peak_memory_bytes": 1038211360,
+  "test": {
+    "total": 24,
+    "exact": 22,
+    "accepted": 22,
+    "accepted_candidate_ranks": {
+      "1": 8,
+      "2": 10,
+      "3": 2,
+      "4": 2
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "filesize_modulo": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "mask_or_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "numeric_and_size": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_all": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "range_mask": {
+        "total": 2,
+        "exact": 0,
+        "accepted": 0
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "read_negation": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "shift_and_read": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_numeric_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "string_range_mix": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "two_reads_add": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Composition_0005",
+        "structure": "range_mask",
+        "target": "for any i in (0..2) : (uint8(i) & 7 == 1)",
+        "generated": "for all i in (1..0) : (uint8(i) & 2 == 2)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      },
+      {
+        "identifier": "Composition_0017",
+        "structure": "range_mask",
+        "target": "for any i in (0..5) : (uint8(i) & 3 == 1)",
+        "generated": "for all i in (1..0) : (uint8(i) & 5 == 5)",
+        "accepted": false,
+        "error": "line 4: invalid value in condition: \"range lower bound must be less than upper bound\""
+      }
+    ]
+  }
+}

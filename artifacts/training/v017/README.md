@@ -1,5 +1,14 @@
 # Compiler-evidence-guided decoding v0.17
 
+The frozen-checkpoint decoding preflight completed: 75/96 structural validation
+and 71/96 test (146/192), 24/24 composition probes, and 615/615 plus 615/615 older
+regressions (1,230/1,230). It recovers ten of the original eleven lost structural
+cases and retains every success from v0.15 and v0.16. The sole lost v0.13 success
+is `Curriculum_000860`, a masked-read expression with a reused operand. The
+combined preservation requirement is therefore still unmet. These gains result
+from decoding guidance on frozen weights, not additional learning or deployment
+qualification. All three reference comparisons are retained in `decoding-preflight/`.
+
 Ten of the 11 v0.15 structural failures emitted at least one whole operator
 token absent from their compiled inputs. The optional `input-operators-v1`
 policy suppresses those 30 operator-token types when absent from encoded
@@ -22,11 +31,15 @@ using validation only. Full pre-training audits measure the decoding change
 separately from further optimization, in `decoding-preflight/`. These are inspected
 development benchmarks, not external deployment qualification.
 
-The planned continuation retains the 73,900,032-parameter architecture, codecs,
+The continuation retains the 73,900,032-parameter architecture, codecs,
 corpora, and existing replay. Range arithmetic/comparison replay increases to
 five draws per training row to address lost loop quantifiers and operand order.
 Four additional epochs use learning rate 2e-6 and the existing optimizer. No
-evaluation row is inserted into training and no new corpus is generated.
+evaluation row is inserted into training and no new corpus is generated. The
+preflight's 146 structural successes, all 24 probes, and all 1,230 regressions
+become an additional preservation reference, alongside v0.13, v0.15, and v0.16.
+Validation selection must retain the preflight's 75 accepted validation cases;
+the old test-only loss remains a post-selection recovery requirement.
 Selection and complete comparisons must retain earlier individual successes,
 not merely raise totals. No automatic baseline replacement or deployment occurs.
 

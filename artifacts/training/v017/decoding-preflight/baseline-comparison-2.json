@@ -1,0 +1,423 @@
+{
+  "schema": "yaradec.case-preservation-comparison/v1",
+  "preserves_all_previously_verified_cases": true,
+  "older_regression_suite_clean": true,
+  "new_composition_recoveries": 75,
+  "eligible_for_research_promotion": true,
+  "deployment_qualified": false,
+  "baseline_replaced": false,
+  "scopes": {
+    "structural": {
+      "total": 192,
+      "baseline_accepted": 71,
+      "candidate_accepted": 146,
+      "lost": [],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000012",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000097",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000132",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000207",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000246",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000249",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000260",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000281",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000311",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000337",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000350",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000358",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000372",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000390",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000434",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000435",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000436",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000461",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000501",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000524",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000571",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000573",
+          "structure": "numeric_size_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000585",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000637",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000702",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000793",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000808",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000849",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000912",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001152",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001159",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001214",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001217",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001255",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001263",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001281",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001410",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001494",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001529",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001638",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001644",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001690",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000019",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000060",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000071",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000072",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000123",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000156",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000285",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000292",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000309",
+          "structure": "string_numeric_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000312",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000344",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000407",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000455",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000634",
+          "structure": "string_numeric_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000654",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000657",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000682",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000694",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000744",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000840",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000946",
+          "structure": "string_numeric_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000949",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000994",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001156",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001164",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001235",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001312",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001351",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001443",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001473",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001560",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001590",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001596",
+          "structure": "string_numeric_boolean"
+        }
+      ],
+      "baseline_report_sha256": "d4fca2fa21474e7ae88faec2a0b42c09fa223f820c75472c1a6be1cc1d0b4ecd",
+      "candidate_report_sha256": "313807e854a493ae3a9cab22818a494894f268114290e36aa02e43addf57df7a",
+      "baseline_journal_sha256": "05c2670baa1abf0e7e3e6ed426020cc44b5c32cd205e1f2275fa301739d01fcf",
+      "candidate_journal_sha256": "fa2faa63894b9fbf4056072d9900abf3f30698f14decd03bc13efc9a721fbca6"
+    },
+    "composition": {
+      "total": 24,
+      "baseline_accepted": 24,
+      "candidate_accepted": 24,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "ea361d8ce238ba528ba5e79d509d872dd702a22bc2fd4ef43d8ed82852ab1462",
+      "candidate_report_sha256": "de1f9d26c538c2336604ab798b86ccc72adafa997ec16d8c37879df2092f216d",
+      "baseline_journal_sha256": "d6a904ab4a9726e5060e9d1f1dc82f042b2c1ba5654214473feb0a0b9bbb6caf",
+      "candidate_journal_sha256": "2eaab94a8c700f7b0b968f36bf3262a70e99548dbce17f9f8670b43fe1698548"
+    },
+    "regression": {
+      "total": 1230,
+      "baseline_accepted": 1230,
+      "candidate_accepted": 1230,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "62369865af78a2469bda8a66a065e9d46035fe54991183c39fc03029e6917514",
+      "candidate_report_sha256": "471c638b267f4d88c28100f8988fd45eb0d5152b35b6f038ea475555417484ee",
+      "baseline_journal_sha256": "94bdbeb622de6a3218c1a2faef182a29c8c0c3148d836ce6cc680ca3cbb5a585",
+      "candidate_journal_sha256": "f4b3f7b49d8e535db38d2042d2b66700e2ad137eaed68080696ddf2376f3d590"
+    }
+  },
+  "baseline": "artifacts/training/YaraDec-Condition-67M-v0.15",
+  "candidate": "artifacts/training/v017/decoding-preflight",
+  "selected_epoch": 1
+}

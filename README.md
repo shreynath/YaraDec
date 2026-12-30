@@ -61,6 +61,10 @@ v0.15 restored all 1,230 regressions and recovered 24/24 probes, but still lost
 11 earlier structural successes. The [v0.16 continuation](artifacts/training/v016/README.md)
 adds identity-initialized layers for 73.9M parameters and checks preservation
 against both references; it remains an experiment.
+The [v0.17 decoding preflight](artifacts/training/v017/README.md) recovered
+146/192 structural cases, all 24 probes, and all 1,230 regressions on frozen
+weights using compiler-evidence-guided search. One earlier structural success
+is still lost, and external deployment qualification remains unmet.
 
 ## Historical project documentation
 

@@ -1,0 +1,7 @@
+{
+  "schema": "yaradec.verified-validation-selection/v1",
+  "selected_epoch": 1,
+  "test_used_for_selection": false,
+  "selection_reason": "frozen v0.16 checkpoint selected on unconstrained validation before constrained evaluation; no new selection using these outcomes",
+  "parent_selection_sha256": "f0d75c9a7bca3942f568bc5e4ed906f52bac2f6227e31a3243f7e267942bf093"
+}

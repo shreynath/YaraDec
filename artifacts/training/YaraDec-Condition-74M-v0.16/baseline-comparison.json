@@ -1,0 +1,235 @@
+{
+  "schema": "yaradec.case-preservation-comparison/v1",
+  "preserves_all_previously_verified_cases": false,
+  "older_regression_suite_clean": true,
+  "new_composition_recoveries": 30,
+  "eligible_for_research_promotion": false,
+  "deployment_qualified": false,
+  "baseline_replaced": false,
+  "scopes": {
+    "structural": {
+      "total": 192,
+      "baseline_accepted": 63,
+      "candidate_accepted": 82,
+      "lost": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000358",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000435",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000860",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000019",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000634",
+          "structure": "string_numeric_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000654",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000946",
+          "structure": "string_numeric_boolean"
+        }
+      ],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000012",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000026",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000337",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000434",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000618",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000637",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000753",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000808",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000815",
+          "structure": "read_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000849",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001214",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001387",
+          "structure": "read_comparison"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001431",
+          "structure": "numeric_size_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001455",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001494",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001638",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000112",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000706",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000760",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000787",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000891",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000916",
+          "structure": "range_comparison"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000995",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001351",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001546",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001598",
+          "structure": "nested_boolean"
+        }
+      ],
+      "baseline_report_sha256": "30094851dd58bbec53844f343730b55ea43ab6710b2d02ebd2d7419f415e688f",
+      "candidate_report_sha256": "4d8683360865288c9b27ab55892e4aec712655d8226b91cfb47c45f6756eb0d9",
+      "baseline_journal_sha256": "0e5ce8594bf897ef86bac1e8ea6b941fa70e349ceffee5ac6944348c1301b21a",
+      "candidate_journal_sha256": "bdcafb0a6d7e39c4292459cd6ba2d0f14bb16cbd1f53b55840315a917ad0aadd"
+    },
+    "composition": {
+      "total": 24,
+      "baseline_accepted": 18,
+      "candidate_accepted": 22,
+      "lost": [],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Composition_0001",
+          "structure": "numeric_and_size"
+        },
+        {
+          "split": "test",
+          "identifier": "Composition_0008",
+          "structure": "filesize_modulo"
+        },
+        {
+          "split": "test",
+          "identifier": "Composition_0013",
+          "structure": "numeric_and_size"
+        },
+        {
+          "split": "test",
+          "identifier": "Composition_0020",
+          "structure": "filesize_modulo"
+        }
+      ],
+      "baseline_report_sha256": "94b8c5fd35ad1850396ae9592907ceb5dbaa13226b55bcea3b3f1e4014c31b30",
+      "candidate_report_sha256": "17c326e98c18bc065f3437b260c507ddcdc0a05d52cac6069fb6ac1ab1d1630f",
+      "baseline_journal_sha256": "4b39d377d792fbc499808855df9e01eb17c8979567e85c035870fa37e74446ba",
+      "candidate_journal_sha256": "9eaffcec7516a6173da879987d54bb00fd7374bd7affb5ec8ff9b6db9553ca89"
+    },
+    "regression": {
+      "total": 1230,
+      "baseline_accepted": 1230,
+      "candidate_accepted": 1230,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "c2b28eade7501aa0017cb7aba8fc454ef5a602deea26f3a8cd2ca344d3624864",
+      "candidate_report_sha256": "53e5848af43f3552793d8276d108839d4562a734a88e5d47151095b123201873",
+      "baseline_journal_sha256": "93ec6707bccc129a33d73d50bbf5dbc7634a050a6554c27024c95470516c06e0",
+      "candidate_journal_sha256": "d1f5d65c9b716b5f806e7e4cd44b9c2f38c6f4e8aa1330d3fd0717d28dd5abf9"
+    }
+  },
+  "baseline": "artifacts/training/YaraDec-Condition-67M-v0.13",
+  "candidate": "/Users/shreyaannath/Programming/YARA/artifacts/training/YaraDec-Condition-74M-v0.16",
+  "selected_epoch": 1
+}

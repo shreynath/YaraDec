@@ -1,5 +1,14 @@
 # Identity-initialized capacity growth v0.16
 
+Completed audits selected epoch1: structural 43/96 validation and 39/96 test
+(82/192), composition 22/24, and all 1,230/1,230 older regressions. Four of the
+eleven v0.15 structural losses were recovered, but two range-mask probes were
+lost. No candidate retained the union of earlier validation successes, so no
+promotion occurred. The selection preferred epoch1's six lost validation cases
+over epoch4's higher 49/96 total with eight lost cases. Full reports and both
+baseline comparisons are in `../YaraDec-Condition-74M-v0.16/`. Verified backup
+and local pruning are in progress; archive receipts establish completion.
+
 The experimental v0.15 epoch32 parent recovers all 24 inspected composition
 probes and all 1,230 older regression cases, with 71/192 structural recoveries.
 It still loses 11 structural successes relative to v0.13, which remains trusted.

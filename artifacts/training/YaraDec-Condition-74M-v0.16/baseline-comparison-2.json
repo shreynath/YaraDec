@@ -1,0 +1,145 @@
+{
+  "schema": "yaradec.case-preservation-comparison/v1",
+  "preserves_all_previously_verified_cases": false,
+  "older_regression_suite_clean": true,
+  "new_composition_recoveries": 14,
+  "eligible_for_research_promotion": false,
+  "deployment_qualified": false,
+  "baseline_replaced": false,
+  "scopes": {
+    "structural": {
+      "total": 192,
+      "baseline_accepted": 71,
+      "candidate_accepted": 82,
+      "lost": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000018",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000213",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000421",
+          "structure": "range_arithmetic"
+        }
+      ],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000012",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000337",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000434",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000501",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000573",
+          "structure": "numeric_size_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000637",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000808",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000849",
+          "structure": "arithmetic_chain"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001214",
+          "structure": "range_arithmetic"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001494",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001638",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000309",
+          "structure": "string_numeric_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001235",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001351",
+          "structure": "nested_boolean"
+        }
+      ],
+      "baseline_report_sha256": "d4fca2fa21474e7ae88faec2a0b42c09fa223f820c75472c1a6be1cc1d0b4ecd",
+      "candidate_report_sha256": "4d8683360865288c9b27ab55892e4aec712655d8226b91cfb47c45f6756eb0d9",
+      "baseline_journal_sha256": "05c2670baa1abf0e7e3e6ed426020cc44b5c32cd205e1f2275fa301739d01fcf",
+      "candidate_journal_sha256": "bdcafb0a6d7e39c4292459cd6ba2d0f14bb16cbd1f53b55840315a917ad0aadd"
+    },
+    "composition": {
+      "total": 24,
+      "baseline_accepted": 24,
+      "candidate_accepted": 22,
+      "lost": [
+        {
+          "split": "test",
+          "identifier": "Composition_0005",
+          "structure": "range_mask"
+        },
+        {
+          "split": "test",
+          "identifier": "Composition_0017",
+          "structure": "range_mask"
+        }
+      ],
+      "gained": [],
+      "baseline_report_sha256": "ea361d8ce238ba528ba5e79d509d872dd702a22bc2fd4ef43d8ed82852ab1462",
+      "candidate_report_sha256": "17c326e98c18bc065f3437b260c507ddcdc0a05d52cac6069fb6ac1ab1d1630f",
+      "baseline_journal_sha256": "d6a904ab4a9726e5060e9d1f1dc82f042b2c1ba5654214473feb0a0b9bbb6caf",
+      "candidate_journal_sha256": "9eaffcec7516a6173da879987d54bb00fd7374bd7affb5ec8ff9b6db9553ca89"
+    },
+    "regression": {
+      "total": 1230,
+      "baseline_accepted": 1230,
+      "candidate_accepted": 1230,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "62369865af78a2469bda8a66a065e9d46035fe54991183c39fc03029e6917514",
+      "candidate_report_sha256": "53e5848af43f3552793d8276d108839d4562a734a88e5d47151095b123201873",
+      "baseline_journal_sha256": "94bdbeb622de6a3218c1a2faef182a29c8c0c3148d836ce6cc680ca3cbb5a585",
+      "candidate_journal_sha256": "d1f5d65c9b716b5f806e7e4cd44b9c2f38c6f4e8aa1330d3fd0717d28dd5abf9"
+    }
+  },
+  "baseline": "artifacts/training/YaraDec-Condition-67M-v0.15",
+  "candidate": "/Users/shreyaannath/Programming/YARA/artifacts/training/YaraDec-Condition-74M-v0.16",
+  "selected_epoch": 1
+}
