@@ -20,7 +20,9 @@ def read_audit(path: Path) -> dict:
     journal = path.with_suffix(".events.jsonl")
     events = [json.loads(line) for line in journal.read_text().splitlines() if line]
     if not (
-        report.get("complete") is True
+        report.get("schema")
+        in {"yaradec.scratch-checkpoint-audit/v1", "yaradec.scratch-checkpoint-probe/v1"}
+        and report.get("complete") is True
         and report.get("source_exposed_to_inference") is False
         and report.get("beam_width") == 8
         and type(report.get("checkpoint_epoch")) is int

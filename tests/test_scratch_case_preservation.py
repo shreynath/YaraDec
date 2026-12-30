@@ -9,6 +9,7 @@ from scripts.compare_scratch_runs import SCOPES, compare_runs, read_audit, read_
 
 def audit(path: Path, successes: set[str]) -> None:
     report = {
+        "schema": "yaradec.scratch-checkpoint-audit/v1",
         "complete": True,
         "source_exposed_to_inference": False,
         "beam_width": 8,
