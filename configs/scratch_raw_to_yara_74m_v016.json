@@ -1,0 +1,104 @@
+{
+  "schema": "yaradec.scratch-training/v1",
+  "name": "YaraDec-Condition-74M-v0.16",
+  "dataset": "build/scratch-synthetic/composition-curriculum-v1/dataset.jsonl",
+  "compiled_directory": "build/scratch-synthetic/composition-curriculum-v1/compiled",
+  "training_supplements": [
+    {
+      "dataset": "build/scratch-synthetic/composition-curriculum-v1/replay-base.jsonl",
+      "compiled_directory": "build/scratch-synthetic/seed-6904-count-4100/compiled"
+    },
+    {
+      "dataset": "build/scratch-synthetic/operand-coverage-v1/dataset.jsonl",
+      "compiled_directory": "build/scratch-synthetic/operand-coverage-v1/compiled"
+    }
+  ],
+  "output_directory": "build/models/YaraDec-Condition-74M-v0.16",
+  "seed": 91601,
+  "split_strategy": "original",
+  "model": {
+    "dimensions": 512,
+    "heads": 8,
+    "encoder_layers": 10,
+    "decoder_layers": 10,
+    "mlp_dimensions": 2048,
+    "dropout": 0.05,
+    "convolution_kernel": 1,
+    "convolution_stride": 1,
+    "convolution_padding": 0
+  },
+  "training": {
+    "epochs": 4,
+    "batch_size": 3,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "gradient_clip": 1,
+    "token_weighting": "inverse_sqrt",
+    "max_token_weight": 4,
+    "max_input_bytes": 2048,
+    "max_target_bytes": 64,
+    "target_tokenization": "yara-lexemes-v1",
+    "max_decoded_condition_bytes": 256,
+    "checkpoint_every_epochs": 1,
+    "sample_every_epochs": 1,
+    "sample_count_per_split": 2,
+    "generation_eval_every_epochs": 1,
+    "stop_when_generation_exact": false,
+    "early_stopping_patience": 4,
+    "structure_repeats": {
+      "two_reads_arithmetic": 5,
+      "numeric_size_boolean": 3,
+      "mask_read_boolean": 4,
+      "shift_read_boolean": 3,
+      "arithmetic_chain": 4,
+      "range_arithmetic": 3,
+      "range_comparison": 4,
+      "negated_boolean": 4,
+      "size_arithmetic_boolean": 3,
+      "read_comparison": 3,
+      "string_numeric_boolean": 4,
+      "string_range_boolean": 2,
+      "nested_boolean": 3,
+      "bitwise_or": 3,
+      "filesize_or_uint": 3,
+      "integer_range_iteration": 3,
+      "multiplication": 3,
+      "shift_left": 3,
+      "shift_right": 3,
+      "filesize_interval": 3,
+      "integer_modulo_reuse": 6
+    },
+    "learning_rate_schedule": [
+      {
+        "epoch": 3,
+        "learning_rate": 5e-06
+      }
+    ],
+    "token_category_multipliers": {
+      "read_function": 3,
+      "comparison": 3,
+      "arithmetic": 2,
+      "operand_slot": 2
+    },
+    "hard_evidence_sha256": [
+      "24f37f96ebef0be4ae69264729418b035cf9f857578e68fa1945c73f53d7bd06"
+    ],
+    "hard_evidence_repeat": 32,
+    "input_tokenization": "yara-evidence-lexemes-v1"
+  },
+  "provenance": {
+    "initialization": "continued from the project's random-initialized local lineage",
+    "pretrained_weights": false,
+    "pretrained_tokenizer": false,
+    "resume": "capacity growth from experimental v0.15 epoch32; new residual blocks initialized as identities; optimizer reset; epoch numbering restarts",
+    "capacity": "add one encoder and one decoder layer while preserving all existing learned weights; verify unchanged forward outputs before training",
+    "coverage_change": "reuse immutable corpora and retain all v0.15 replay; increase existing training replay in five families with remaining structural losses",
+    "evaluation_scope": "existing structural validation/test are now development benchmarks after inspected v0.10 results; independent deployment qualification remains required",
+    "input": "losslessly tokenized opcode and operand-slot evidence derived statically from serialized YARA arenas",
+    "target": "lossless project-defined YARA lexemes over canonical operand-slot templates; ASCII fallback",
+    "evidence_schema": "shared train-and-deploy v3",
+    "network_required": false,
+    "checkpoint_selection": "validation-only beam8; retain union of structural/older validation successes from v0.13 and v0.15; complete case comparisons against both before backup",
+    "baseline": "v0.13 remains trusted (63/192 structural, 18/24 probe, 1230/1230 regression); v0.15 experimental parent (71/192,24/24,1230/1230) still loses 11 v0.13 structural successes"
+  }
+}

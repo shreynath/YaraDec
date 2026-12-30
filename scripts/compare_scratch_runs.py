@@ -112,6 +112,16 @@ def validation_preservation(baseline: dict, candidate: dict) -> dict:
     }
 
 
+def validation_preservation_union(baselines: list[dict], candidate: dict) -> dict:
+    if not baselines:
+        raise ValueError("at least one preservation baseline is required")
+    reports = [validation_preservation(baseline, candidate) for baseline in baselines]
+    lost = {
+        (case["split"], case["identifier"]): case for report in reports for case in report["lost"]
+    }
+    return {"lost": [lost[key] for key in sorted(lost)], "baselines": reports}
+
+
 def compare_runs(baseline: dict, candidate: dict) -> dict:
     scopes = {}
     for scope in SCOPES:

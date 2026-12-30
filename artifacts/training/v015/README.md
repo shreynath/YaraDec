@@ -1,5 +1,15 @@
 # Regression-preserving input adaptation v0.15
 
+Completed: selected epoch 32 recovered 42/96 structural validation and 29/96
+test (71/192), all 24/24 inspected composition probes, and 1,230/1,230 older
+regressions. The targeted modulo-reuse, two-read-addition, and arithmetic-chain
+probe failures are fixed on these benchmarks. However, 11 structural successes
+from v0.13 were lost (six validation and five test), so promotion was rejected.
+v0.13 remains trusted. Early stopping ended training after epoch 32 because
+validation loss had not improved for three epochs, even as verified validation
+coverage improved. All four checkpoints and the run root were remotely verified,
+locally pruned, and published with review reports and the case comparison.
+
 This research continuation starts from experimental v0.14 epoch 28 with its
 optimizer, while v0.13 epoch 24 remains the trusted baseline. v0.14 fixed all six
 previously failing inspected composition cases but lost four others and five

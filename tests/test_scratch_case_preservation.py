@@ -12,6 +12,7 @@ from scripts.compare_scratch_runs import (
     read_audit,
     read_run,
     validation_preservation,
+    validation_preservation_union,
 )
 
 
@@ -128,3 +129,22 @@ def test_completed_comparison_can_be_verified_on_backup_retry(tmp_path: Path, mo
     output.write_text("{}")
     with pytest.raises(FileExistsError, match="does not match"):
         compare_scratch_runs.main()
+
+
+def test_union_preserves_successes_from_both_baselines_without_double_counting(
+    tmp_path: Path,
+) -> None:
+    first, second, candidate = [tmp_path / name for name in ("first", "second", "candidate")]
+    audit(first, {"A"})
+    audit(second, {"A", "B"})
+    audit(candidate, {"B"})
+    result = validation_preservation_union(
+        [read_audit(first), read_audit(second)], read_audit(candidate)
+    )
+    assert [case["identifier"] for case in result["lost"]] == ["A"]
+    assert len(result["baselines"]) == 2
+    audit(candidate, {"A"})
+    result = validation_preservation_union(
+        [read_audit(first), read_audit(second)], read_audit(candidate)
+    )
+    assert [case["identifier"] for case in result["lost"]] == ["B"]

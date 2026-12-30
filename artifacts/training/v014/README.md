@@ -8,8 +8,9 @@ and five older-regression successes were lost relative to v0.13. The experiment
 gained 15 other structural cases and all six previously failing composition
 cases. All five old-suite failures are integer-modulo reuse; the four lost probe
 cases are two-read addition and arithmetic chains. v0.13 remains trusted.
-The complete reports are in `../YaraDec-Condition-67M-v0.14/`. Backup and verified
-local pruning are in progress; archive receipts are the authority for completion.
+The complete reports are in `../YaraDec-Condition-67M-v0.14/`. All four checkpoints
+and the run root were remotely verified, locally pruned, and published with their
+archive receipts.
 
 This experiment continues the local random-initialized lineage from v0.13
 epoch 24. That parent recovered 63/192 structural development examples, 18/24

@@ -18,7 +18,7 @@ from typing import TextIO
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.compare_scratch_runs import read_audit, read_run, validation_preservation  # noqa: E402
+from scripts.compare_scratch_runs import read_audit, read_run, validation_preservation_union  # noqa: E402
 
 
 def run(command: list[str], *, allowed: tuple[int, ...] = (0,)) -> None:
@@ -173,6 +173,9 @@ def main() -> int:
     parser.add_argument("--selection-regression-spec", type=Path)
     parser.add_argument("--minimum-regression-validation", type=int, default=0)
     parser.add_argument("--preservation-baseline", type=Path)
+    parser.add_argument(
+        "--additional-preservation-baseline", type=Path, action="append", default=[]
+    )
     parser.add_argument("--minimum-free-gib", type=float, default=12)
     parser.add_argument(
         "--publish-reports", action="store_true", help="commit and push review records"
@@ -195,7 +198,14 @@ def main() -> int:
         args.selection_regression_spec and args.challenge_corpus and args.evaluation_spec
     ):
         parser.error("case preservation requires regression selection and all three final audits")
-    baseline = read_run(args.preservation_baseline) if args.preservation_baseline else None
+    if args.additional_preservation_baseline and not args.preservation_baseline:
+        parser.error("additional preservation baselines require a primary baseline")
+    baseline_paths = (
+        [args.preservation_baseline, *args.additional_preservation_baseline]
+        if args.preservation_baseline
+        else []
+    )
+    baselines = [read_run(path) for path in baseline_paths]
     (ROOT / "build").mkdir(exist_ok=True)
     with (ROOT / "build/.scratch-training-cycle.lock").open("w") as lock:
         # A completed trainer can finish while a different run is uploading.
@@ -297,9 +307,9 @@ def main() -> int:
                         0 <= args.minimum_regression_validation <= report["validation"]["total"]
                     ):
                         raise ValueError("regression floor exceeds validation size")
-                    if baseline is not None:
-                        preservation[name] = validation_preservation(
-                            baseline[name], read_audit(path)
+                    if baselines:
+                        preservation[name] = validation_preservation_union(
+                            [baseline[name] for baseline in baselines], read_audit(path)
                         )
                     selection_files.extend([path, path.with_suffix(".events.jsonl")])
                 candidates.append(
@@ -315,7 +325,7 @@ def main() -> int:
                                     len(v["lost"]) for v in preservation.values()
                                 ),
                             }
-                            if baseline is not None
+                            if baselines
                             else {}
                         ),
                     }
@@ -336,9 +346,12 @@ def main() -> int:
                         **(
                             {
                                 "preservation_baseline": str(args.preservation_baseline),
+                                "additional_preservation_baselines": [
+                                    str(p) for p in args.additional_preservation_baseline
+                                ],
                                 "validation_preservation_met": winner["lost_validation_count"] == 0,
                             }
-                            if baseline is not None
+                            if baselines
                             else {}
                         ),
                         "selected_epoch": winner["epoch"],
@@ -397,17 +410,22 @@ def main() -> int:
             *selection_files,
         ]:
             shutil.copy2(path, review / path.name)
-        if args.preservation_baseline:
+        for index, baseline_path in enumerate(baseline_paths):
+            comparison_name = (
+                "baseline-comparison.json"
+                if index == 0
+                else f"baseline-comparison-{index + 1}.json"
+            )
             run(
                 [
                     sys.executable,
                     "scripts/compare_scratch_runs.py",
                     "--baseline",
-                    str(args.preservation_baseline),
+                    str(baseline_path),
                     "--candidate",
                     str(review),
                     "--output",
-                    str(review / "baseline-comparison.json"),
+                    str(review / comparison_name),
                 ]
             )
         run(

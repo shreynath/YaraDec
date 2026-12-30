@@ -57,6 +57,10 @@ checkpoint selection, while reusing the archived corpus. Its completed results
 improved the probe to 20/24 but lost earlier successes and five regression cases,
 so v0.13 remains the trusted baseline. The [v0.15 continuation](artifacts/training/v015/README.md)
 targets these losses and adds individual-case preservation to validation selection.
+v0.15 restored all 1,230 regressions and recovered 24/24 probes, but still lost
+11 earlier structural successes. The [v0.16 continuation](artifacts/training/v016/README.md)
+adds identity-initialized layers for 73.9M parameters and checks preservation
+against both references; it remains an experiment.
 
 ## Historical project documentation
 

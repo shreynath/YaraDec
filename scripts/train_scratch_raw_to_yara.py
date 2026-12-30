@@ -447,7 +447,11 @@ def restore_weights(checkpoint: Path, model: RawYaraTransformer) -> tuple[int, i
 
 
 def grow_from_checkpoint(checkpoint: Path, model: RawYaraTransformer) -> dict[str, int | str]:
-    """Load every shape-compatible local weight and leave new capacity random."""
+    """Preserve learned weights and initialize added residual blocks as identities."""
+    if not all(
+        layer.norm_first for group in (model.encoder, model.decoder) for layer in group.layers
+    ):
+        raise ValueError("identity growth requires pre-normalized residual layers")
     saved = dict(mx.load(str(checkpoint / "model.safetensors")))
     current = dict(tree_flatten(model.parameters()))
     if extras := sorted(saved.keys() - current.keys()):
@@ -477,6 +481,8 @@ def grow_from_checkpoint(checkpoint: Path, model: RawYaraTransformer) -> dict[st
     mx.eval(model.parameters())
     return {
         "source_checkpoint": str(checkpoint.resolve()),
+        "source_weights_sha256": sha256((checkpoint / "model.safetensors").read_bytes()),
+        "source_state_sha256": sha256((checkpoint / "state.json").read_bytes()),
         "source_epoch": int(state["epoch"]),
         "source_parameters": sum(int(value.size) for value in saved.values()),
         "loaded_tensors": len(saved),
@@ -567,6 +573,10 @@ def main() -> int:
     input_mode = training.get("input_tokenization", BYTE_INPUT)
     if args.grow_from:
         parent = json.loads((args.grow_from.parent.parent / "run.json").read_text())
+        assert growth_report is not None
+        growth_report["source_run_sha256"] = sha256(
+            (args.grow_from.parent.parent / "run.json").read_bytes()
+        )
         if (
             parent.get("input_tokenization", BYTE_INPUT) != input_mode
             or parent.get("target_tokenization", BYTE_TARGET) != target_mode
