@@ -38,6 +38,15 @@ Existing destinations are refused. Add `--verify-only` to download, verify, and
 extract into temporary storage that is removed afterward. macOS AppleDouble
 packaging metadata is accepted without permitting paths outside staging.
 
+For an explicitly weights-only continuation, `--checkpoint-weights-only` retains
+only a checkpoint's `model.safetensors` and `state.json`. It still downloads and
+hash-verifies the entire archive and validates every member path before selective
+extraction. The optimizer remains available in the original GitHub archive.
+Use matching checked-in run metadata and verify the weights against its audit;
+do not download a run-root archive merely to obtain redundant best-weight copies.
+The training-cycle storage estimate reserves room for new AdamW optimizer state
+even when no optimizer file was restored.
+
 For the latest 67M training state, restore its run metadata first, then its epoch:
 
 ```sh

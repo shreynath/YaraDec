@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import tarfile
 import tempfile
@@ -35,6 +36,7 @@ def main() -> int:
     parser.add_argument("--repo", default="shreynath/YaraDec")
     parser.add_argument("--asset", required=True)
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--checkpoint-weights-only", action="store_true")
     args = parser.parse_args()
     matches = [
         row
@@ -52,6 +54,12 @@ def main() -> int:
         raise ValueError("manifest destination is outside the artifact roots")
     if destination.exists() and not args.verify_only:
         raise FileExistsError(f"refusing to overwrite {destination}")
+    if args.checkpoint_weights_only and not (
+        destination.is_relative_to(ROOT / "build/models")
+        and destination.parent.name == "checkpoints"
+        and re.fullmatch(r"epoch-\d+", destination.name)
+    ):
+        raise ValueError("weights-only restoration requires a model checkpoint archive")
     # Keep extraction on the destination filesystem so final rename is atomic.
     staging = ROOT / "build/.artifact-restore"
     staging.mkdir(parents=True, exist_ok=True)
@@ -89,6 +97,11 @@ def main() -> int:
                     with tarfile.open(fileobj=process.stdout, mode="r|") as tar:
                         for member in tar:
                             validate_member(member, destination.name)
+                            if args.checkpoint_weights_only and PurePosixPath(member.name) not in {
+                                PurePosixPath(destination.name) / "model.safetensors",
+                                PurePosixPath(destination.name) / "state.json",
+                            }:
+                                continue
                             tar.extract(member, extracted, filter="data")
                             files += member.isfile()
                 finally:
@@ -98,6 +111,10 @@ def main() -> int:
             restored = extracted / destination.name
             if not restored.is_dir():
                 raise ValueError("archive does not contain the expected directory")
+            if args.checkpoint_weights_only and not all(
+                (restored / name).is_file() for name in ("model.safetensors", "state.json")
+            ):
+                raise ValueError("checkpoint archive lacks weights or state")
             if not args.verify_only:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 if destination.exists():
@@ -112,6 +129,7 @@ def main() -> int:
                         "verified": True,
                         "restored": not args.verify_only,
                         "destination": str(destination),
+                        "checkpoint_weights_only": args.checkpoint_weights_only,
                     }
                 )
             )

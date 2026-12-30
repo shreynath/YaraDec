@@ -1,5 +1,13 @@
 # Composition replay and verified checkpoint selection v0.13
 
+Completed: verified selection chose epoch 24. It recovered 37/96 structural
+validation and 26/96 structural test (63/192 total), 18/24 inspected composition
+probes, and 615/615 plus 615/615 older regression cases (1,230/1,230). The interval
+regression is fixed on this benchmark. Epoch 25 reached 38 structural validation
+recoveries but regressed to 612 older-validation recoveries, so selection rejected
+it. Six archives were remotely size/digest verified and locally pruned. Full
+selection and final reports are in `../YaraDec-Condition-67M-v0.13/`.
+
 This continues v0.12 epoch 21 with its weights and optimizer. The local
 random-initialized lineage remains 66,549,760 parameters, with no pretrained
 weights or tokenizer. The existing archived corpora and data partitions are

@@ -114,6 +114,13 @@ def select_verified_candidate(candidates: list[dict], regression_floor: int) -> 
     )
 
 
+def checkpoint_storage_estimate(checkpoint: Path) -> int:
+    present = sum(p.stat().st_size for p in checkpoint.iterdir() if p.is_file())
+    # A weights-only restore still produces two AdamW moment arrays when trained.
+    with_optimizer = 3 * (checkpoint / "model.safetensors").stat().st_size + 1024**2
+    return max(present, with_optimizer)
+
+
 def verified_validation_count(
     report: dict,
     config_path: Path,
@@ -190,7 +197,7 @@ def main() -> int:
             epochs = int(config["training"]["epochs"]) - int(state["epoch"])
             if not 1 <= epochs <= 5:
                 raise ValueError("each cycle must contain one to five additional epochs")
-            checkpoint_bytes = sum(p.stat().st_size for p in args.resume.iterdir() if p.is_file())
+            checkpoint_bytes = checkpoint_storage_estimate(args.resume)
             required = args.minimum_free_gib * 1024**3 + checkpoint_bytes * (epochs + 2)
             if shutil.disk_usage(ROOT).free < required:
                 raise ValueError("insufficient storage reserve; finish backup before training")

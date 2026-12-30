@@ -10,7 +10,65 @@ from pathlib import Path
 
 import pytest
 from scripts import archive_training_artifacts as backup
+from scripts import restore_training_artifact as restore
 from scripts.restore_training_artifact import validate_member
+
+
+@pytest.mark.skipif(not shutil.which("zstd"), reason="zstd is required for archive recovery")
+@pytest.mark.parametrize("weights_only", [False, True])
+def test_verified_restore_can_skip_unused_optimizer_state(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    weights_only: bool,
+) -> None:
+    source = tmp_path / "source/epoch-0001"
+    source.mkdir(parents=True)
+    for name, data in [
+        ("model.safetensors", b"weights"),
+        ("optimizer.safetensors", b"optimizer"),
+        ("state.json", b'{"epoch":1}'),
+    ]:
+        (source / name).write_bytes(data)
+    archive = tmp_path / "checkpoint.tar.zst"
+    backup._create_archive(source, archive)
+    destination = tmp_path / "build/models/run/checkpoints/epoch-0001"
+    manifest = tmp_path / "manifest.jsonl"
+    manifest.write_text(
+        json.dumps(
+            {
+                "asset": archive.name,
+                "source": str(destination.relative_to(tmp_path)),
+                "release_tag": "backup",
+                "bytes": archive.stat().st_size,
+                "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+            }
+        )
+        + "\n"
+    )
+
+    def download(command: list[str], **kwargs: object) -> None:
+        assert command[:3] == ["gh", "release", "download"]
+        shutil.copy2(archive, Path(command[command.index("--dir") + 1]) / archive.name)
+
+    monkeypatch.setattr(restore, "ROOT", tmp_path)
+    monkeypatch.setattr(restore.subprocess, "run", download)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "restore",
+            "--manifest",
+            str(manifest),
+            "--asset",
+            archive.name,
+            *(["--checkpoint-weights-only"] if weights_only else []),
+        ],
+    )
+    assert restore.main() == 0
+    assert (destination / "model.safetensors").read_bytes() == b"weights"
+    assert json.loads((destination / "state.json").read_text()) == {"epoch": 1}
+    assert (destination / "optimizer.safetensors").exists() is not weights_only
+    assert (source / "optimizer.safetensors").read_bytes() == b"optimizer"
 
 
 @pytest.mark.parametrize("remote_digest", [None, "sha256:incorrect", "correct"])

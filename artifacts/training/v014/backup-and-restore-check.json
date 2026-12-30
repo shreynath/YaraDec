@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-12-30T03:30:11.315832+00:00",
+  "verified_v013_assets": 6,
+  "verified_compressed_bytes": 4175884451,
+  "v013_completed_run_pruned": true,
+  "restored_for_continuation": [
+    "checkpoint epoch-0024 weights",
+    "checkpoint epoch-0024 state",
+    "checked-in run metadata"
+  ],
+  "optimizer_retained_locally": false,
+  "weights_sha256": "d663f97369a2382b6387becb8e52fb0ac50fc9bc84ee656f29a4f8738c207928",
+  "local_parent_bytes": 266241207
+}

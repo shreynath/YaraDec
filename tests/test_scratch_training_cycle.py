@@ -9,6 +9,16 @@ import pytest
 from scripts import run_scratch_training_cycle as cycle
 
 
+def test_weights_only_restore_reserves_space_for_new_optimizer_state(tmp_path: Path) -> None:
+    with (tmp_path / "model.safetensors").open("wb") as stream:
+        stream.truncate(4 * 1024**2)
+    (tmp_path / "state.json").write_text('{"epoch": 24}')
+    assert cycle.checkpoint_storage_estimate(tmp_path) >= 12 * 1024**2
+    with (tmp_path / "optimizer.safetensors").open("wb") as stream:
+        stream.truncate(24 * 1024**2)
+    assert cycle.checkpoint_storage_estimate(tmp_path) >= 28 * 1024**2
+
+
 def test_verified_selection_protects_regressions_and_prefers_actual_recovery() -> None:
     candidates = [
         {"epoch": 1, "structural_accepted": 90, "regression_accepted": 610, "validation_loss": 0.1},
