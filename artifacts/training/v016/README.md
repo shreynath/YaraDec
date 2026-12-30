@@ -24,6 +24,14 @@ compositions receive one additional training draw per row. The same immutable
 corpora provide 4,985 training rows and 10,771 draws per epoch. No held-out row,
 new corpus, or changed token codec is introduced.
 
+`lost-case-coverage.json` records the exact 11 structural losses to check after
+training. Each family already has 67–159 training examples, and every target
+token used by each lost case occurs in that family's training examples. None of
+the 11 has an identical model input in training. Thus these are composition
+generalization failures, rather than missing vocabulary; this coverage check
+does not prove recovery. It does not change the running configuration or add
+evaluation examples to training.
+
 Selection requires the union of previously accepted structural and regression
 validation identifiers from v0.13 and v0.15, in addition to 615/615 old validation
 recoveries. Duplicate identifiers are counted once. Test and probe outcomes are
