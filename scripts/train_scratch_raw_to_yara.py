@@ -35,6 +35,11 @@ from yaradec.scratch_model import (  # noqa: E402
     resolved_instruction_evidence,
     substitute_slots,
 )
+from yaradec.training.decoding_constraints import (  # noqa: E402
+    constraint_manifest,
+    output_token_bias,
+    validate_target_coverage,
+)
 from yaradec.training.input_tokens import (  # noqa: E402
     BYTE_INPUT,
     LEXEME_INPUT,
@@ -84,6 +89,7 @@ def read_config(path: Path) -> dict[str, Any]:
     validate_target_mode(config["training"].get("target_tokenization", BYTE_TARGET))
     input_mode = config["training"].get("input_tokenization", BYTE_INPUT)
     validate_input_mode(input_mode)
+    constraint_manifest(config["training"])
     if (
         input_mode == LEXEME_INPUT
         and config["training"].get("target_tokenization") != LEXEME_TARGET
@@ -132,6 +138,7 @@ def load_examples(config: dict[str, Any], root: Path, limit: int | None) -> list
         model_input = encode_evidence(
             model_input, config.get("training", {}).get("input_tokenization", BYTE_INPUT)
         )
+        validate_target_coverage(model_input, target, config.get("training", {}))
         if mode != BYTE_TARGET and "max_decoded_condition_bytes" in config["training"]:
             if len(expected) > int(config["training"]["max_decoded_condition_bytes"]):
                 raise ValueError(f"decoded target exceeds condition limit: {row['identifier']}")
@@ -315,6 +322,8 @@ def greedy_generate(model: RawYaraTransformer, example: Example, training: dict[
     model.eval()
     memory, source_mask = model.encode(mx.array(source), mx.array([input_length], dtype=mx.int32))
     generated = [BOS]
+    bias = output_token_bias(example.model_input, training)
+    bias = mx.array(bias) if bias is not None else None
     for _ in range(int(training["max_target_bytes"])):
         target = mx.array([generated], dtype=mx.int32)
         logits = model.decode(
@@ -323,6 +332,8 @@ def greedy_generate(model: RawYaraTransformer, example: Example, training: dict[
             memory,
             source_mask,
         )
+        if bias is not None:
+            logits = logits + bias
         token = int(mx.argmax(logits[0, -1]).item())
         if token == EOS:
             break
@@ -633,6 +644,7 @@ def main() -> int:
         "target_tokenization": target_mode,
         "input_tokenization": input_mode,
         "input_codec": input_codec_manifest(input_mode),
+        "decoding_constraints": constraint_manifest(training),
         "target_codec": target_codec_manifest(target_mode),
         "target_initialization": target_initialization,
         "input_representation": config["provenance"]["input"],

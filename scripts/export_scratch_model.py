@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from yaradec.training.decoding_constraints import constraint_manifest
 from yaradec.training.input_tokens import BYTE_INPUT, input_codec_manifest
 from yaradec.training.target_tokens import BYTE_TARGET, target_codec_manifest
 
@@ -119,6 +120,7 @@ def export_bundle(
         "input_codec": input_codec_manifest(
             config["training"].get("input_tokenization", BYTE_INPUT)
         ),
+        "decoding_constraints": constraint_manifest(config["training"]),
         "target_representation": provenance["target"],
         "validation": validation,
         "test": test,

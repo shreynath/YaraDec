@@ -23,6 +23,7 @@ from yaradec.limits import MAX_PATTERN_BYTES
 from yaradec.pipeline import recover_bytes
 from yaradec.reconstruction.model_adapter import compile_and_compare_code
 from yaradec.reconstruction.source import render_rules_with_condition_text
+from yaradec.training.decoding_constraints import constraint_manifest, output_token_bias
 from yaradec.training.input_tokens import BYTE_INPUT, encode_evidence, input_codec_manifest
 from yaradec.training.target_tokens import BYTE_TARGET, decode_target, target_codec_manifest
 
@@ -311,6 +312,12 @@ class ScratchConditionModel:
             ):
                 raise ScratchModelError(f"scratch-model bundle lacks exact {split} evidence")
         self.training = self.config["training"]
+        constraints = constraint_manifest(self.training)
+        if (
+            constraints["mode"] != "none"
+            and self.manifest.get("decoding_constraints") != constraints
+        ):
+            raise ScratchModelError("scratch-model decoding constraints mismatch")
         mode = self.training.get("target_tokenization", BYTE_TARGET)
         if mode != BYTE_TARGET and self.manifest.get("target_codec") != target_codec_manifest(mode):
             raise ScratchModelError("scratch-model target codec mismatch")
@@ -332,6 +339,8 @@ class ScratchConditionModel:
         ):
             raise ScratchModelError("lexeme model requires ASCII compiler evidence")
         evidence = encode_evidence(evidence, self.training.get("input_tokenization", BYTE_INPUT))
+        bias = output_token_bias(evidence, self.training)
+        bias = mx.array(bias) if bias is not None else None
         max_input = int(self.training["max_input_bytes"])
         input_length = len(evidence) + 1
         if input_length > max_input:
@@ -354,6 +363,8 @@ class ScratchConditionModel:
                     memory,
                     source_mask,
                 )
+                if bias is not None:
+                    logits = logits + bias
                 token = int(mx.argmax(logits[0, -1]).item())
                 if token == EOS:
                     return [bytes(generated[1:])]
@@ -375,6 +386,8 @@ class ScratchConditionModel:
                 mx.repeat(memory, count, axis=0),
                 mx.repeat(source_mask, count, axis=0),
             )
+            if bias is not None:
+                logits = logits + bias
             log_probs = np.asarray(mx.log(mx.softmax(logits[:, -1], axis=-1)))
             candidates: list[tuple[list[int], float]] = []
             candidate_width = min(VOCABULARY_SIZE, max(beam_width * 2, 4))

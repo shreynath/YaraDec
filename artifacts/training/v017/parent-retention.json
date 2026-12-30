@@ -1,0 +1,23 @@
+{
+  "schema": "yaradec.local-parent-retention/v1",
+  "source_checkpoint": "build/models/YaraDec-Condition-74M-v0.16/checkpoints/epoch-0001",
+  "retained_checkpoint": "build/models/YaraDec-Condition-74M-v0.16-resume/checkpoints/epoch-0001",
+  "method": "hard links to immutable completed checkpoint; no second allocation of model or optimizer data",
+  "files": {
+    "model.safetensors": {
+      "bytes": 295632854,
+      "same_inode_as_source": true
+    },
+    "optimizer.safetensors": {
+      "bytes": 591267218,
+      "same_inode_as_source": true
+    },
+    "state.json": {
+      "bytes": 3004,
+      "same_inode_as_source": true
+    }
+  },
+  "config_sha256": "a9feba97a5217f58dd3c7ad3b831b0c3620f8dbe0eaca706bf7af498fb0634a7",
+  "selected_epoch": 1,
+  "parent_selection_sha256": "f0d75c9a7bca3942f568bc5e4ed906f52bac2f6227e31a3243f7e267942bf093"
+}

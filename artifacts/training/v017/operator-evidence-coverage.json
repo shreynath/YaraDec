@@ -1,0 +1,63 @@
+{
+  "schema": "yaradec.operator-constraint-coverage/v1",
+  "config_sha256": "a9feba97a5217f58dd3c7ad3b831b0c3620f8dbe0eaca706bf7af498fb0634a7",
+  "policy": {
+    "mode": "input-operators-v1",
+    "operators": {
+      "132": "OP_UINT8",
+      "133": "OP_UINT16",
+      "134": "OP_UINT32",
+      "128": "OP_UINT16BE",
+      "129": "OP_UINT32BE",
+      "135": "OP_INT8",
+      "136": "OP_INT16",
+      "137": "OP_INT32",
+      "130": "OP_INT16BE",
+      "131": "OP_INT32BE",
+      "138": "OP_FILESIZE",
+      "149": "OP_INT_EQ",
+      "150": "OP_INT_NEQ",
+      "151": "OP_INT_LE",
+      "152": "OP_INT_GE",
+      "163": "OP_INT_LT",
+      "164": "OP_INT_GT",
+      "155": "OP_INT_ADD",
+      "156": "OP_INT_SUB",
+      "157": "OP_INT_MUL",
+      "158": "OP_INT_DIV",
+      "159": "OP_MOD",
+      "160": "OP_BITWISE_AND",
+      "161": "OP_BITWISE_OR",
+      "162": "OP_BITWISE_XOR",
+      "153": "OP_SHL",
+      "154": "OP_SHR",
+      "139": "OP_AND",
+      "140": "OP_OR",
+      "141": "OP_NOT"
+    },
+    "sha256": "4081a2bba9f84edf88923a6a2cd5fc8deff5591c65efc8988e2e63bf028f0457"
+  },
+  "groups": {
+    "primary_and_replay": {
+      "rows": 5177,
+      "dataset_sha256": "ca3adc37a279748689d26a7140b962e95272c2d4ae4a5ef05752873c568a3ac6",
+      "missing_target_operator_failures": 0
+    },
+    "older_suite": {
+      "rows": 4100,
+      "dataset_sha256": "1fb1e3817a9af76ca9b72ab1e010144bfac17fbb18c1f3392c9a263f7c36ab17",
+      "missing_target_operator_failures": 0
+    },
+    "composition_probe": {
+      "rows": 24,
+      "dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+      "missing_target_operator_failures": 0
+    }
+  },
+  "groups_have_replay_overlap": true,
+  "source_only_at_inference": true,
+  "training_loss_changed": false,
+  "old_failed_proposals_with_absent_operator": 10,
+  "old_structural_losses": 11,
+  "deployment_qualified": false
+}
