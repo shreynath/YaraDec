@@ -1,0 +1,31 @@
+{
+  "recorded_at": "2026-12-30T14:35:32.842580+00:00",
+  "removed_snapshot": "build/models/YaraDec-Condition-74M-v0.16-resume",
+  "original_checkpoint_files_still_present": true,
+  "reason": "Child has loaded model and optimizer and completed training steps. Removed temporary hard links; original checkpoint remains governed by verified archive pruning.",
+  "linked_checkpoint_bytes": 886903076,
+  "new_checkpoint_data_copies_created": 0,
+  "remote_receipts_if_original_already_pruned": [],
+  "files": [
+    {
+      "path": "checkpoints/epoch-0001/model.safetensors",
+      "bytes": 295632854,
+      "sha256": "e69705b113e6aefbafdf93ce45f847e8b419afcd383f697f93e0aa9ba58330f7"
+    },
+    {
+      "path": "checkpoints/epoch-0001/optimizer.safetensors",
+      "bytes": 591267218,
+      "sha256": "0896d20dda1fd1ba504ea8fb3aca1155dd472bbefc82fc023d9ad5d89cb60950"
+    },
+    {
+      "path": "checkpoints/epoch-0001/state.json",
+      "bytes": 3004,
+      "sha256": "92d498bfe81009b5e6a4980cc23985f2e1532fe92fa62dbae389094fbe65a8cd"
+    },
+    {
+      "path": "run.json",
+      "bytes": 12224,
+      "sha256": "7bad0cad25f63efad148c77cdb9da536a213c3baf5d2572c1874a457d3666b97"
+    }
+  ]
+}
