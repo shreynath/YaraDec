@@ -1,0 +1,7 @@
+{
+  "schema": "yaradec.verified-validation-selection/v1",
+  "selected_epoch": 3,
+  "test_used_for_selection": false,
+  "selection_reason": "frozen checkpoint already selected by v0.17 validation, before slot-budget preflight",
+  "parent_selection_sha256": "eb612e69159e66392128267cadf19b72e9fc599348e76e48a5f47845c558b567"
+}

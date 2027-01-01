@@ -1,0 +1,558 @@
+{
+  "schema": "yaradec.scratch-checkpoint-audit/v1",
+  "complete": true,
+  "decoding_constraints": {
+    "mode": "input-evidence-fallback-v1",
+    "primary": {
+      "mode": "input-operators-and-slots-v1",
+      "operators": {
+        "132": "OP_UINT8",
+        "133": "OP_UINT16",
+        "134": "OP_UINT32",
+        "128": "OP_UINT16BE",
+        "129": "OP_UINT32BE",
+        "135": "OP_INT8",
+        "136": "OP_INT16",
+        "137": "OP_INT32",
+        "130": "OP_INT16BE",
+        "131": "OP_INT32BE",
+        "138": "OP_FILESIZE",
+        "149": "OP_INT_EQ",
+        "150": "OP_INT_NEQ",
+        "151": "OP_INT_LE",
+        "152": "OP_INT_GE",
+        "163": "OP_INT_LT",
+        "164": "OP_INT_GT",
+        "155": "OP_INT_ADD",
+        "156": "OP_INT_SUB",
+        "157": "OP_INT_MUL",
+        "158": "OP_INT_DIV",
+        "159": "OP_MOD",
+        "160": "OP_BITWISE_AND",
+        "161": "OP_BITWISE_OR",
+        "162": "OP_BITWISE_XOR",
+        "153": "OP_SHL",
+        "154": "OP_SHR",
+        "139": "OP_AND",
+        "140": "OP_OR",
+        "141": "OP_NOT"
+      },
+      "slots": {
+        "167": "<N0>",
+        "168": "<N1>",
+        "169": "<N2>",
+        "170": "<N3>",
+        "171": "<N4>",
+        "172": "<N5>",
+        "173": "<N6>",
+        "174": "<N7>",
+        "175": "<N8>",
+        "176": "<N9>",
+        "177": "<N10>",
+        "178": "<N11>",
+        "179": "<N12>",
+        "180": "<N13>",
+        "181": "<N14>",
+        "182": "<N15>",
+        "183": "<N16>",
+        "184": "<N17>",
+        "185": "<N18>",
+        "186": "<N19>",
+        "187": "<N20>",
+        "188": "<N21>",
+        "189": "<N22>",
+        "190": "<N23>",
+        "191": "<N24>",
+        "192": "<N25>",
+        "193": "<N26>",
+        "194": "<N27>",
+        "195": "<N28>",
+        "196": "<N29>",
+        "197": "<N30>",
+        "198": "<N31>",
+        "199": "<S0>",
+        "200": "<S1>",
+        "201": "<S2>",
+        "202": "<S3>",
+        "203": "<S4>",
+        "204": "<S5>",
+        "205": "<S6>",
+        "206": "<S7>",
+        "207": "<S8>",
+        "208": "<S9>",
+        "209": "<S10>",
+        "210": "<S11>",
+        "211": "<S12>",
+        "212": "<S13>",
+        "213": "<S14>",
+        "214": "<S15>",
+        "215": "<R0>",
+        "216": "<R1>",
+        "217": "<R2>",
+        "218": "<R3>",
+        "219": "<T0>",
+        "220": "<T1>",
+        "221": "<T2>",
+        "222": "<T3>",
+        "223": "<T4>",
+        "224": "<T5>",
+        "225": "<T6>",
+        "226": "<T7>"
+      },
+      "slot_budget": "generated prefix count must be less than input count",
+      "sha256": "fc1e907a7cdb1331f48fc7210ad94620b6e71817b51b4b8def939557dc7250ba"
+    },
+    "fallback": {
+      "mode": "input-evidence-counts-ordered-v1",
+      "operators": {
+        "132": "OP_UINT8",
+        "133": "OP_UINT16",
+        "134": "OP_UINT32",
+        "128": "OP_UINT16BE",
+        "129": "OP_UINT32BE",
+        "135": "OP_INT8",
+        "136": "OP_INT16",
+        "137": "OP_INT32",
+        "130": "OP_INT16BE",
+        "131": "OP_INT32BE",
+        "138": "OP_FILESIZE",
+        "149": "OP_INT_EQ",
+        "150": "OP_INT_NEQ",
+        "151": "OP_INT_LE",
+        "152": "OP_INT_GE",
+        "163": "OP_INT_LT",
+        "164": "OP_INT_GT",
+        "155": "OP_INT_ADD",
+        "156": "OP_INT_SUB",
+        "157": "OP_INT_MUL",
+        "158": "OP_INT_DIV",
+        "159": "OP_MOD",
+        "160": "OP_BITWISE_AND",
+        "161": "OP_BITWISE_OR",
+        "162": "OP_BITWISE_XOR",
+        "153": "OP_SHL",
+        "154": "OP_SHR",
+        "139": "OP_AND",
+        "140": "OP_OR",
+        "141": "OP_NOT"
+      },
+      "slots": {
+        "167": "<N0>",
+        "168": "<N1>",
+        "169": "<N2>",
+        "170": "<N3>",
+        "171": "<N4>",
+        "172": "<N5>",
+        "173": "<N6>",
+        "174": "<N7>",
+        "175": "<N8>",
+        "176": "<N9>",
+        "177": "<N10>",
+        "178": "<N11>",
+        "179": "<N12>",
+        "180": "<N13>",
+        "181": "<N14>",
+        "182": "<N15>",
+        "183": "<N16>",
+        "184": "<N17>",
+        "185": "<N18>",
+        "186": "<N19>",
+        "187": "<N20>",
+        "188": "<N21>",
+        "189": "<N22>",
+        "190": "<N23>",
+        "191": "<N24>",
+        "192": "<N25>",
+        "193": "<N26>",
+        "194": "<N27>",
+        "195": "<N28>",
+        "196": "<N29>",
+        "197": "<N30>",
+        "198": "<N31>",
+        "199": "<S0>",
+        "200": "<S1>",
+        "201": "<S2>",
+        "202": "<S3>",
+        "203": "<S4>",
+        "204": "<S5>",
+        "205": "<S6>",
+        "206": "<S7>",
+        "207": "<S8>",
+        "208": "<S9>",
+        "209": "<S10>",
+        "210": "<S11>",
+        "211": "<S12>",
+        "212": "<S13>",
+        "213": "<S14>",
+        "214": "<S15>",
+        "215": "<R0>",
+        "216": "<R1>",
+        "217": "<R2>",
+        "218": "<R3>",
+        "219": "<T0>",
+        "220": "<T1>",
+        "221": "<T2>",
+        "222": "<T3>",
+        "223": "<T4>",
+        "224": "<T5>",
+        "225": "<T6>",
+        "226": "<T7>"
+      },
+      "slot_budget": "generated prefix count must be less than input count",
+      "numeric_order": "output numeric slots must be a subsequence of encoded input numeric slots",
+      "operator_budget": "generated operator prefix count must be less than input count",
+      "sha256": "b8a35a27229161ee52eab3b4d842b40b0c53dce285a2340422dfda998a7c22b3"
+    },
+    "proposal_strategy": "return a verified primary proposal; otherwise try the strict fallback",
+    "maximum_decoding_passes": 2,
+    "sha256": "512fdfb50e8aa4fbc86ac57d94f24bbe3b1ada2d423799966980e753ec514140"
+  },
+  "maximum_decoding_passes": 2,
+  "maximum_candidate_verifications": 18,
+  "name": "YaraDec-Condition-74M-v0.18",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-74M-v0.17/checkpoints/epoch-0003",
+  "checkpoint_epoch": 3,
+  "parameters": 73900032,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": false,
+  "config_sha256": "97b2324c855254bf1a413f48752494b8f376d499958503d68b436be50388c892",
+  "weights_sha256": "f781f7c5ca890d4dab25e98380aebd9260fe0e8fdf7f49e2cb091657a181e685",
+  "dataset_sha256": "ca3adc37a279748689d26a7140b962e95272c2d4ae4a5ef05752873c568a3ac6",
+  "evaluation_spec_sha256": null,
+  "elapsed_seconds": 50.72589612498996,
+  "inference_and_verification_seconds": {
+    "median": 0.2046112085081404,
+    "max": 1.737333375000162
+  },
+  "mlx_peak_memory_bytes": 1076238225,
+  "validation": {
+    "total": 96,
+    "exact": 90,
+    "accepted": 90,
+    "accepted_candidate_ranks": {
+      "1": 39,
+      "2": 27,
+      "3": 9,
+      "4": 5,
+      "5": 3,
+      "6": 4,
+      "7": 1,
+      "8": 1,
+      "9": 0,
+      "12": 1
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 6,
+        "exact": 6,
+        "accepted": 6
+      },
+      "mask_read_boolean": {
+        "total": 5,
+        "exact": 5,
+        "accepted": 5
+      },
+      "negated_boolean": {
+        "total": 6,
+        "exact": 6,
+        "accepted": 6
+      },
+      "nested_boolean": {
+        "total": 19,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_size_boolean": {
+        "total": 10,
+        "exact": 9,
+        "accepted": 9
+      },
+      "range_arithmetic": {
+        "total": 3,
+        "exact": 3,
+        "accepted": 3
+      },
+      "range_comparison": {
+        "total": 10,
+        "exact": 10,
+        "accepted": 10
+      },
+      "read_comparison": {
+        "total": 2,
+        "exact": 2,
+        "accepted": 2
+      },
+      "shift_read_boolean": {
+        "total": 7,
+        "exact": 6,
+        "accepted": 6
+      },
+      "size_arithmetic_boolean": {
+        "total": 3,
+        "exact": 3,
+        "accepted": 3
+      },
+      "string_numeric_boolean": {
+        "total": 14,
+        "exact": 14,
+        "accepted": 14
+      },
+      "two_reads_arithmetic": {
+        "total": 11,
+        "exact": 11,
+        "accepted": 11
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Curriculum_000068",
+        "structure": "shift_read_boolean",
+        "target": "uint8(3) >> 2 <= 3 or uint16(7) == 127",
+        "generated": "uint8(3) >> 2 <= 7 or uint16(127) == N",
+        "accepted": false,
+        "error": "line 4: undefined identifier \"N\""
+      },
+      {
+        "identifier": "Curriculum_000378",
+        "structure": "numeric_size_boolean",
+        "target": "uint8(7) == 7 or filesize > 170",
+        "generated": "uint8(7) > 7 or filesize 170",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected integer number, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_001208",
+        "structure": "nested_boolean",
+        "target": "(uint8(7) == 7 or uint16(5) == 31) and filesize < 202",
+        "generated": "(uint16(7) < 5 or uint8(31) == 202) and filesize i in i in i)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected identifier, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_001403",
+        "structure": "nested_boolean",
+        "target": "(uint8(0) != 5 or uint8(0) == 3) and filesize < 476",
+        "generated": "(uint8(0) < 5 or uint8(3) == 476) and filesize : in ontai)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected ':', expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_001468",
+        "structure": "nested_boolean",
+        "target": "(uint8(3) != 3 or uint8(2) == 1) and filesize < 195",
+        "generated": "(uint8(3) == 2 or uint8(1) != 195) and filesize < N",
+        "accepted": false,
+        "error": "line 4: undefined identifier \"N\""
+      },
+      {
+        "identifier": "Curriculum_001572",
+        "structure": "nested_boolean",
+        "target": "(uint16(7) != 1 or uint16(2) == 1) and filesize < 215",
+        "generated": "filesize and 66(uint16(7) == 1 or uint16(2) != 215",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected '(', expecting '}'"
+      }
+    ]
+  },
+  "test": {
+    "total": 96,
+    "exact": 81,
+    "accepted": 81,
+    "accepted_candidate_ranks": {
+      "1": 49,
+      "2": 14,
+      "3": 7,
+      "4": 2,
+      "5": 4,
+      "6": 3,
+      "7": 1,
+      "9": 0,
+      "10": 1
+    },
+    "by_structure": {
+      "arithmetic_chain": {
+        "total": 7,
+        "exact": 7,
+        "accepted": 7
+      },
+      "mask_read_boolean": {
+        "total": 14,
+        "exact": 13,
+        "accepted": 13
+      },
+      "negated_boolean": {
+        "total": 9,
+        "exact": 8,
+        "accepted": 8
+      },
+      "nested_boolean": {
+        "total": 21,
+        "exact": 13,
+        "accepted": 13
+      },
+      "numeric_size_boolean": {
+        "total": 4,
+        "exact": 4,
+        "accepted": 4
+      },
+      "range_arithmetic": {
+        "total": 4,
+        "exact": 4,
+        "accepted": 4
+      },
+      "range_comparison": {
+        "total": 6,
+        "exact": 6,
+        "accepted": 6
+      },
+      "read_comparison": {
+        "total": 5,
+        "exact": 5,
+        "accepted": 5
+      },
+      "shift_read_boolean": {
+        "total": 4,
+        "exact": 2,
+        "accepted": 2
+      },
+      "size_arithmetic_boolean": {
+        "total": 9,
+        "exact": 9,
+        "accepted": 9
+      },
+      "string_range_boolean": {
+        "total": 3,
+        "exact": 0,
+        "accepted": 0
+      },
+      "two_reads_arithmetic": {
+        "total": 10,
+        "exact": 10,
+        "accepted": 10
+      }
+    },
+    "failures": [
+      {
+        "identifier": "Curriculum_000024",
+        "structure": "string_range_boolean",
+        "target": "$a in (0..197) or filesize >= 204",
+        "generated": "$a in (0..197)at 204)",
+        "accepted": false,
+        "error": "line 6: syntax error, unexpected <at>, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000102",
+        "structure": "string_range_boolean",
+        "target": "$a in (0..412) or filesize >= 473",
+        "generated": "$a in (0..412) : filesize >= 473",
+        "accepted": false,
+        "error": "line 6: syntax error, unexpected ':', expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000106",
+        "structure": "mask_read_boolean",
+        "target": "uint16(4) & 3 == 1 and uint16(3) >= 61",
+        "generated": "uint16(4) & 3 == 1 and uint16(61)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_000168",
+        "structure": "nested_boolean",
+        "target": "(uint8(6) <= 1 or uint8(1) == 7) and filesize < 263",
+        "generated": "(uint8(6) == 1 or uint8(7)= < 263) and filesize = <= : in i)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected '=', expecting <or> or <and>"
+      },
+      {
+        "identifier": "Curriculum_000363",
+        "structure": "nested_boolean",
+        "target": "(uint8(1) != 13 or uint16(4) == 1) and filesize < 45",
+        "generated": "(uint16(1) < 13 or uint8(4) == 1) and filesize 45",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected integer number, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000402",
+        "structure": "nested_boolean",
+        "target": "(uint16(2) == 3 or uint16(3) == 31) and filesize < 304",
+        "generated": "(uint16(2) < 3 or uint16(31) == 304) and filesize 6(=6(intai)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected integer number, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000475",
+        "structure": "negated_boolean",
+        "target": "not (uint8(5) < 2 and uint16(2) == 1)",
+        "generated": "not (uint8(5) < 2 and uint16(1) == N3 : !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!=ai)",
+        "accepted": false,
+        "error": "line 4: undefined identifier \"N3\""
+      },
+      {
+        "identifier": "Curriculum_000505",
+        "structure": "string_range_boolean",
+        "target": "$a in (0..207) or filesize >= 268",
+        "generated": "$a in (0..207)at(268)",
+        "accepted": false,
+        "error": "line 6: syntax error, unexpected <at>, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000545",
+        "structure": "nested_boolean",
+        "target": "(uint16(1) == 1 or uint16(2) == 3) and filesize < 444",
+        "generated": "filesize and 66(uint16(1) == 2 or uint16(3) == 444",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected '(', expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000844",
+        "structure": "nested_boolean",
+        "target": "(uint8(2) > 2 or uint16(3) == 7) and filesize < 492",
+        "generated": "(uint16(2) < 3 or uint8(7) == 492) and filesize i in i in i)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected identifier, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_000952",
+        "structure": "shift_read_boolean",
+        "target": "uint16(3) >> 3 < 1 or uint8(4) == 29",
+        "generated": "uint16(3) >> 1 == 4 or uint8(29)=N4",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected '=', expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_001195",
+        "structure": "nested_boolean",
+        "target": "(uint16(2) <= 2 or uint16(5) == 15) and filesize < 355",
+        "generated": "(uint16(2) < 5 or uint16(15) == 355) and filesize 6(= <= N",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected integer number, expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_001299",
+        "structure": "nested_boolean",
+        "target": "(uint8(5) > 1 or uint16(1) == 31) and filesize < 342",
+        "generated": "(uint16(5) < 1 or uint8(31) == 342) and filesize : in ontai)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected ':', expecting '}'"
+      },
+      {
+        "identifier": "Curriculum_001602",
+        "structure": "shift_read_boolean",
+        "target": "uint16(3) >> 1 > 7 and uint8(3) == 5",
+        "generated": "uint16(3) >> 1 == 7 and uint8(5)",
+        "accepted": false,
+        "error": null
+      },
+      {
+        "identifier": "Curriculum_001728",
+        "structure": "nested_boolean",
+        "target": "(uint8(4) != 127 or uint16(4) == 31) and filesize < 489",
+        "generated": "(uint16(4) < 127 or uint8(31) == 489) and filesize i in i in i)",
+        "accepted": false,
+        "error": "line 4: syntax error, unexpected identifier, expecting '}'"
+      }
+    ]
+  }
+}

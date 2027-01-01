@@ -1,5 +1,16 @@
 # Source slot-use limits v0.18
 
+The final frozen-checkpoint fallback preflight passed all preservation comparisons:
+90/96 structural validation and 81/96 test (171/192), 24/24 composition probes,
+and 1,230/1,230 older regressions. `Curriculum_000860` now produces its exact
+condition and passes compiler verification (candidate rank10, approximately
+0.69 seconds in this audit). Every accepted case from v0.13, v0.17, the v0.17
+operator-only preflight, and the 169-case count-only preflight is retained.
+`../research-reference.json` records this stronger frozen reference and its
+verified remote weight archive. It is a research promotion, not deployment:
+21 structural development cases remain unresolved, and incremental recovery
+beyond the deterministic core has not been demonstrated.
+
 The active candidate uses `configs/scratch_raw_to_yara_74m_v018_fallback.json`.
 The slot-count-only and ordered-slot configurations are separate, frozen
 development experiments; their audits remain reviewable rather than overwritten.
@@ -27,7 +38,7 @@ counts, greedy/runtime agreement, and unchanged operator-only decoding.
 
 The preflight evaluates the already-selected v0.17 epoch3 with frozen weights,
 before any new learning. Full case journals and reference comparisons are kept
-in `decoding-preflight/`. The planned training continuation keeps 73,900,032
+in the separate preflight directories. The training continuation keeps 73,900,032
 parameters and restores the same optimizer. Four epochs (4–7) use learning rate
 1e-6. Masked-read training replay rises from four to six draws per existing row;
 all previous replay remains. The immutable corpora provide 4,985 training rows
@@ -59,3 +70,9 @@ the checked-in review. The restored parent is removed after the child loads it,
 with a cleanup receipt. Completed child artifacts follow verified GitHub backup
 and local pruning. No candidate replaces all earlier references or deploys
 automatically; complete case preservation and independent qualification are required.
+
+The new continuation protects the final preflight's 171 accepted structural
+cases, all probes, and all regressions. Validation-only checkpoint selection
+requires preserving all 90 accepted validation cases; full audits check all
+remaining preserved identifiers after selection. The frozen reference stays
+available if further training loses any of them.

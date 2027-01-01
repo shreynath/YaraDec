@@ -1,0 +1,58 @@
+{
+  "schema": "yaradec.case-preservation-comparison/v1",
+  "preserves_all_previously_verified_cases": true,
+  "older_regression_suite_clean": true,
+  "new_composition_recoveries": 2,
+  "eligible_for_research_promotion": true,
+  "deployment_qualified": false,
+  "baseline_replaced": false,
+  "scopes": {
+    "structural": {
+      "total": 192,
+      "baseline_accepted": 169,
+      "candidate_accepted": 171,
+      "lost": [],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000860",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000340",
+          "structure": "mask_read_boolean"
+        }
+      ],
+      "baseline_report_sha256": "5b9a138c7dcd2506cacd5331f3262d05c683ea1c5ecd667cb0548a653d7a7772",
+      "candidate_report_sha256": "248e6da3154f631be06618f87f73edd299c095c39528223a587bdf18ecbb3a15",
+      "baseline_journal_sha256": "f01c1fa49239e5d44fe5842f2695aff7ee68fe047ded9e98f374756bad6ab2ad",
+      "candidate_journal_sha256": "b99aa83e4401082853eda77ede9f466005c3f2286521c8a54ddda964370e54fa"
+    },
+    "composition": {
+      "total": 24,
+      "baseline_accepted": 24,
+      "candidate_accepted": 24,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "1c5e0c65efc4a0d63d3babc287626b03e28ce9b82e781a6d90c5d5dec2bda5f1",
+      "candidate_report_sha256": "88d5b762972cb3ce58193c93ae94833929cef1872e12df2b9ae72fba63f5925e",
+      "baseline_journal_sha256": "a216c5ae1815a12d86e28553053d322363f8092c12e9a670018f2615231ee8d7",
+      "candidate_journal_sha256": "fc477389f752e8a1dffb9b3ceb9b9e2eee50eea8d516679460ceb32a5e73bf28"
+    },
+    "regression": {
+      "total": 1230,
+      "baseline_accepted": 1230,
+      "candidate_accepted": 1230,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "5477d0b528651bf980ddecc5da301013c3a9d94d3d2931ffd747969825d9e0f2",
+      "candidate_report_sha256": "c777fb6768ce382f49209b1e5185179a07b15b8986c7d98cd066c2bf127117a0",
+      "baseline_journal_sha256": "d8e107595a4c3a3890efccb9acc8f279a0dc7aa390c26d4bd0d7cd8a9756cbba",
+      "candidate_journal_sha256": "f35add44a1d6036f700acb8f2f874f3e577de1c60a0b83178324e0aa94f0196a"
+    }
+  },
+  "baseline": "artifacts/training/v018/decoding-preflight",
+  "candidate": "artifacts/training/v018/fallback-preflight",
+  "selected_epoch": 3
+}

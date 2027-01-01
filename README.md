@@ -65,6 +65,12 @@ The [v0.17 decoding preflight](artifacts/training/v017/README.md) recovered
 146/192 structural cases, all 24 probes, and all 1,230 regressions on frozen
 weights using compiler-evidence-guided search. One earlier structural success
 is still lost, and external deployment qualification remains unmet.
+The [v0.18 operand-recovery reference](artifacts/training/v018/README.md) fixes
+that case and preserves every earlier accepted case: 171/192 structural,
+24/24 probes, and 1,230/1,230 regressions. It uses a bounded verified fallback
+with up to two beam-8 passes. Further training is gated against this frozen
+reference; the remaining structural failures and external qualification still
+block deployment.
 
 ## Historical project documentation
 

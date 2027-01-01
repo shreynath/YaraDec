@@ -1,0 +1,38 @@
+{
+  "schema": "yaradec.research-reference/v1",
+  "name": "v0.18 frozen operand-recovery reference",
+  "config": "configs/scratch_raw_to_yara_74m_v018_fallback.json",
+  "config_sha256": "97b2324c855254bf1a413f48752494b8f376d499958503d68b436be50388c892",
+  "weights_sha256": "f781f7c5ca890d4dab25e98380aebd9260fe0e8fdf7f49e2cb091657a181e685",
+  "weights_archive": {
+    "archived_at": "2026-12-30T15:38:15.404032+00:00",
+    "asset": "model--YaraDec-Condition-74M-v0.17--checkpoint--epoch-0003.tar.zst",
+    "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/972462796",
+    "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v017-2026-12-30/model--YaraDec-Condition-74M-v0.17--checkpoint--epoch-0003.tar.zst",
+    "bytes": 817233514,
+    "compression_window_log": 29,
+    "release_tag": "local-training-v017-2026-12-30",
+    "remote_digest": "sha256:2fab0aa25926f86e199b9f6b56c74679487b4a25d846ed16d5189bc0fca3007c",
+    "sha256": "2fab0aa25926f86e199b9f6b56c74679487b4a25d846ed16d5189bc0fca3007c",
+    "source": "build/models/YaraDec-Condition-74M-v0.17/checkpoints/epoch-0003"
+  },
+  "audit_directory": "artifacts/training/v018/fallback-preflight",
+  "structural_accepted": 171,
+  "structural_total": 192,
+  "composition_accepted": 24,
+  "composition_total": 24,
+  "regression_accepted": 1230,
+  "regression_total": 1230,
+  "preserves_prior_references": [
+    "artifacts/training/YaraDec-Condition-67M-v0.13",
+    "artifacts/training/YaraDec-Condition-74M-v0.17",
+    "artifacts/training/v017/decoding-preflight",
+    "artifacts/training/v018/decoding-preflight"
+  ],
+  "scope": "inspected synthetic development benchmarks; inference-policy improvement on frozen v0.17 weights",
+  "parameters": 73900032,
+  "maximum_decoding_passes": 2,
+  "maximum_candidate_verifications": 18,
+  "deployment_qualified": false,
+  "incremental_recovery_beyond_deterministic_core_demonstrated": false
+}
