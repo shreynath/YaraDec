@@ -1,0 +1,69 @@
+{
+  "recorded_at": "2027-01-01T16:54:13.849368+00:00",
+  "removed_restored_parent": "build/models/YaraDec-Condition-74M-v0.17",
+  "removed_bytes": 886916540,
+  "reason": "Verified archive restored the required model/optimizer; child provenance matches and completed optimizer steps confirm state is loaded. GitHub checkpoint/root receipts remain size/digest verified.",
+  "remote_assets": [
+    {
+      "archived_at": "2026-12-30T15:38:15.404032+00:00",
+      "asset": "model--YaraDec-Condition-74M-v0.17--checkpoint--epoch-0003.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/972462796",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v017-2026-12-30/model--YaraDec-Condition-74M-v0.17--checkpoint--epoch-0003.tar.zst",
+      "bytes": 817233514,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v017-2026-12-30",
+      "remote_digest": "sha256:2fab0aa25926f86e199b9f6b56c74679487b4a25d846ed16d5189bc0fca3007c",
+      "sha256": "2fab0aa25926f86e199b9f6b56c74679487b4a25d846ed16d5189bc0fca3007c",
+      "source": "build/models/YaraDec-Condition-74M-v0.17/checkpoints/epoch-0003"
+    },
+    {
+      "archived_at": "2026-12-30T16:01:56.525719+00:00",
+      "asset": "model--YaraDec-Condition-74M-v0.17--run-root.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/972609708",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v017-2026-12-30/model--YaraDec-Condition-74M-v0.17--run-root.tar.zst",
+      "bytes": 273752429,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v017-2026-12-30",
+      "remote_digest": "sha256:001e8221a9bd67ef89555ec65abed3cd80431bb7a351083415b223fb3db7854a",
+      "sha256": "001e8221a9bd67ef89555ec65abed3cd80431bb7a351083415b223fb3db7854a",
+      "source": "build/models/YaraDec-Condition-74M-v0.17"
+    }
+  ],
+  "files": [
+    {
+      "path": "run.json",
+      "bytes": 13026,
+      "sha256": "fbe7f8c2f9ff7b2441e73b19f3e4569e84ab2bc603d62662c6e9f866cdd5f2e1"
+    },
+    {
+      "path": "checkpoints/epoch-0003/._optimizer.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0003/model.safetensors",
+      "bytes": 295632854,
+      "sha256": "f781f7c5ca890d4dab25e98380aebd9260fe0e8fdf7f49e2cb091657a181e685"
+    },
+    {
+      "path": "checkpoints/epoch-0003/._state.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0003/state.json",
+      "bytes": 2961,
+      "sha256": "e03f2bf174db3cc04b20d77ee87976be32ca2f4e95cce234321f4473ac0d45d5"
+    },
+    {
+      "path": "checkpoints/epoch-0003/._model.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0003/optimizer.safetensors",
+      "bytes": 591267210,
+      "sha256": "0180d5d12af0a95a3ab7973b1ac1688e0d7cfda2a83d115040ce2214c1fcbf89"
+    }
+  ]
+}
