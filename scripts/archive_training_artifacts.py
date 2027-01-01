@@ -15,15 +15,20 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ASSET_BYTES = 2_000_000_000
+MULTIPART_THRESHOLD = 256 * 1024**2
+PART_BYTES = 64 * 1024**2
 
 
-def _run(*args: str, capture: bool = False) -> subprocess.CompletedProcess[str]:
+def _run(
+    *args: str, capture: bool = False, timeout: float | None = None
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         args,
         check=True,
         text=True,
         capture_output=capture,
         cwd=ROOT,
+        timeout=timeout,
     )
 
 
@@ -100,8 +105,9 @@ def _upload(repo: str, tag: str, archive: Path, attempts: int = 12) -> None:
                 "--repo",
                 repo,
                 "--clobber",
+                timeout=600,
             )
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
             if attempt == attempts:
                 raise
             delay = min(60, 5 * (2 ** (attempt - 1)))
@@ -121,6 +127,72 @@ def _upload(repo: str, tag: str, archive: Path, attempts: int = 12) -> None:
             return
 
 
+def _upload_verified(repo: str, tag: str, path: Path, *, reuse: bool = False) -> dict:
+    size, digest = path.stat().st_size, _sha256(path)
+    if size > MAX_ASSET_BYTES:
+        raise ValueError("individual upload exceeds GitHub's asset limit")
+    remote = None
+    if reuse:
+        try:
+            remote = _remote_asset(repo, tag, path.name)
+        except RuntimeError:
+            pass
+    if remote is None or remote.get("size") != size or remote.get("digest") != f"sha256:{digest}":
+        _upload(repo, tag, path)
+        remote = _remote_asset(repo, tag, path.name)
+    if int(remote.get("size", -1)) != size:
+        raise RuntimeError(f"remote size mismatch for {path.name}")
+    if remote.get("digest") != f"sha256:{digest}":
+        raise RuntimeError(f"remote SHA-256 mismatch for {path.name}")
+    return {
+        "asset": path.name,
+        "bytes": size,
+        "sha256": digest,
+        "remote_digest": remote["digest"],
+        "asset_api_url": remote.get("apiUrl"),
+        "asset_browser_url": remote.get("url"),
+    }
+
+
+def upload_archive(repo: str, tag: str, archive: Path) -> dict:
+    """Resume large uploads at verified 64-MiB boundaries; publish descriptor last."""
+    size, digest = archive.stat().st_size, _sha256(archive)
+    if size <= MULTIPART_THRESHOLD:
+        return _upload_verified(repo, tag, archive)
+    parts = []
+    with archive.open("rb") as stream:
+        index = 1
+        while chunk := stream.read(PART_BYTES):
+            part = archive.with_name(f"{archive.name}.{digest[:12]}.part-{index:05d}")
+            part.write_bytes(chunk)
+            parts.append(_upload_verified(repo, tag, part, reuse=True))
+            part.unlink()
+            print(
+                json.dumps(
+                    {
+                        "event": "archive_part_verified",
+                        "archive": archive.name,
+                        "part": index,
+                        "bytes": len(chunk),
+                    }
+                ),
+                flush=True,
+            )
+            index += 1
+    payload = {
+        "format": "tar.zst.parts/v1",
+        "archive_name": archive.name,
+        "archive_bytes": size,
+        "archive_sha256": digest,
+        "parts": parts,
+    }
+    descriptor = archive.with_name(archive.name + ".parts.json")
+    descriptor.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    receipt = {**_upload_verified(repo, tag, descriptor, reuse=True), **payload}
+    descriptor.unlink()
+    return receipt
+
+
 def _archive_upload_verify(
     source: Path,
     *,
@@ -138,27 +210,14 @@ def _archive_upload_verify(
         archive.unlink()
     _create_archive(source, archive)
     size = archive.stat().st_size
-    if size > MAX_ASSET_BYTES:
-        raise RuntimeError(f"archive exceeds GitHub's per-asset limit ({size} bytes): {source}")
     digest = _sha256(archive)
-    _upload(repo, tag, archive)
-    remote = _remote_asset(repo, tag, asset_name)
-    if int(remote.get("size", -1)) != size:
-        raise RuntimeError(f"remote size mismatch for {asset_name}")
-    remote_digest = remote.get("digest")
-    if remote_digest != f"sha256:{digest}":
-        raise RuntimeError(f"remote SHA-256 mismatch for {asset_name}")
+    receipt = upload_archive(repo, tag, archive)
     _record(
         manifest,
         {
             "archived_at": datetime.now(UTC).isoformat(),
-            "asset": asset_name,
-            "asset_api_url": remote.get("apiUrl"),
-            "asset_browser_url": remote.get("url"),
-            "bytes": size,
+            **receipt,
             "release_tag": tag,
-            "remote_digest": remote_digest,
-            "sha256": digest,
             "source": str(source.relative_to(ROOT)),
             "compression_window_log": 29,
         },
@@ -174,7 +233,7 @@ def _archive_upload_verify(
             {
                 "event": "archived",
                 "source": str(source.relative_to(ROOT)),
-                "asset": asset_name,
+                "asset": receipt["asset"],
                 "bytes": size,
                 "sha256": digest,
                 "pruned": prune,

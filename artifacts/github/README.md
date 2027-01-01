@@ -90,6 +90,20 @@ directory intact. A successful invocation does not schedule future runs: there
 is no recurring backup daemon installed. Invoke backup at each completed batch
 before generating additional corpora or starting another training run.
 
+Archives larger than 256 MiB now upload as 64 MiB content-addressed pieces. A
+`.tar.zst.parts.json` descriptor is uploaded and verified only after every piece
+passes remote size/SHA-256 verification. The receipt records the descriptor,
+all part receipts, and the complete archive digest. Interrupted retries reuse
+already verified pieces. Each upload attempt has a ten-minute timeout. Sources
+are retained until the complete set verifies; a partial upload is not a backup.
+
+Restore a multipart unit by passing its descriptor asset name to the same
+restore helper. It verifies the descriptor against the receipt, downloads and
+verifies one piece at a time, appends it to the archive and deletes that temporary
+piece, then verifies the complete archive before safe extraction. This avoids
+retaining all pieces plus a second assembled copy. Existing single-file archives
+remain supported, including selective weights-only restoration.
+
 ## Bounded training cycles
 
 `scripts/run_scratch_training_cycle.py` connects training, checkpoint selection,

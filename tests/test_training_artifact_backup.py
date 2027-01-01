@@ -199,3 +199,92 @@ def test_long_window_archive_round_trips_regular_files(tmp_path: Path) -> None:
                 pytest.fail("weights were missing from the archive")
         process.stdout.close()
         assert process.wait() == 0
+
+
+def test_multipart_retry_reuses_verified_parts_and_restores_exact_bytes(
+    tmp_path: Path, monkeypatch
+) -> None:
+    source = tmp_path / "run"
+    source.mkdir()
+    (source / "weights").write_bytes(b"precious")
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    manifest = tmp_path / "manifest.jsonl"
+    payload = b"complete compressed archive payload"
+    remote, calls = {}, []
+    fail = [True]
+    monkeypatch.setattr(backup, "ROOT", tmp_path)
+    monkeypatch.setattr(backup, "MULTIPART_THRESHOLD", 4)
+    monkeypatch.setattr(backup, "PART_BYTES", 8)
+    monkeypatch.setattr(
+        backup, "_create_archive", lambda source, archive: archive.write_bytes(payload)
+    )
+
+    def upload(repo, tag, path):
+        calls.append(path.name)
+        if path.name.endswith("part-00002") and fail[0]:
+            fail[0] = False
+            raise RuntimeError("interrupted upload")
+        remote[path.name] = path.read_bytes()
+
+    def inspect(repo, tag, name):
+        if name not in remote:
+            raise RuntimeError("missing asset")
+        data = remote[name]
+        return {"size": len(data), "digest": "sha256:" + hashlib.sha256(data).hexdigest()}
+
+    monkeypatch.setattr(backup, "_upload", upload)
+    monkeypatch.setattr(backup, "_remote_asset", inspect)
+
+    def archive():
+        backup._archive_upload_verify(
+            source,
+            asset_name="run.tar.zst",
+            repo="owner/repo",
+            tag="backup",
+            manifest=manifest,
+            prune=True,
+            staging=stage,
+        )
+
+    with pytest.raises(RuntimeError, match="interrupted"):
+        archive()
+    assert source.exists() and not manifest.exists()
+    archive()
+    row = json.loads(manifest.read_text())
+    assert not source.exists() and row["format"] == "tar.zst.parts/v1"
+    assert len(row["parts"]) == 5
+    assert sum(name.endswith("part-00001") for name in calls) == 1
+    assert calls[-1].endswith(".parts.json")
+
+    def download(command, **kwargs):
+        name = command[command.index("--pattern") + 1]
+        (Path(command[command.index("--dir") + 1]) / name).write_bytes(remote[name])
+
+    monkeypatch.setattr(restore.subprocess, "run", download)
+    work = tmp_path / "restore"
+    work.mkdir()
+    recovered, digest = restore.download_archive(row, work, "owner/repo")
+    assert recovered.read_bytes() == payload
+    assert digest == hashlib.sha256(payload).hexdigest()
+    assert not list(work.glob("*.part-*"))
+    # A corrupt part cannot be accepted even though the descriptor is intact.
+    remote[row["parts"][1]["asset"]] = b"corrupt"
+    other = tmp_path / "corrupt"
+    other.mkdir()
+    with pytest.raises(ValueError, match="verification"):
+        restore.download_archive(row, other, "owner/repo")
+
+
+def test_upload_timeout_is_retried_with_a_bounded_wait(tmp_path: Path, monkeypatch) -> None:
+    calls, waits = [], []
+
+    def run(*args, **kwargs):
+        calls.append(kwargs.get("timeout"))
+        if len(calls) == 1:
+            raise subprocess.TimeoutExpired("gh", 600)
+
+    monkeypatch.setattr(backup, "_run", run)
+    monkeypatch.setattr(backup.time, "sleep", waits.append)
+    backup._upload("owner/repo", "tag", tmp_path / "archive", attempts=2)
+    assert calls == [600, 600] and waits == [5]

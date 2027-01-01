@@ -71,9 +71,13 @@ def wait_for_archived_checkpoints(output: Path, names: list[str], repo: str, tag
         if len(matches) != 1:
             raise ValueError(f"missing or ambiguous backup receipt for {path.name}")
         row = matches[0]
-        remote = assets.get(row["asset"], {})
-        if remote.get("size") != row["bytes"] or remote.get("digest") != f"sha256:{row['sha256']}":
-            raise ValueError(f"pending backup failed remote verification: {path.name}")
+        for item in [row, *row.get("parts", [])]:
+            remote = assets.get(item["asset"], {})
+            if (
+                remote.get("size") != item["bytes"]
+                or remote.get("digest") != f"sha256:{item['sha256']}"
+            ):
+                raise ValueError(f"pending backup failed remote verification: {path.name}")
 
 
 def acquire_cycle_lock(lock: TextIO, *, timeout_seconds: float = 0) -> None:
