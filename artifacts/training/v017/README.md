@@ -1,5 +1,12 @@
 # Compiler-evidence-guided decoding v0.17
 
+Completed training selected epoch3: structural 76/96 validation and 73/96 test
+(149/192), composition 24/24, and older regression 1,230/1,230. It preserves all
+v0.15 and v0.16 successes, but `Curriculum_000860` is still wrong and four
+operator-only preflight structural successes were lost. Union preservation
+therefore failed. All four checkpoints and the run root were verified remotely,
+pruned locally, and published with review reports and archive receipts.
+
 The frozen-checkpoint decoding preflight completed: 75/96 structural validation
 and 71/96 test (146/192), 24/24 composition probes, and 615/615 plus 615/615 older
 regressions (1,230/1,230). It recovers ten of the original eleven lost structural

@@ -36,6 +36,7 @@ from yaradec.scratch_model import (  # noqa: E402
     substitute_slots,
 )
 from yaradec.training.decoding_constraints import (  # noqa: E402
+    SLOT_BUDGET_MODES,
     constraint_manifest,
     output_token_bias,
     validate_target_coverage,
@@ -325,6 +326,8 @@ def greedy_generate(model: RawYaraTransformer, example: Example, training: dict[
     bias = output_token_bias(example.model_input, training)
     bias = mx.array(bias) if bias is not None else None
     for _ in range(int(training["max_target_bytes"])):
+        if training.get("decoding_constraints") in SLOT_BUDGET_MODES:
+            bias = mx.array(output_token_bias(example.model_input, training, prefix=generated[1:]))
         target = mx.array([generated], dtype=mx.int32)
         logits = model.decode(
             target,

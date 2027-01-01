@@ -22,6 +22,7 @@ from yaradec.scratch_model import (  # noqa: E402
     ScratchConditionModel,
     ScratchModelError,
 )
+from yaradec.training.decoding_constraints import constraint_manifest  # noqa: E402
 from yaradec.training.resources import configure_mlx_limits, exclusive_mlx_job  # noqa: E402
 
 
@@ -134,6 +135,13 @@ def main() -> int:
             for name, values in splits.items()
         }
     model = _checkpoint_model(config, weights, parameters)
+    policy = constraint_manifest(config["training"])
+    decoding_limits = {
+        "decoding_constraints": policy,
+        "maximum_decoding_passes": policy.get("maximum_decoding_passes", 1),
+        "maximum_candidate_verifications": policy.get("maximum_decoding_passes", 1)
+        * (args.beam_width + 1),
+    }
     began = time.monotonic()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     journal = args.output.with_suffix(".events.jsonl")
@@ -141,6 +149,7 @@ def main() -> int:
         raise FileExistsError("refusing to overwrite an existing audit or journal")
     header = {
         "event": "start",
+        **decoding_limits,
         "checkpoint": str(args.checkpoint.resolve()),
         "weights_sha256": _sha256(weights),
         "dataset_sha256": _sha256(dataset),
@@ -253,6 +262,7 @@ def main() -> int:
         if args.identifiers or args.corpus or args.evaluation_spec or args.validation_only
         else "yaradec.scratch-checkpoint-audit/v1",
         "complete": True,
+        **decoding_limits,
         "name": config["name"],
         "checkpoint": str(args.checkpoint.resolve()),
         "checkpoint_epoch": int(state["epoch"]),

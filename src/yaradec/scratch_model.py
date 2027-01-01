@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+from copy import copy
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,13 @@ from yaradec.limits import MAX_PATTERN_BYTES
 from yaradec.pipeline import recover_bytes
 from yaradec.reconstruction.model_adapter import compile_and_compare_code
 from yaradec.reconstruction.source import render_rules_with_condition_text
-from yaradec.training.decoding_constraints import constraint_manifest, output_token_bias
+from yaradec.training.decoding_constraints import (
+    INPUT_EVIDENCE_FALLBACK,
+    INPUT_ORDERED_COUNTS,
+    SLOT_BUDGET_MODES,
+    constraint_manifest,
+    output_token_bias,
+)
 from yaradec.training.input_tokens import BYTE_INPUT, encode_evidence, input_codec_manifest
 from yaradec.training.target_tokens import BYTE_TARGET, decode_target, target_codec_manifest
 
@@ -356,6 +363,10 @@ class ScratchConditionModel:
         if beam_width == 1:
             generated = [BOS]
             for _ in range(int(self.training["max_target_bytes"])):
+                if self.training.get("decoding_constraints") in SLOT_BUDGET_MODES:
+                    bias = mx.array(
+                        output_token_bias(evidence, self.training, prefix=generated[1:])
+                    )
                 target = mx.array([generated], dtype=mx.int32)
                 logits = self.model.decode(
                     target,
@@ -380,6 +391,13 @@ class ScratchConditionModel:
             target_length = len(active[0][0])
             target = mx.array([tokens for tokens, _ in active], dtype=mx.int32)
             count = len(active)
+            if self.training.get("decoding_constraints") in SLOT_BUDGET_MODES:
+                bias = mx.array(
+                    [
+                        output_token_bias(evidence, self.training, prefix=tokens[1:])
+                        for tokens, _ in active
+                    ]
+                )[:, None, :]
             logits = self.model.decode(
                 target,
                 mx.array([target_length] * count, dtype=mx.int32),
@@ -448,6 +466,30 @@ class ScratchConditionModel:
         return self.predict_candidates(compiled, beam_width=1)[0]
 
     def propose(self, compiled: bytes, *, beam_width: int = 8) -> ScratchProposal:
+        if getattr(self, "training", {}).get("decoding_constraints") != INPUT_EVIDENCE_FALLBACK:
+            return self._propose_once(compiled, beam_width=beam_width)
+        try:
+            primary = self._propose_once(compiled, beam_width=beam_width)
+        except ScratchModelError:
+            primary = None
+        if primary is not None and primary.accepted:
+            return primary
+        alternate = copy(self)
+        alternate.training = {**self.training, "decoding_constraints": INPUT_ORDERED_COUNTS}
+        try:
+            fallback = alternate._propose_once(compiled, beam_width=beam_width)
+        except ScratchModelError:
+            if primary is not None:
+                return primary
+            raise
+        offset = primary.candidates_tried if primary is not None else 0
+        return replace(
+            fallback,
+            candidate_rank=offset + fallback.candidate_rank,
+            candidates_tried=offset + fallback.candidates_tried,
+        )
+
+    def _propose_once(self, compiled: bytes, *, beam_width: int = 8) -> ScratchProposal:
         try:
             greedy = self.predict(compiled)
         except ScratchModelError:
