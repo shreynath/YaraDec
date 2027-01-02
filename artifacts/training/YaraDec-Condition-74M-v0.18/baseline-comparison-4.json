@@ -1,0 +1,188 @@
+{
+  "schema": "yaradec.case-preservation-comparison/v1",
+  "preserves_all_previously_verified_cases": true,
+  "older_regression_suite_clean": true,
+  "new_composition_recoveries": 28,
+  "eligible_for_research_promotion": true,
+  "deployment_qualified": false,
+  "baseline_replaced": false,
+  "scopes": {
+    "structural": {
+      "total": 192,
+      "baseline_accepted": 146,
+      "candidate_accepted": 174,
+      "lost": [],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000102",
+          "structure": "string_range_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000314",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000380",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000475",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000632",
+          "structure": "size_arithmetic_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000730",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000821",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000860",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000909",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001143",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001333",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001562",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001602",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000051",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000181",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000286",
+          "structure": "two_reads_arithmetic"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000340",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000444",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000640",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000688",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000692",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000809",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000818",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_000951",
+          "structure": "mask_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001017",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001433",
+          "structure": "shift_read_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001507",
+          "structure": "nested_boolean"
+        },
+        {
+          "split": "validation",
+          "identifier": "Curriculum_001510",
+          "structure": "mask_read_boolean"
+        }
+      ],
+      "baseline_report_sha256": "313807e854a493ae3a9cab22818a494894f268114290e36aa02e43addf57df7a",
+      "candidate_report_sha256": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+      "baseline_journal_sha256": "fa2faa63894b9fbf4056072d9900abf3f30698f14decd03bc13efc9a721fbca6",
+      "candidate_journal_sha256": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f"
+    },
+    "composition": {
+      "total": 24,
+      "baseline_accepted": 24,
+      "candidate_accepted": 24,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "de1f9d26c538c2336604ab798b86ccc72adafa997ec16d8c37879df2092f216d",
+      "candidate_report_sha256": "6f915db83283c78d0749fa93faf48b63824c5924363fed5ec94a93fcd1d2f185",
+      "baseline_journal_sha256": "2eaab94a8c700f7b0b968f36bf3262a70e99548dbce17f9f8670b43fe1698548",
+      "candidate_journal_sha256": "8a5086dd990cbbefbacc6e39cb5cb84d5d7e23fa6952237b9bc55f5d76d8c44e"
+    },
+    "regression": {
+      "total": 1230,
+      "baseline_accepted": 1230,
+      "candidate_accepted": 1230,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "471c638b267f4d88c28100f8988fd45eb0d5152b35b6f038ea475555417484ee",
+      "candidate_report_sha256": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+      "baseline_journal_sha256": "f4b3f7b49d8e535db38d2042d2b66700e2ad137eaed68080696ddf2376f3d590",
+      "candidate_journal_sha256": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6"
+    }
+  },
+  "baseline": "artifacts/training/v017/decoding-preflight",
+  "candidate": "/Users/shreyaannath/Programming/YARA/artifacts/training/YaraDec-Condition-74M-v0.18",
+  "selected_epoch": 5
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "yaradec.training-preflight/v1",
+  "rows": 5711,
+  "splits": {
+    "train": 5519,
+    "valid": 96,
+    "test": 96
+  },
+  "maximum_input_tokens": 802,
+  "maximum_target_tokens": 29,
+  "expected_training_draws": 13743,
+  "all_targets_fit_source_constraints": true,
+  "pretrained_weights": false,
+  "preservation_reference": "artifacts/training/YaraDec-Condition-74M-v0.18",
+  "deployment_qualified": false
+}

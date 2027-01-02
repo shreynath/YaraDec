@@ -1,0 +1,56 @@
+{
+  "schema": "yaradec.alias-supplement/v1",
+  "seed": 91901,
+  "candidate_count": 8192,
+  "selected_count": 534,
+  "families": {
+    "nested_boolean": 192,
+    "shift_read_boolean": 128,
+    "mask_read_boolean": 96,
+    "numeric_size_boolean": 64,
+    "string_range_boolean": 54
+  },
+  "unique_evidence": 473,
+  "complete_contrast_pairs": 189,
+  "rejections": {
+    "non_training_hash_partition": 232,
+    "evaluation_condition_or_structure": 346,
+    "evidence_repetition_limit": 1174,
+    "duplicate_condition": 1
+  },
+  "compiler_image": "sha256:2723b2635afd7bd2d2124ca0db2eead794ab3b333cabb98d3fe541b3711649fe",
+  "base_config_sha256": "97b2324c855254bf1a413f48752494b8f376d499958503d68b436be50388c892",
+  "regression_spec_sha256": "d4e48c5cc8215063181b42529032214489b6c4c73a0e6b26708035211db2a454",
+  "probe_dataset_sha256": "e7ffce32fa6ebc455c78ab50229ec19e4d35c3874b72b8ea8cf30cdda2af537c",
+  "dataset_sha256": "54ff37fc96c708d3b6a890bc45aa7fb7ce01332a439d1fe67dbc8c4cedb4b1da",
+  "excluded_evaluation_rows": 1446,
+  "evaluation_overlap": 0,
+  "quality": {
+    "records": 534,
+    "recovery_complete": 534,
+    "recovery_rate": 1.0,
+    "behaviorally_agreed": 534,
+    "behavioral_agreement_rate": 1.0,
+    "splits": {
+      "train": 534
+    },
+    "structures_by_split": {
+      "train": [
+        "mask_read_boolean",
+        "nested_boolean",
+        "numeric_size_boolean",
+        "shift_read_boolean",
+        "string_range_boolean"
+      ]
+    },
+    "structure_leaks": [],
+    "unique_source_hashes": 534,
+    "unique_compiled_hashes": 534,
+    "training_authorized": false,
+    "exact_duplicate_binaries": 0,
+    "compiler_version": "4.5.8"
+  },
+  "training_authorized": true,
+  "authorization": "user request to continue local scratch-model training",
+  "scope": "Reusable training-only synthetic supplement; no independent deployment qualification"
+}

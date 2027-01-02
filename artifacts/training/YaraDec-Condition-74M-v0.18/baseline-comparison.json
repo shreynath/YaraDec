@@ -1,0 +1,63 @@
+{
+  "schema": "yaradec.case-preservation-comparison/v1",
+  "preserves_all_previously_verified_cases": true,
+  "older_regression_suite_clean": true,
+  "new_composition_recoveries": 3,
+  "eligible_for_research_promotion": true,
+  "deployment_qualified": false,
+  "baseline_replaced": false,
+  "scopes": {
+    "structural": {
+      "total": 192,
+      "baseline_accepted": 171,
+      "candidate_accepted": 174,
+      "lost": [],
+      "gained": [
+        {
+          "split": "test",
+          "identifier": "Curriculum_000102",
+          "structure": "string_range_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_000475",
+          "structure": "negated_boolean"
+        },
+        {
+          "split": "test",
+          "identifier": "Curriculum_001602",
+          "structure": "shift_read_boolean"
+        }
+      ],
+      "baseline_report_sha256": "248e6da3154f631be06618f87f73edd299c095c39528223a587bdf18ecbb3a15",
+      "candidate_report_sha256": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+      "baseline_journal_sha256": "b99aa83e4401082853eda77ede9f466005c3f2286521c8a54ddda964370e54fa",
+      "candidate_journal_sha256": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f"
+    },
+    "composition": {
+      "total": 24,
+      "baseline_accepted": 24,
+      "candidate_accepted": 24,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "88d5b762972cb3ce58193c93ae94833929cef1872e12df2b9ae72fba63f5925e",
+      "candidate_report_sha256": "6f915db83283c78d0749fa93faf48b63824c5924363fed5ec94a93fcd1d2f185",
+      "baseline_journal_sha256": "fc477389f752e8a1dffb9b3ceb9b9e2eee50eea8d516679460ceb32a5e73bf28",
+      "candidate_journal_sha256": "8a5086dd990cbbefbacc6e39cb5cb84d5d7e23fa6952237b9bc55f5d76d8c44e"
+    },
+    "regression": {
+      "total": 1230,
+      "baseline_accepted": 1230,
+      "candidate_accepted": 1230,
+      "lost": [],
+      "gained": [],
+      "baseline_report_sha256": "c777fb6768ce382f49209b1e5185179a07b15b8986c7d98cd066c2bf127117a0",
+      "candidate_report_sha256": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+      "baseline_journal_sha256": "f35add44a1d6036f700acb8f2f874f3e577de1c60a0b83178324e0aa94f0196a",
+      "candidate_journal_sha256": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6"
+    }
+  },
+  "baseline": "artifacts/training/v018/fallback-preflight",
+  "candidate": "/Users/shreyaannath/Programming/YARA/artifacts/training/YaraDec-Condition-74M-v0.18",
+  "selected_epoch": 5
+}

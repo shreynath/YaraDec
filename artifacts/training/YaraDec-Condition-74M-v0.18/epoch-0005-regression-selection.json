@@ -1,0 +1,446 @@
+{
+  "schema": "yaradec.scratch-checkpoint-probe/v1",
+  "complete": true,
+  "decoding_constraints": {
+    "mode": "input-evidence-fallback-v1",
+    "primary": {
+      "mode": "input-operators-and-slots-v1",
+      "operators": {
+        "132": "OP_UINT8",
+        "133": "OP_UINT16",
+        "134": "OP_UINT32",
+        "128": "OP_UINT16BE",
+        "129": "OP_UINT32BE",
+        "135": "OP_INT8",
+        "136": "OP_INT16",
+        "137": "OP_INT32",
+        "130": "OP_INT16BE",
+        "131": "OP_INT32BE",
+        "138": "OP_FILESIZE",
+        "149": "OP_INT_EQ",
+        "150": "OP_INT_NEQ",
+        "151": "OP_INT_LE",
+        "152": "OP_INT_GE",
+        "163": "OP_INT_LT",
+        "164": "OP_INT_GT",
+        "155": "OP_INT_ADD",
+        "156": "OP_INT_SUB",
+        "157": "OP_INT_MUL",
+        "158": "OP_INT_DIV",
+        "159": "OP_MOD",
+        "160": "OP_BITWISE_AND",
+        "161": "OP_BITWISE_OR",
+        "162": "OP_BITWISE_XOR",
+        "153": "OP_SHL",
+        "154": "OP_SHR",
+        "139": "OP_AND",
+        "140": "OP_OR",
+        "141": "OP_NOT"
+      },
+      "slots": {
+        "167": "<N0>",
+        "168": "<N1>",
+        "169": "<N2>",
+        "170": "<N3>",
+        "171": "<N4>",
+        "172": "<N5>",
+        "173": "<N6>",
+        "174": "<N7>",
+        "175": "<N8>",
+        "176": "<N9>",
+        "177": "<N10>",
+        "178": "<N11>",
+        "179": "<N12>",
+        "180": "<N13>",
+        "181": "<N14>",
+        "182": "<N15>",
+        "183": "<N16>",
+        "184": "<N17>",
+        "185": "<N18>",
+        "186": "<N19>",
+        "187": "<N20>",
+        "188": "<N21>",
+        "189": "<N22>",
+        "190": "<N23>",
+        "191": "<N24>",
+        "192": "<N25>",
+        "193": "<N26>",
+        "194": "<N27>",
+        "195": "<N28>",
+        "196": "<N29>",
+        "197": "<N30>",
+        "198": "<N31>",
+        "199": "<S0>",
+        "200": "<S1>",
+        "201": "<S2>",
+        "202": "<S3>",
+        "203": "<S4>",
+        "204": "<S5>",
+        "205": "<S6>",
+        "206": "<S7>",
+        "207": "<S8>",
+        "208": "<S9>",
+        "209": "<S10>",
+        "210": "<S11>",
+        "211": "<S12>",
+        "212": "<S13>",
+        "213": "<S14>",
+        "214": "<S15>",
+        "215": "<R0>",
+        "216": "<R1>",
+        "217": "<R2>",
+        "218": "<R3>",
+        "219": "<T0>",
+        "220": "<T1>",
+        "221": "<T2>",
+        "222": "<T3>",
+        "223": "<T4>",
+        "224": "<T5>",
+        "225": "<T6>",
+        "226": "<T7>"
+      },
+      "slot_budget": "generated prefix count must be less than input count",
+      "sha256": "fc1e907a7cdb1331f48fc7210ad94620b6e71817b51b4b8def939557dc7250ba"
+    },
+    "fallback": {
+      "mode": "input-evidence-counts-ordered-v1",
+      "operators": {
+        "132": "OP_UINT8",
+        "133": "OP_UINT16",
+        "134": "OP_UINT32",
+        "128": "OP_UINT16BE",
+        "129": "OP_UINT32BE",
+        "135": "OP_INT8",
+        "136": "OP_INT16",
+        "137": "OP_INT32",
+        "130": "OP_INT16BE",
+        "131": "OP_INT32BE",
+        "138": "OP_FILESIZE",
+        "149": "OP_INT_EQ",
+        "150": "OP_INT_NEQ",
+        "151": "OP_INT_LE",
+        "152": "OP_INT_GE",
+        "163": "OP_INT_LT",
+        "164": "OP_INT_GT",
+        "155": "OP_INT_ADD",
+        "156": "OP_INT_SUB",
+        "157": "OP_INT_MUL",
+        "158": "OP_INT_DIV",
+        "159": "OP_MOD",
+        "160": "OP_BITWISE_AND",
+        "161": "OP_BITWISE_OR",
+        "162": "OP_BITWISE_XOR",
+        "153": "OP_SHL",
+        "154": "OP_SHR",
+        "139": "OP_AND",
+        "140": "OP_OR",
+        "141": "OP_NOT"
+      },
+      "slots": {
+        "167": "<N0>",
+        "168": "<N1>",
+        "169": "<N2>",
+        "170": "<N3>",
+        "171": "<N4>",
+        "172": "<N5>",
+        "173": "<N6>",
+        "174": "<N7>",
+        "175": "<N8>",
+        "176": "<N9>",
+        "177": "<N10>",
+        "178": "<N11>",
+        "179": "<N12>",
+        "180": "<N13>",
+        "181": "<N14>",
+        "182": "<N15>",
+        "183": "<N16>",
+        "184": "<N17>",
+        "185": "<N18>",
+        "186": "<N19>",
+        "187": "<N20>",
+        "188": "<N21>",
+        "189": "<N22>",
+        "190": "<N23>",
+        "191": "<N24>",
+        "192": "<N25>",
+        "193": "<N26>",
+        "194": "<N27>",
+        "195": "<N28>",
+        "196": "<N29>",
+        "197": "<N30>",
+        "198": "<N31>",
+        "199": "<S0>",
+        "200": "<S1>",
+        "201": "<S2>",
+        "202": "<S3>",
+        "203": "<S4>",
+        "204": "<S5>",
+        "205": "<S6>",
+        "206": "<S7>",
+        "207": "<S8>",
+        "208": "<S9>",
+        "209": "<S10>",
+        "210": "<S11>",
+        "211": "<S12>",
+        "212": "<S13>",
+        "213": "<S14>",
+        "214": "<S15>",
+        "215": "<R0>",
+        "216": "<R1>",
+        "217": "<R2>",
+        "218": "<R3>",
+        "219": "<T0>",
+        "220": "<T1>",
+        "221": "<T2>",
+        "222": "<T3>",
+        "223": "<T4>",
+        "224": "<T5>",
+        "225": "<T6>",
+        "226": "<T7>"
+      },
+      "slot_budget": "generated prefix count must be less than input count",
+      "numeric_order": "output numeric slots must be a subsequence of encoded input numeric slots",
+      "operator_budget": "generated operator prefix count must be less than input count",
+      "sha256": "b8a35a27229161ee52eab3b4d842b40b0c53dce285a2340422dfda998a7c22b3"
+    },
+    "proposal_strategy": "return a verified primary proposal; otherwise try the strict fallback",
+    "maximum_decoding_passes": 2,
+    "sha256": "512fdfb50e8aa4fbc86ac57d94f24bbe3b1ada2d423799966980e753ec514140"
+  },
+  "maximum_decoding_passes": 2,
+  "maximum_candidate_verifications": 18,
+  "name": "YaraDec-Condition-74M-v0.18",
+  "checkpoint": "/Users/shreyaannath/Programming/YARA/build/models/YaraDec-Condition-74M-v0.18/checkpoints/epoch-0005",
+  "checkpoint_epoch": 5,
+  "parameters": 73900032,
+  "beam_width": 8,
+  "source_exposed_to_inference": false,
+  "validation_only": true,
+  "config_sha256": "97b2324c855254bf1a413f48752494b8f376d499958503d68b436be50388c892",
+  "weights_sha256": "d4e44652d7d0e280fcbdb31acbd2c25b6d16fc7b80e92dd6ca95760113dbdd5c",
+  "dataset_sha256": "c8f5fd4d5599c13168ecdf79f67ee9b243733b3f61eb2a2136173ed21297c81d",
+  "evaluation_spec_sha256": "d4e48c5cc8215063181b42529032214489b6c4c73a0e6b26708035211db2a454",
+  "elapsed_seconds": 33.37607083297917,
+  "inference_and_verification_seconds": {
+    "median": 0.04008354200050235,
+    "max": 0.43861579202348366
+  },
+  "mlx_peak_memory_bytes": 955263561,
+  "validation": {
+    "total": 615,
+    "exact": 615,
+    "accepted": 615,
+    "accepted_candidate_ranks": {
+      "1": 610,
+      "2": 5
+    },
+    "by_structure": {
+      "all_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "any_of_them": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "big_endian_read": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_mask": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "bitwise_xor": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "count_exact": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "division": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_eq": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_interval": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_lt": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "filesize_or_uint": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "int8_negative": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_modulo_reuse": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "integer_range_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "multiplication": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "nested_and_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "nested_loop_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "numeric_or": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "one_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_nested": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "quantified_with_filesize": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "shift_left": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "shift_right": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_at": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_boolean": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_count": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_in": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_length": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_offset": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_positions": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_set_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "string_three_and": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "subtraction": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "text_enumeration_iteration": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "two_of_explicit": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint16_arithmetic": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint32_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      },
+      "uint8_equal": {
+        "total": 15,
+        "exact": 15,
+        "accepted": 15
+      }
+    },
+    "failures": []
+  }
+}
