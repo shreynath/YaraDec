@@ -1,0 +1,340 @@
+{
+  "schema": "yaradec.verified-validation-selection/v1",
+  "test_used_for_selection": false,
+  "minimum_regression_validation": 615,
+  "regression_floor_met": true,
+  "preservation_baseline": "artifacts/training/YaraDec-Condition-74M-v0.18",
+  "additional_preservation_baselines": [],
+  "validation_preservation_met": false,
+  "selected_epoch": 7,
+  "candidates": [
+    {
+      "epoch": 6,
+      "structural_accepted": 88,
+      "regression_accepted": 615,
+      "validation_loss": 0.3502034731209278,
+      "validation_preservation": {
+        "structural": {
+          "lost": [
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000051",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000103",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000688",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000818",
+              "structure": "nested_boolean"
+            }
+          ],
+          "baselines": [
+            {
+              "baseline_accepted": 90,
+              "lost": [
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000051",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000103",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000688",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000818",
+                  "structure": "nested_boolean"
+                }
+              ],
+              "baseline_report_sha256": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+              "baseline_journal_sha256": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f",
+              "candidate_report_sha256": "c79355cc9b4843bf331bcb613d402ae7eb8358ecf1e8fd1db548ab69e630e2ad",
+              "candidate_journal_sha256": "0e7964ee7be00452752a976a5d7108b7ec55650b27371e86f16deffabec6e09f"
+            }
+          ]
+        },
+        "regression": {
+          "lost": [],
+          "baselines": [
+            {
+              "baseline_accepted": 615,
+              "lost": [],
+              "baseline_report_sha256": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+              "baseline_journal_sha256": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6",
+              "candidate_report_sha256": "b2ea380bd6b92e4f35fac05c7260e4d37a0a5655f1dbf0ee11208194ee4cd96a",
+              "candidate_journal_sha256": "3eeb69f571367098a0cf778e51077efa32aacbea2116778dae65a86205479f89"
+            }
+          ]
+        }
+      },
+      "lost_validation_count": 4
+    },
+    {
+      "epoch": 7,
+      "structural_accepted": 88,
+      "regression_accepted": 615,
+      "validation_loss": 0.3451439128257334,
+      "validation_preservation": {
+        "structural": {
+          "lost": [
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000051",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000312",
+              "structure": "two_reads_arithmetic"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000688",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000818",
+              "structure": "nested_boolean"
+            }
+          ],
+          "baselines": [
+            {
+              "baseline_accepted": 90,
+              "lost": [
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000051",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000312",
+                  "structure": "two_reads_arithmetic"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000688",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000818",
+                  "structure": "nested_boolean"
+                }
+              ],
+              "baseline_report_sha256": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+              "baseline_journal_sha256": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f",
+              "candidate_report_sha256": "7ba74698e494dcd698003377bac226166c159ebaa56ab18c50563cdc6af9fd49",
+              "candidate_journal_sha256": "b58e9fa762f4bed9a556ce901c33efe354e0d8f33b839396d75b455c7b665eed"
+            }
+          ]
+        },
+        "regression": {
+          "lost": [],
+          "baselines": [
+            {
+              "baseline_accepted": 615,
+              "lost": [],
+              "baseline_report_sha256": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+              "baseline_journal_sha256": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6",
+              "candidate_report_sha256": "fab079cd5a02916976f907ae2e46825bbc9bc4da4eaa050e2848ce0879911f8c",
+              "candidate_journal_sha256": "3fc98a798eb4bf500b81c2f9aaa97876ac2044b0ee8ad9966abf6a052a929f64"
+            }
+          ]
+        }
+      },
+      "lost_validation_count": 4
+    },
+    {
+      "epoch": 8,
+      "structural_accepted": 86,
+      "regression_accepted": 615,
+      "validation_loss": 0.35582957277074456,
+      "validation_preservation": {
+        "structural": {
+          "lost": [
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000051",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000103",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000312",
+              "structure": "two_reads_arithmetic"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000675",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000688",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000818",
+              "structure": "nested_boolean"
+            }
+          ],
+          "baselines": [
+            {
+              "baseline_accepted": 90,
+              "lost": [
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000051",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000103",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000312",
+                  "structure": "two_reads_arithmetic"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000675",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000688",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000818",
+                  "structure": "nested_boolean"
+                }
+              ],
+              "baseline_report_sha256": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+              "baseline_journal_sha256": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f",
+              "candidate_report_sha256": "20492928eae9ffd697b68795aa51472b2b9955199dcd739951311fe9031e7256",
+              "candidate_journal_sha256": "a0e3f84c01001ebdb93e8a4c20fb0620afeedd61fde06a33eceed052d4238ce2"
+            }
+          ]
+        },
+        "regression": {
+          "lost": [],
+          "baselines": [
+            {
+              "baseline_accepted": 615,
+              "lost": [],
+              "baseline_report_sha256": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+              "baseline_journal_sha256": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6",
+              "candidate_report_sha256": "25396f2f2f097eb5f23865c59ac3353a73075c7936e6c6e303b29e3fef45e4ad",
+              "candidate_journal_sha256": "e99739e83395c2c6bb063478219c1dc5c650bd0e62b2a025408272d64787a49b"
+            }
+          ]
+        }
+      },
+      "lost_validation_count": 6
+    },
+    {
+      "epoch": 9,
+      "structural_accepted": 88,
+      "regression_accepted": 615,
+      "validation_loss": 0.3635786431841552,
+      "validation_preservation": {
+        "structural": {
+          "lost": [
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000051",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000312",
+              "structure": "two_reads_arithmetic"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000688",
+              "structure": "nested_boolean"
+            },
+            {
+              "split": "validation",
+              "identifier": "Curriculum_000818",
+              "structure": "nested_boolean"
+            }
+          ],
+          "baselines": [
+            {
+              "baseline_accepted": 90,
+              "lost": [
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000051",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000312",
+                  "structure": "two_reads_arithmetic"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000688",
+                  "structure": "nested_boolean"
+                },
+                {
+                  "split": "validation",
+                  "identifier": "Curriculum_000818",
+                  "structure": "nested_boolean"
+                }
+              ],
+              "baseline_report_sha256": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+              "baseline_journal_sha256": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f",
+              "candidate_report_sha256": "195653f98800b6c119537fd4d99dd6ce3ca87529554391e0f97941991ee22139",
+              "candidate_journal_sha256": "f6000f4e332b1e0043d630e929416e3fcd55a960df2b2ed895dcb969de7a8c66"
+            }
+          ]
+        },
+        "regression": {
+          "lost": [],
+          "baselines": [
+            {
+              "baseline_accepted": 615,
+              "lost": [],
+              "baseline_report_sha256": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+              "baseline_journal_sha256": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6",
+              "candidate_report_sha256": "66bb5da76c6442f7c9d19f40b33293610baf439dc9063d1863eea49e885ee495",
+              "candidate_journal_sha256": "43ebebbbe7e614116a0c6351f951ce98b08da2f68131d82ee113ec8dfdb95118"
+            }
+          ]
+        }
+      },
+      "lost_validation_count": 4
+    }
+  ]
+}
