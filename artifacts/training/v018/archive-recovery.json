@@ -1,0 +1,126 @@
+{
+  "recorded_at": "2027-01-02T00:08:20.637377+00:00",
+  "reason": "Repeated whole-archive connection resets; reused the existing archive after verifying every source file, then uploaded and verified resumable pieces and descriptor before pruning.",
+  "archive_receipt": {
+    "archived_at": "2027-01-02T00:08:20.636845+00:00",
+    "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.parts.json",
+    "bytes": 5697,
+    "sha256": "81809b7688f6320bde920f3623c676fe36d858d1c72f35e3361261717127b1ec",
+    "remote_digest": "sha256:81809b7688f6320bde920f3623c676fe36d858d1c72f35e3361261717127b1ec",
+    "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986623922",
+    "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.parts.json",
+    "format": "tar.zst.parts/v1",
+    "archive_name": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst",
+    "archive_bytes": 546745286,
+    "archive_sha256": "70b210ddf257b1849de55ba8b1378b443cdf4f46288a1dac1e35cd5719f399fa",
+    "parts": [
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00001",
+        "bytes": 67108864,
+        "sha256": "8f563017f3e7de6b94e028dde91da608af865fa16b6e04303c4dc8339b3ec659",
+        "remote_digest": "sha256:8f563017f3e7de6b94e028dde91da608af865fa16b6e04303c4dc8339b3ec659",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986581029",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00001"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00002",
+        "bytes": 67108864,
+        "sha256": "e879154fd260d41f60a56e76459ed9b6906060efdc2b6d52491d4023f69b9e71",
+        "remote_digest": "sha256:e879154fd260d41f60a56e76459ed9b6906060efdc2b6d52491d4023f69b9e71",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986584961",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00002"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00003",
+        "bytes": 67108864,
+        "sha256": "54270af5643d476481873fea33c1ea1270ab5c7f6fba0cee6d88bdf29986b414",
+        "remote_digest": "sha256:54270af5643d476481873fea33c1ea1270ab5c7f6fba0cee6d88bdf29986b414",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986588485",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00003"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00004",
+        "bytes": 67108864,
+        "sha256": "63929e1e4dda61fd66df2c152168b33b2f40539fb5ad2ffda595b64d309926ec",
+        "remote_digest": "sha256:63929e1e4dda61fd66df2c152168b33b2f40539fb5ad2ffda595b64d309926ec",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986593011",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00004"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00005",
+        "bytes": 67108864,
+        "sha256": "84c21315e86cc4ce81b4f5cae95b985ce2617e045c5ee0ee038f0dfc3f7199dd",
+        "remote_digest": "sha256:84c21315e86cc4ce81b4f5cae95b985ce2617e045c5ee0ee038f0dfc3f7199dd",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986602762",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00005"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00006",
+        "bytes": 67108864,
+        "sha256": "9dd54dc9dc7524ade52981a11743bfcc94a304bcc37f2ed284c6f1d9054eefbe",
+        "remote_digest": "sha256:9dd54dc9dc7524ade52981a11743bfcc94a304bcc37f2ed284c6f1d9054eefbe",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986607465",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00006"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00007",
+        "bytes": 67108864,
+        "sha256": "5914e23820e7b09a83d2ad85ad7b32b2fc97df12b8b29b3e80d1e479872a407e",
+        "remote_digest": "sha256:5914e23820e7b09a83d2ad85ad7b32b2fc97df12b8b29b3e80d1e479872a407e",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986611940",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00007"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00008",
+        "bytes": 67108864,
+        "sha256": "9d77951394cb9dedd914d726679f7ac5835c864628105278cf550f20c7efc46e",
+        "remote_digest": "sha256:9d77951394cb9dedd914d726679f7ac5835c864628105278cf550f20c7efc46e",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986617433",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00008"
+      },
+      {
+        "asset": "model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00009",
+        "bytes": 9874374,
+        "sha256": "5c998abd48554070a9ceeb0ca250b4b551267b546bebac54440795170a68ed3b",
+        "remote_digest": "sha256:5c998abd48554070a9ceeb0ca250b4b551267b546bebac54440795170a68ed3b",
+        "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/986622520",
+        "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--run-root.tar.zst.70b210ddf257.part-00009"
+      }
+    ],
+    "release_tag": "local-training-v018-2027-01-01",
+    "source": "build/models/YaraDec-Condition-74M-v0.18",
+    "compression_window_log": 29
+  },
+  "source_file_sha256": {
+    "best-exact.safetensors": "1466188d475705ae5850229fdf90723706b232307811319ae5cf4a608807246e",
+    "epoch-0004-structural-selection.json": "5bc4fa16870da0630ec0446fc6f3245d7a8fb0c0f19b304d5faa9b0ef187dab4",
+    "latest.json": "c8ba11bbf49a576856762a29edb28c36c7cd05c88f37e21936ce5012fcecbe04",
+    "epoch-0006-regression-selection.json": "3dc559837f46c04a6e585d4b9b31afe2664b9eb0b329e0ddfd7916568bf1b70c",
+    "epoch-0005-beam8-audit.events.jsonl": "e04da8cd60074cf5332cf177d0a749caf00448b91486677508eaaa7a92e8566f",
+    "base-regression-audit.json": "3e243b9d32da77737ceec577374e8b85e773dd65d1fb44d07f6f8aa68fa04f8f",
+    "composition-probe.json": "6f915db83283c78d0749fa93faf48b63824c5924363fed5ec94a93fcd1d2f185",
+    "epoch-0006-structural-selection.json": "bf4e6790af17b5ff7cad2233ae3dda53aecc207856e7ac9dcce2dc62418de308",
+    "epoch-0004-regression-selection.json": "537553f138061c6c6a53711e1dd1bb065e178ceee63d573804a382378e4d7a67",
+    "best.safetensors": "b4361a8d126c186bae22544d8d8cd1ea58fbc78873067ef5c01ef87b69a8f49e",
+    "checkpoint-selection.json": "bd36dba1492ef452faf3effacaa24c5a3dfed023e3bc928367dad312a6a858ba",
+    "training.jsonl": "273e3747ad350cb602578429364f4cf8706fbbfb86b23d4bb9bb7d7f35a7b3d3",
+    "epoch-0007-structural-selection.events.jsonl": "9924433bcf73ea372b033c450cbbd4866d2d4a4e7de806e1e6e034d44ff962be",
+    "epoch-0005-regression-selection.events.jsonl": "a464114aa626cdc2bcca440dc6ab44b4e68f598d494386d39a6d16f3cef5179c",
+    "epoch-0005-regression-selection.json": "5432ed27d312e285477f2226646e85e02dab476c5c433377969703eb72546c48",
+    "epoch-0007-regression-selection.events.jsonl": "ddcf438030e9f77e9317b39e14d8a4a05d999cae21a1f14313c33c5792b322f3",
+    "epoch-0005-beam8-audit.json": "4ffbf061f14e4d259311abd9f4eb2fd6f85a87a9fdc25c4e11b2a106cb569ad1",
+    "epoch-0007-structural-selection.json": "bcb7ada4c3dbace24fad4f291a1af209e044e4bb7d47c9cd4afcd0ca4838ed00",
+    "epoch-0005-structural-selection.events.jsonl": "e510f064c35697b655ff57e8fdbc04aa171d0720c3c86968ceb56b703ed929a8",
+    "run-history.jsonl": "a7ede70726364b62c2ccbc5dec728dcc17ab317ca9cb661a5bd2da24a14ed766",
+    "epoch-0006-structural-selection.events.jsonl": "9db4022528bdd9eefcb677923e2d14402b8eb7da6750f75263130b15a343288d",
+    "base-regression-audit.events.jsonl": "2368b35679adb6afb7cc73700fae25232401edea926e2856becd3bee7b2c63f6",
+    "epoch-0004-regression-selection.events.jsonl": "a8fe2b8e323d31794edde5340bd3cce6755c2bceafc6fa9279b13fc0132232cf",
+    "epoch-0007-regression-selection.json": "5f252791905d32163a893fe6079d932ccdaf3b9407ad86a1baf730e2c56d7692",
+    "run.json": "a4feaa07ab47e4d677c78f971182da23aa6627ba89c6b40b1e1603b3a73a4b18",
+    "epoch-0006-regression-selection.events.jsonl": "fb6c7cc2062c05e935fd24639bf5717403b133b71f976fd7c742ca8ed84f2954",
+    "epoch-0005-structural-selection.json": "4c793b329e00d8a5d00aa1723b5e79c6541d743d4b08a557955d949955cc7fa5",
+    "composition-probe.events.jsonl": "8a5086dd990cbbefbacc6e39cb5cb84d5d7e23fa6952237b9bc55f5d76d8c44e",
+    "epoch-0004-structural-selection.events.jsonl": "15af2dfd287eabf2b73b326833f2b2c49d7caf57bd3cd3accb2d7964686c2407"
+  },
+  "pruned": true
+}
