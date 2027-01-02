@@ -1,5 +1,20 @@
 # Source slot-use limits v0.18
 
+## Completed training result
+
+The selected trained checkpoint is epoch5: 174/192 structural recoveries
+(90 validation, 84 test), 24/24 composition probes, and 1,230/1,230 older
+regressions. It preserves every success from the references below and fixes
+three additional structural cases. Eighteen structural cases remain. The
+trained checkpoint supersedes the frozen preflight as the research reference;
+it is not deployment-qualified. All four epoch checkpoints and the completed
+run root are verified on GitHub and removed locally. The run-root upload was
+recovered using nine verified parts; `archive-recovery.json` records the
+source-file inventory and remote receipts. The next continuation is documented
+in `../v019/README.md`.
+
+## Frozen preflight and training design
+
 The final frozen-checkpoint fallback preflight passed all preservation comparisons:
 90/96 structural validation and 81/96 test (171/192), 24/24 composition probes,
 and 1,230/1,230 older regressions. `Curriculum_000860` now produces its exact

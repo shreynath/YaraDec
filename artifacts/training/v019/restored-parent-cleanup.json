@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2027-01-02T00:08:42.291744+00:00",
+  "removed_restored_parent": "build/models/YaraDec-Condition-74M-v0.18-parent",
+  "removed_bytes": 886921211,
+  "reason": "Child loaded matching weights and optimizer and completed optimizer updates; checkpoint archive is remotely size/digest verified; parent run metadata is checked in and pushed.",
+  "remote_assets": [
+    {
+      "archived_at": "2027-01-01T17:59:47.960950+00:00",
+      "asset": "model--YaraDec-Condition-74M-v0.18--checkpoint--epoch-0005.tar.zst",
+      "asset_api_url": "https://api.github.com/repos/shreynath/YaraDec/releases/assets/985048430",
+      "asset_browser_url": "https://github.com/shreynath/YaraDec/releases/download/local-training-v018-2027-01-01/model--YaraDec-Condition-74M-v0.18--checkpoint--epoch-0005.tar.zst",
+      "bytes": 817202597,
+      "compression_window_log": 29,
+      "release_tag": "local-training-v018-2027-01-01",
+      "remote_digest": "sha256:82a5aefb0790af2930cc5fb7c19eef21d7506a5b9ba3b7a499f0b48f457ee3ea",
+      "sha256": "82a5aefb0790af2930cc5fb7c19eef21d7506a5b9ba3b7a499f0b48f457ee3ea",
+      "source": "build/models/YaraDec-Condition-74M-v0.18/checkpoints/epoch-0005"
+    }
+  ],
+  "parent_review_commit": "37df903",
+  "child_manifest_sha256": "84ae9e8c1ad57f897b6498c53a3b8949a704e51d4717764f162ccba8f8503c13",
+  "observed_child_progress": {
+    "epoch": 6,
+    "epoch_elapsed_seconds": 69.32887916697655,
+    "event": "progress",
+    "examples_scheduled": 13743,
+    "examples_seen": 1575,
+    "step": 19000,
+    "timestamp": 1798848503.017478,
+    "train_loss_so_far": 0.2412683361005925
+  },
+  "files": [
+    {
+      "path": "run.json",
+      "bytes": 17678,
+      "sha256": "a4feaa07ab47e4d677c78f971182da23aa6627ba89c6b40b1e1603b3a73a4b18"
+    },
+    {
+      "path": "checkpoints/epoch-0005/._optimizer.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0005/model.safetensors",
+      "bytes": 295632854,
+      "sha256": "d4e44652d7d0e280fcbdb31acbd2c25b6d16fc7b80e92dd6ca95760113dbdd5c"
+    },
+    {
+      "path": "checkpoints/epoch-0005/._state.json",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0005/state.json",
+      "bytes": 2980,
+      "sha256": "f9e61f3141e00a8818bdb34db8b7e9b8714d3c20bc0fd66475986177c78116b5"
+    },
+    {
+      "path": "checkpoints/epoch-0005/._model.safetensors",
+      "bytes": 163,
+      "sha256": "a6788e994fbb027248d8917fe2f857aeaefc3eb5d1b9efc8abfada841ecdf1e6"
+    },
+    {
+      "path": "checkpoints/epoch-0005/optimizer.safetensors",
+      "bytes": 591267210,
+      "sha256": "65d467629aba1ad92fc28af7d9d2be5ddaea6d03c85f2f3494ad3d4fe358a114"
+    }
+  ],
+  "pruned": true
+}
